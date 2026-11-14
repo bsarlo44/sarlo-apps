@@ -13,3 +13,11 @@ Environment: managed Linux x86_64, Node v24.22.1, npm 11.9.0. Xcode/Swift/iOS si
 Build warnings: upstream Zod comments produce Rollup pure-annotation warnings; Rollup strips those comments. The main JavaScript bundle is approximately 592 kB (161 kB gzip), with a separate 688 kB SQLite WASM asset. Native performance has not been measured. These warnings do not fail the build.
 
 No browser rendering automation, native compilation, device install, signing, notification-delivery test, iCloud interaction test or real device security inspection was completed. See STATUS.md and IOS.md before release.
+
+## GitHub migration and native compilation update
+
+The complete source/history are now in the private repository https://github.com/bsarlo44/sarlo-apps. Both jobs passed in https://github.com/bsarlo44/sarlo-apps/actions/runs/43600700861 at source commit `108c180920853c8cb1a95f700c0fb58ef965cba3`: portable checks (80 tests, catalog validation, TypeScript/Vite build) and full unsigned iOS simulator compilation using Xcode 26.6. The first native run identified a Capacitor method-array type mismatch in the Files bridge; the corrected source passes compilation. Simulator/device launch, signing and runtime verification remain pending.
+
+The checked-in Cloud setup script was independently run successfully on the current Linux machine: dependency installation, all 80 tests, liturgical validation and production build passed. Its npm cache is inside the ignored checkout directory to support restricted Cloud filesystem permissions.
+
+The running checkout tracks `origin/main`. Reusable environment selection in the Codex interface is still a user configuration step because no environment-settings mutation tool was offered in this chat.

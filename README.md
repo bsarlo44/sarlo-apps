@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, not yet an iPhone-verified release.** React/TypeScript production build and automated checks run on Linux. The Swift bridges and Xcode project are included, but no macOS, Xcode, simulator, or connected iPhone was available here. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
+**Status: implemented development build, not yet an iPhone-verified release.** All 80 automated tests and the production build pass. The native app also compiles for the iOS simulator on GitHub’s macOS/Xcode runner. Physical iPhone installation, signing and native runtime behavior still require device verification. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
 
 ## Start developing
 

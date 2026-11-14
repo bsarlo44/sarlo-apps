@@ -8,7 +8,7 @@ This is a substantial implemented development build, **not a production-ready MV
 - Automated domain, SQLite, persistence, backup, service and component tests pass. See the included verification report for the final test count.
 - All 365 U.S. 2026 catalog dates pass structural/provenance and selected exception validation.
 - TypeScript and Vite production build succeed. SQL/WebAssembly is bundled locally.
-- Xcode project structure parses and the iOS target is set to 17.0. Native source and plugin registrations are present. This is not a compilation result.
+- The complete native app compiles unsigned for the iOS simulator on GitHub’s macOS runner with Xcode 26.6. Portable and native jobs both passed for commit `108c180920853c8cb1a95f700c0fb58ef965cba3`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43600700861. This proves compilation, not device behavior.
 
 ## Implemented, awaiting native verification
 
@@ -16,7 +16,7 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 
 ## Release gates
 
-1. Run the included macOS compilation job, fix any compiler/package/signing issues, and install on a physical iPhone. No Mac, Xcode, simulator, Swift compiler or paired iPhone was available during implementation.
+1. Install and run on a physical iPhone using your Mac and signing identity. The GitHub macOS compilation gate now passes; simulator launch and real-device behavior still require verification.
 2. Pass the real calendar, notification, timer, protected-storage, backup and offline network inspection matrix. Browser/service tests cannot substitute.
 3. Complete independent liturgical editorial review of the source-checked 2026 extraction, local/jurisdiction qualifications, and relevant publication rights. Future years deliberately remain unavailable until separately verified and bundled.
 4. Verify VoiceOver, larger Dynamic Type, keyboard/focus, contrast, small screens, dark mode, app background/lock, launch speed and hundreds-of-record scrolling on supported iPhones.
