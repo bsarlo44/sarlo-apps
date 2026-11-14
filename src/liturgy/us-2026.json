@@ -1,0 +1,3342 @@
+{
+  "year": 2026,
+  "jurisdiction": "Roman Rite, dioceses of the United States",
+  "source": "https://www.usccb.org/resources/2026cal.pdf",
+  "sourceRevision": "Emendation February 2026 (October 9, 2026)",
+  "sourceTextSHA256": "d4797f3711b183aab3de4384af6bb0f1263003cbebdecdeca7e7bc0b55d66e35",
+  "dataVersion": "2026.1",
+  "verificationDate": "2026-11-14",
+  "status": "source-checked",
+  "entries": [
+    {
+      "date": "2026-01-01",
+      "title": "SOLEMNITY OF MARY, THE HOLY MOTHER OF GOD The Octave Day of the Nativity of the Lord",
+      "season": "Christmas",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": true,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-02",
+      "title": "Saints Basil the Great and Gregory Nazianzen, Bishops and Doctors of the Church",
+      "season": "Christmas",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-03",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": ["The Most Holy Name of Jesus"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-04",
+      "title": "USA: THE EPIPHANY OF THE LORD",
+      "season": "Christmas",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-05",
+      "title": "USA: Saint John Neumann, Bishop",
+      "season": "Christmas",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-06",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint André Bessette, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-07",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": ["Saint Raymond of Penyafort, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-08",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-09",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-10",
+      "title": "Christmas Weekday",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-11",
+      "title": "THE BAPTISM OF THE LORD",
+      "season": "Christmas",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-12",
+      "title": "Weekday (First Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Hilary, Bishop and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-14",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-15",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-17",
+      "title": "Saint Anthony, Abbot",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-18",
+      "title": "SECOND SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-19",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-20",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Fabian, Pope and Martyr; Saint Sebastian, Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-21",
+      "title": "Saint Agnes, Virgin and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-22",
+      "title": "USA: Day of Prayer for the Legal Protection of Unborn Children",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-23",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "USA: Saint Vincent, Deacon and Martyr; USA: Saint Marianne Cope, Virgin"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-24",
+      "title": "Saint Francis de Sales, Bishop and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-25",
+      "title": "THIRD SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-26",
+      "title": "Saints Timothy and Titus, Bishops",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Angela Merici, Virgin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-28",
+      "title": "Saint Thomas Aquinas, Priest and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-29",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-30",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-01-31",
+      "title": "Saint John Bosco, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-01",
+      "title": "FOURTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-02",
+      "title": "The Presentation of the Lord",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-03",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Blaise, Bishop and Martyr; Saint Ansgar, Bishop"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-04",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-05",
+      "title": "Saint Agatha, Virgin and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-06",
+      "title": "Saint Paul Miki and Companions, Martyrs",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-07",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-08",
+      "title": "FIFTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-09",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-10",
+      "title": "Saint Scholastica, Virgin",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-11",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Our Lady of Lourdes"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-12",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-14",
+      "title": "Saints Cyril, Monk, and Methodius, Bishop",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-15",
+      "title": "SIXTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-17",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["The Seven Holy Founders of the Servite Order"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-18",
+      "title": "Ash Wednesday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-19",
+      "title": "Thursday after Ash Wednesday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-20",
+      "title": "Friday after Ash Wednesday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-21",
+      "title": "Saturday after Ash Wednesday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Peter Damian, Bishop and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-02-22",
+      "title": "FIRST SUNDAY OF LENT",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-23",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Polycarp, Bishop and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-02-24",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-25",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-26",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-02-27",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Gregory of Narek, Abbot and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-02-28",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-01",
+      "title": "SECOND SUNDAY OF LENT",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-02",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-03",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint Katharine Drexel, Virgin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-04",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Casimir"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-05",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-06",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-07",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saints Perpetua and Felicity, Martyrs"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-08",
+      "title": "THIRD SUNDAY OF LENT",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-09",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Frances of Rome, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-10",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-11",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-12",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-13",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-14",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-15",
+      "title": "FOURTH SUNDAY OF LENT",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-16",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-17",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Patrick, Bishop"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-18",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Cyril of Jerusalem, Bishop and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-19",
+      "title": "SAINT JOSEPH, SPOUSE OF THE BLESSED VIRGIN MARY",
+      "season": "Lent",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-20",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-21",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-22",
+      "title": "FIFTH SUNDAY OF LENT",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-23",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": ["Saint Turibius of Mogrovejo, Bishop"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations. Memorials during Lent are observed according to the liturgical rubrics; a bracketed saint is not automatically an obligatory memorial."
+    },
+    {
+      "date": "2026-03-24",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-25",
+      "title": "THE ANNUNCIATION OF THE LORD",
+      "season": "Lent",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-26",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-27",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-28",
+      "title": "Lenten Weekday",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-29",
+      "title": "PALM SUNDAY OF THE PASSION OF THE LORD",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-30",
+      "title": "Monday of Holy Week",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-03-31",
+      "title": "Tuesday of Holy Week",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-01",
+      "title": "Wednesday of Holy Week",
+      "season": "Lent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-02",
+      "title": "Thursday of Holy Week (Holy Thursday)",
+      "season": "Holy Week; Paschal Triduum begins in the evening",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-03",
+      "title": "Friday of the Passion of the Lord (Good Friday)",
+      "season": "Paschal Triduum",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-04",
+      "title": "Holy Saturday",
+      "season": "Paschal Triduum",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-05",
+      "title": "EASTER SUNDAY OF THE RESURRECTION OF THE LORD",
+      "season": "Easter",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-06",
+      "title": "Monday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["t"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Tuesday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-08",
+      "title": "Wednesday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-09",
+      "title": "Thursday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-10",
+      "title": "Friday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-11",
+      "title": "Saturday within the Octave of Easter",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-12",
+      "title": "SECOND SUNDAY OF EASTER (OR SUNDAY OF DIVINE MERCY)",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-13",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Martin I, Pope and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-14",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-15",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-16",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-17",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-18",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-19",
+      "title": "THIRD SUNDAY OF EASTER",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-20",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-21",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Anselm, Bishop and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-22",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-23",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint George, Martyr; Saint Adalbert, Bishop and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-24",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Fidelis of Sigmaringen, Priest and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-25",
+      "title": "Saint Mark, Evangelist",
+      "season": "Easter",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-26",
+      "title": "FOURTH SUNDAY OF EASTER",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-27",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-28",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Peter Chanel, Priest and Martyr; Saint Louis Grignion de Montfort, Priest"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-29",
+      "title": "Saint Catherine of Siena, Virgin and Doctor of the Church",
+      "season": "Easter",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-04-30",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Pius V, Pope"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-01",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Joseph the Worker"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-02",
+      "title": "Saint Athanasius, Bishop and Doctor of the Church",
+      "season": "Easter",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-03",
+      "title": "FIFTH SUNDAY OF EASTER",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-04",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-05",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-06",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-07",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-08",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-09",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-10",
+      "title": "SIXTH SUNDAY OF EASTER",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-11",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-12",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saints Nereus and Achilleus, Martyrs; Saint Pancras, Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-13",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Our Lady of Fatima"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-14",
+      "title": "THE ASCENSION OF THE LORD",
+      "season": "Easter",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": true,
+      "qualification": "Ascension Thursday where retained; Saint Matthias in dioceses transferring Ascension to Sunday. Confirm your diocese.",
+      "variants": [
+        {
+          "date": "2026-05-14",
+          "title": "Saint Matthias, Apostle",
+          "season": "Easter",
+          "rank": "Feast",
+          "optionalMemorials": [],
+          "holyDayOfObligation": false,
+          "qualification": "Applies where Ascension is transferred to May 17."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint Isidore"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-16",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-17",
+      "title": "SEVENTH SUNDAY OF EASTER",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "Seventh Sunday of Easter where Ascension was Thursday; Ascension in dioceses transferring it to Sunday. Confirm your diocese.",
+      "variants": [
+        {
+          "date": "2026-05-17",
+          "title": "THE ASCENSION OF THE LORD",
+          "season": "Easter",
+          "rank": "Solemnity",
+          "optionalMemorials": [],
+          "holyDayOfObligation": false,
+          "qualification": "Applies where Ascension is transferred to Sunday."
+        }
+      ]
+    },
+    {
+      "date": "2026-05-18",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint John I, Pope and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-19",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-20",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Bernardine of Siena, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-21",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Christopher Magallanes, Priest, and Companions, Martyrs"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-22",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": ["Saint Rita of Cascia, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-23",
+      "title": "Easter Weekday",
+      "season": "Easter",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-24",
+      "title": "PENTECOST SUNDAY",
+      "season": "Easter",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-25",
+      "title": "The Blessed Virgin Mary, Mother of the Church (Eighth Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-26",
+      "title": "Saint Philip Neri, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Augustine of Canterbury, Bishop"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-28",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-29",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Paul VI, Pope"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-30",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-05-31",
+      "title": "THE MOST HOLY TRINITY",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-01",
+      "title": "Saint Justin, Martyr (Ninth Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-02",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saints Marcellinus and Peter, Martyrs"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-03",
+      "title": "Saint Charles Lwanga and Companions, Martyrs",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-04",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-05",
+      "title": "Saint Boniface, Bishop and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-06",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Norbert, Bishop; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-07",
+      "title": "USA: THE MOST HOLY BODY AND BLOOD OF CHRIST (Corpus Christi)",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-08",
+      "title": "Weekday (Tenth Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-09",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Ephrem, Deacon and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-10",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-11",
+      "title": "Saint Barnabas, Apostle",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-12",
+      "title": "THE MOST SACRED HEART OF JESUS",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "The Immaculate Heart of the Blessed Virgin Mary; Saint Anthony of Padua, Priest and Doctor of the Church; BVM"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-14",
+      "title": "ELEVENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-15",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-17",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-18",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-19",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Romuald, Abbot"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-20",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-21",
+      "title": "TWELFTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-22",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Paulinus of Nola, Bishop; Saints John Fisher, Bishop, and Thomas More, Martyrs"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-23",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-24",
+      "title": "THE NATIVITY OF SAINT JOHN THE BAPTIST",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-25",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-26",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Cyril of Alexandria, Bishop and Doctor of the Church; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-28",
+      "title": "THIRTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-29",
+      "title": "SAINTS PETER AND PAUL, APOSTLES",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-06-30",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["The First Martyrs of the Holy Roman Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-01",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint Junípero Serra, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-02",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-03",
+      "title": "Saint Thomas, Apostle",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-04",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["USA: Independence Day; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-05",
+      "title": "FOURTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-06",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Maria Goretti, Virgin and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-07",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-08",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-09",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Augustine Zhao Rong, Priest, and Companions, Martyrs"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-11",
+      "title": "Saint Benedict, Abbot",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-12",
+      "title": "FIFTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Henry"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-14",
+      "title": "USA: Saint Kateri Tekakwitha, Virgin",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-15",
+      "title": "Saint Bonaventure, Bishop and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Our Lady of Mount Carmel"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-17",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-18",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint Camillus de Lellis, Priest; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-19",
+      "title": "SIXTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-20",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Apollinaris, Bishop and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Lawrence of Brindisi, Priest and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-22",
+      "title": "Saint Mary Magdalene",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-23",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Bridget, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-24",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Sharbel Makhlūf, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-25",
+      "title": "Saint James, Apostle",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-26",
+      "title": "SEVENTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-28",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-29",
+      "title": "Saints Martha, Mary, and Lazarus",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-30",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Peter Chrysologus, Bishop and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-07-31",
+      "title": "Saint Ignatius of Loyola, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-01",
+      "title": "Saint Alphonsus Liguori, Bishop and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-02",
+      "title": "EIGHTEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-03",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-04",
+      "title": "Saint John Vianney, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["The Dedication of the Basilica of Saint Mary Major"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-06",
+      "title": "The Transfiguration of the Lord",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-07",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Sixtus II, Pope, and Companions, Martyrs; Saint Cajetan, Priest"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-08",
+      "title": "Saint Dominic, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-09",
+      "title": "NINETEENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-10",
+      "title": "Saint Lawrence, Deacon and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-11",
+      "title": "Saint Clare, Virgin",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Jane Frances de Chantal, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saints Pontian, Pope, and Hippolytus, Priest, Martyrs"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-14",
+      "title": "Saint Maximilian Kolbe, Priest and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-15",
+      "title": "THE ASSUMPTION OF THE BLESSED VIRGIN MARY",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "In 2026, the obligation to attend Mass on the Assumption is abrogated in the U.S. because it falls on Saturday. Consult your diocese."
+    },
+    {
+      "date": "2026-08-16",
+      "title": "TWENTIETH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-17",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-18",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-19",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint John Eudes, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-20",
+      "title": "Saint Bernard, Abbot and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-21",
+      "title": "Saint Pius X, Pope",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-22",
+      "title": "The Queenship of the Blessed Virgin Mary",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-23",
+      "title": "TWENTY-FIRST SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Saint Bartholomew, Apostle",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-25",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Louis; Saint Joseph Calasanz, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-26",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-27",
+      "title": "Saint Monica",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-28",
+      "title": "Saint Augustine, Bishop and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-29",
+      "title": "The Passion of Saint John the Baptist",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-30",
+      "title": "TWENTY-SECOND SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-08-31",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-02",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-03",
+      "title": "Saint Gregory the Great, Pope and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-05",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Teresa of Calcutta, Virgin; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-06",
+      "title": "TWENTY-THIRD SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-07",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-08",
+      "title": "The Nativity of the Blessed Virgin Mary",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-09",
+      "title": "USA: Saint Peter Claver, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-10",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-12",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["The Most Holy Name of Mary; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-13",
+      "title": "TWENTY-FOURTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-14",
+      "title": "The Exaltation of the Holy Cross",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-15",
+      "title": "Our Lady of Sorrows",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-16",
+      "title": "Saints Cornelius, Pope, and Cyprian, Bishop, Martyrs",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-17",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Robert Bellarmine, Bishop and Doctor of the Church; Saint Hildegard of Bingen, Virgin and Doctor of the Church"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-18",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-19",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Januarius, Bishop and Martyr; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-20",
+      "title": "TWENTY-FIFTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-21",
+      "title": "Saint Matthew, Apostle and Evangelist",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-22",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-23",
+      "title": "Saint Pius of Pietrelcina, Priest",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-24",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-25",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-26",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saints Cosmas and Damian, Martyrs; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-27",
+      "title": "TWENTY-SIXTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-28",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Wenceslaus, Martyr; Saint Lawrence Ruiz and Companions, Martyrs"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-29",
+      "title": "Saints Michael, Gabriel and Raphael, Archangels",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-09-30",
+      "title": "Saint Jerome, Priest and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-01",
+      "title": "Saint Thérèse of the Child Jesus, Virgin and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-02",
+      "title": "The Holy Guardian Angels",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-03",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-04",
+      "title": "TWENTY-SEVENTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-05",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Faustina Kowalska, Virgin; USA: Blessed Francis Xavier Seelos, Priest"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-06",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Bruno, Priest; USA: Blessed Marie Rose Durocher, Virgin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-07",
+      "title": "Our Lady of the Rosary",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-08",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-09",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Denis, Bishop, and Companions, Martyrs; Saint John Leonardi, Priest; Saint John Henry Newman, Priest and Doctor of the Church"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-10",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-11",
+      "title": "TWENTY-EIGHTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-12",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-13",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Callistus I, Pope and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Saint Teresa of Jesus, Virgin and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Hedwig, Religious; Saint Margaret Mary Alacoque, Virgin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-17",
+      "title": "Saint Ignatius of Antioch, Bishop and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-18",
+      "title": "TWENTY-NINTH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-19",
+      "title": "USA: Saints John de Brébeuf and Isaac Jogues, Priests, and Companions, Martyrs",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["USA: Saint Paul of the Cross, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-22",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint John Paul II, Pope"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint John of Capistrano, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-24",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Anthony Mary Claret, Bishop; BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-25",
+      "title": "THIRTIETH SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-26",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-28",
+      "title": "Saints Simon and Jude, Apostles",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-29",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-30",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-10-31",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-01",
+      "title": "ALL SAINTS",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-02",
+      "title": "The Commemoration of All the Faithful Departed (All Souls’ Day)",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-03",
+      "title": "Weekday (Thirty-First Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Martin de Porres, Religious"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Saint Charles Borromeo, Bishop",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-05",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-07",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-08",
+      "title": "THIRTY-SECOND SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-09",
+      "title": "The Dedication of the Lateran Basilica",
+      "season": "Ordinary Time",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-10",
+      "title": "Saint Leo the Great, Pope and Doctor of the Church",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Saint Martin of Tours, Bishop",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Saint Josaphat, Bishop and Martyr",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-13",
+      "title": "USA: Saint Frances Xavier Cabrini, Virgin",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-14",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-15",
+      "title": "THIRTY-THIRD SUNDAY IN ORDINARY TIME",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Margaret of Scotland; Saint Gertrude, Virgin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-17",
+      "title": "Saint Elizabeth of Hungary, Religious",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "The Dedication of the Basilicas of Saints Peter and Paul, Apostles; USA: Saint Rose Philippine Duchesne, Virgin"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-21",
+      "title": "The Presentation of the Blessed Virgin Mary",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-22",
+      "title": "OUR LORD JESUS CHRIST, KING OF THE UNIVERSE",
+      "season": "Ordinary Time",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-23",
+      "title": "Weekday (Thirty-Fourth or Last Week in Ordinary Time)",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [
+        "Saint Clement I, Pope and Martyr; Saint Columban, Abbot; USA: Blessed Miguel Agustín Pro, Priest and Martyr"
+      ],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-24",
+      "title": "Saint Andrew Dũng-Lạc, Priest, and Companions, Martyrs",
+      "season": "Ordinary Time",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["Saint Catherine of Alexandria, Virgin and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["USA: Thanksgiving Day"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-27",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Weekday",
+      "season": "Ordinary Time",
+      "rank": null,
+      "optionalMemorials": ["BVM"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-29",
+      "title": "FIRST SUNDAY OF ADVENT",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-11-30",
+      "title": "Saint Andrew, Apostle",
+      "season": "Advent",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-01",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Saint Francis Xavier, Priest",
+      "season": "Advent",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Saint John Damascene, Priest and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-05",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-06",
+      "title": "SECOND SUNDAY OF ADVENT",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Saint Ambrose, Bishop and Doctor of the Church",
+      "season": "Advent",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-08",
+      "title": "THE IMMACULATE CONCEPTION OF THE BLESSED VIRGIN MARY (Patronal Feastday of the United States of America)",
+      "season": "Advent",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": true,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Saint Juan Diego Cuauhtlatoatzin"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Our Lady of Loreto"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Saint Damasus I, Pope"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-12",
+      "title": "USA: Our Lady of Guadalupe",
+      "season": "Advent",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-13",
+      "title": "THIRD SUNDAY OF ADVENT",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Saint John of the Cross, Priest and Doctor of the Church",
+      "season": "Advent",
+      "rank": "Memorial",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-20",
+      "title": "FOURTH SUNDAY OF ADVENT",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Saint Peter Canisius, Priest and Doctor of the Church"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": ["Saint John of Kanty, Priest"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Advent Weekday",
+      "season": "Advent",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-25",
+      "title": "THE NATIVITY OF THE LORD (Christmas)",
+      "season": "Christmas",
+      "rank": "Solemnity",
+      "optionalMemorials": [],
+      "holyDayOfObligation": true,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Saint Stephen, The First Martyr",
+      "season": "Christmas",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-27",
+      "title": "THE HOLY FAMILY OF JESUS, MARY AND JOSEPH",
+      "season": "Christmas",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-28",
+      "title": "The Holy Innocents, Martyrs",
+      "season": "Christmas",
+      "rank": "Feast",
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Fifth Day within the Octave of the Nativity of the Lord",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": ["Saint Thomas Becket, Bishop and Martyr"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Sixth Day within the Octave of the Nativity of the Lord",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": [],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Seventh Day within the Octave of the Nativity of the Lord",
+      "season": "Christmas",
+      "rank": null,
+      "optionalMemorials": ["Saint Sylvester I, Pope"],
+      "holyDayOfObligation": false,
+      "qualification": "U.S. Roman Rite; diocesan and parish calendars may differ. Consult your diocese for obligations."
+    }
+  ],
+  "verificationMethod": "Extracted factual labels and printed ranks; 365 unique dates validated; titles reviewed, footnote markers removed, Ascension alternatives and August obligation qualified. Independent liturgical editorial review remains a release gate."
+}
