@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, not yet an iPhone-verified release.** All 90 automated tests and the production build pass. The native app also compiles for the iOS simulator on GitHub’s macOS/Xcode runner. Physical iPhone installation, signing and native runtime behavior still require device verification. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 90 automated tests, production build and native simulator compilation pass. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 

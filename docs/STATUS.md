@@ -10,6 +10,8 @@ This is an implemented development build, **not a production-ready release**. Th
 - TypeScript and Vite production build succeed. SQL/WebAssembly is bundled locally.
 - The complete native app compiles unsigned for the iOS simulator on GitHub’s macOS runner with Xcode 26.6. Portable and native jobs both passed for commit `108c180920853c8cb1a95f700c0fb58ef965cba3`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43600700861. This proves compilation, not device behavior.
 
+- Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
+
 ## Implemented, awaiting native verification
 
 SQLite file protection/backup exclusion/lock behavior, EventKit permissions/event queries/foreground and change refresh, Apple event-editor export, Files backup export/import, local notification delivery, app lifecycle timer recovery, Dynamic Type observation, app-switcher cover and privacy manifest/signing entitlements. See IOS.md for exact device checks.

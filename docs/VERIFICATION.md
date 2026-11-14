@@ -6,7 +6,7 @@
 - `npm run check`: 90 tests across 10 files, 365-date liturgical validation and TypeScript/Vite build pass. New tests cover profile-specific generation, concurrent-refresh idempotency, Ignore across database reopen and encrypted backup/restore, Restore, calendar-month versus user-entered care intervals, manual task dates, tombstones, removed profiles, disabled automatic generation and schema 2 compatibility.
 - Headless Chromium interaction checks pass: onboarding, default dark appearance, home profile → Today task, source details, Ignore/page reload/Restore, primary Prayer navigation and timer recovery. Settings fields fit at 320/390/430/768/1200px and text scales 1 and 1.4. Today and Prayer screenshots were inspected.
 - Fold production icon is opaque RGB 1024×1024; web and launch-screen assets are local. No runtime packages or external calls were added.
-- Updated Swift appearance control, launch-screen storyboard, real iPhone safe areas and native time-input rendering still require native compilation/device confirmation. Browser checks do not establish those behaviors.
+- GitHub macOS CI passed full unsigned iOS simulator compilation for implementation commit `26f5077424db6535b0c7049306df4f10aa217864`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The portable CI job also passed. This includes the new Swift appearance bridge, launch storyboard and icon assets. The redesigned build still needs real iPhone launch, safe-area, native picker and platform-behavior confirmation.
 
 ## Earlier baseline verification
 
