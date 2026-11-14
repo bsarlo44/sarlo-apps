@@ -1,0 +1,204 @@
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { openDatabase, StewardNative } from '../storage/database';
+import { Repository } from '../storage/repository';
+import type { Snapshot, Settings } from '../storage/models';
+import { reconcilePreparations } from '../occasions/service';
+import { reconcileNotifications } from '../notifications/service';
+import { CalendarService } from '../calendar/service';
+import { Capacitor } from '@capacitor/core';
+import { App as NativeApp } from '@capacitor/app';
+let databasePromise: Promise<Repository> | undefined;
+function repository() {
+  return (databasePromise ??= (async () => {
+    const repo = new Repository(await openDatabase());
+    await repo.init();
+    await reconcilePreparations(repo);
+    return repo;
+  })());
+}
+interface Context {
+  repo: Repository;
+  data: Snapshot;
+  run: (work: (repo: Repository) => Promise<unknown>, message?: string) => Promise<boolean>;
+  saveSettings: (s: Settings) => Promise<boolean>;
+  busy: boolean;
+  notify: (message: string) => void;
+  calendar: CalendarService;
+  refreshCalendar: () => Promise<void>;
+  calendarRevision: number;
+}
+const C = createContext<Context | null>(null);
+export function useSteward() {
+  const c = useContext(C);
+  if (!c) throw new Error('Steward is not ready.');
+  return c;
+}
+export function Provider({ children }: { children: ReactNode }) {
+  const [repo, setRepo] = useState<Repository>();
+  const [data, setData] = useState<Snapshot>();
+  const [fatal, setFatal] = useState('');
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [calendarRevision, setRevision] = useState(0);
+  const queue = useRef(Promise.resolve());
+  const calendar = useRef(new CalendarService()).current;
+  const latest = useRef<Snapshot | undefined>(undefined);
+  latest.current = data;
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'ios') return;
+    let listener: { remove: () => Promise<void> } | undefined;
+    const apply = ({ scale }: { scale: number }) =>
+      document.documentElement.style.setProperty('--text-scale', String(scale));
+    void StewardNative.accessibility().then(apply);
+    void StewardNative.addListener('textSizeChanged', apply).then((l) => {
+      listener = l;
+    });
+    return () => {
+      void listener?.remove();
+    };
+  }, []);
+  useEffect(() => {
+    let active = true;
+    void repository()
+      .then(async (r) => {
+        const d = await r.snapshot();
+        if (active) {
+          setRepo(r);
+          setData(d);
+          void reconcileNotifications(r, d).catch(() =>
+            setMessage('Reminders could not refresh. Your records are saved.'),
+          );
+        }
+      })
+      .catch(() => {
+        if (active)
+          setFatal(
+            'Steward could not open your local database. Unlock your iPhone and reopen the app. Existing data has not been reset.',
+          );
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!repo) return;
+    const refresh = () => {
+      if (latest.current?.settings.calendarEnabled)
+        void calendar.refresh(latest.current.settings.calendarIds, () => setRevision((n) => n + 1));
+    };
+    refresh();
+    void calendar.observe(
+      () => (latest.current?.settings.calendarEnabled ? latest.current.settings.calendarIds : []),
+      () => setRevision((n) => n + 1),
+    );
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void reconcilePreparations(repo)
+          .then(() => repo.snapshot())
+          .then(async (d) => {
+            setData(d);
+            await reconcileNotifications(repo, d);
+          })
+          .catch(() => setMessage('Local schedules could not refresh.'));
+        refresh();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    const interval = setInterval(onVisible, 60000);
+    let appListener: { remove: () => Promise<void> } | undefined;
+    if (Capacitor.isNativePlatform())
+      void NativeApp.addListener('appStateChange', (s) => {
+        if (s.isActive) onVisible();
+      }).then((l) => {
+        appListener = l;
+      });
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      clearInterval(interval);
+      void appListener?.remove();
+      void calendar.stop();
+    };
+  }, [repo, calendar]);
+  useEffect(() => {
+    if (!data) return;
+    document.documentElement.dataset.theme = data.settings.theme;
+  }, [data?.settings.theme]);
+  useEffect(() => {
+    if (!message) return;
+    const t = setTimeout(() => setMessage(''), 6500);
+    return () => clearTimeout(t);
+  }, [message]);
+  if (fatal)
+    return (
+      <main className="loading">
+        <h1>Steward</h1>
+        <p role="alert">{fatal}</p>
+        <button onClick={() => location.reload()}>Try opening again</button>
+      </main>
+    );
+  if (!repo || !data)
+    return (
+      <main className="loading">
+        <div className="brand-mark">s</div>
+        <h1>Steward</h1>
+        <p>Opening your private space…</p>
+      </main>
+    );
+  const run = (work: (r: Repository) => Promise<unknown>, success?: string) => {
+    let result = false;
+    const next = queue.current.then(async () => {
+      setBusy(true);
+      try {
+        await work(repo);
+        const d = await repo.snapshot();
+        setData(d);
+        result = true;
+        if (success) setMessage(success);
+        try {
+          await reconcileNotifications(repo, d);
+        } catch {
+          setMessage('Saved. Reminders could not refresh; check notification settings.');
+        }
+      } catch (error) {
+        setMessage(
+          error instanceof Error
+            ? error.message
+            : 'The change could not be saved. Please try again.',
+        );
+      } finally {
+        setBusy(false);
+      }
+    });
+    queue.current = next.catch(() => {});
+    return next.then(() => result);
+  };
+  return (
+    <C.Provider
+      value={{
+        repo,
+        data,
+        run,
+        saveSettings: (s) => run((r) => r.setSettings(s)),
+        busy,
+        notify: setMessage,
+        calendar,
+        refreshCalendar: async () => {
+          await calendar.refresh(latest.current?.settings.calendarIds ?? [], () =>
+            setRevision((n) => n + 1),
+          );
+        },
+        calendarRevision,
+      }}
+    >
+      {children}
+      {message && (
+        <div className="toast" role="status">
+          <span>{message}</span>
+          <button aria-label="Dismiss message" onClick={() => setMessage('')}>
+            ×
+          </button>
+        </div>
+      )}
+    </C.Provider>
+  );
+}

@@ -1,0 +1,41 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen, fireEvent, waitFor, within, cleanup } from '@testing-library/react';
+import { testRepo } from './helpers';
+import { App } from '../src/ui/App';
+import type { Repository } from '../src/storage/repository';
+let repository: Repository;
+vi.mock('../src/storage/database', () => ({
+  openDatabase: async () => repository.db,
+  StewardNative: {},
+}));
+HTMLDialogElement.prototype.showModal = function () {
+  this.setAttribute('open', '');
+};
+HTMLDialogElement.prototype.close = function () {
+  this.removeAttribute('open');
+};
+vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+describe('application workflow with real SQLite', () => {
+  it('skips setup, captures a task, finds Inbox and completes it', async () => {
+    repository = await testRepo();
+    render(<App />);
+    await screen.findByRole('button', { name: 'Set up later' });
+    fireEvent.click(screen.getByRole('button', { name: 'Set up later' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'Quick Add' }));
+    fireEvent.change(screen.getByLabelText('What needs a little care?'), {
+      target: { value: 'Fix backyard gate' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save task' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect((await repository.list('tasks'))[0].title).toBe('Fix backyard gate');
+    fireEvent.click(screen.getAllByRole('button', { name: 'My Life' })[0]);
+    fireEvent.click(within(screen.getByRole('main')).getByRole('button', { name: /Inbox/ }));
+    expect(screen.getByRole('button', { name: 'Complete Fix backyard gate' })).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Complete Fix backyard gate' }));
+    await waitFor(async () => expect((await repository.list('tasks'))[0].status).toBe('completed'));
+    expect(await repository.list('task_completions')).toHaveLength(1);
+    cleanup();
+  });
+});
