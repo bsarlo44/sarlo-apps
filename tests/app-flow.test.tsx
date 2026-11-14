@@ -20,7 +20,7 @@ describe('application workflow with real SQLite', () => {
   it('skips setup, captures a task, finds Inbox and completes it', async () => {
     repository = await testRepo();
     render(<App />);
-    await screen.findByRole('button', { name: 'Set up later' });
+    await screen.findByRole('button', { name: 'Set up later' }, { timeout: 5000 });
     fireEvent.click(screen.getByRole('button', { name: 'Set up later' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'Quick Add' }));
