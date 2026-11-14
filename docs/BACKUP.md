@@ -1,0 +1,17 @@
+# Backup and recovery
+
+Settings → Export encrypted backup. Use a long, unique passphrase (minimum 12 characters), confirm it, and choose a destination. Keep the passphrase separately: it is not saved and cannot be recovered. Choosing a cloud provider in Files transfers the encrypted file to that provider.
+
+Format v1: AES-256-GCM, random 96-bit nonce and 128-bit salt, PBKDF2-HMAC-SHA256 with 600,000 iterations, 256-bit derived key, and authenticated format/KDF metadata. Web Crypto provides the primitives. A passphrase never enters SQLite, preferences, logs or native export calls. The native file picker receives only the encrypted envelope. This is passphrase-based portable backup encryption, not a synchronization protocol or end-to-end sharing system.
+
+Exports contain all owned records, including tombstones/history/private data, identity/category/settings data and explicit calendar links. Raw Apple event caches, notification schedules and the immutable liturgical catalog are excluded (they can be refreshed or are bundled with the app). A running prayer timer is included in the encrypted snapshot but deliberately not resumed on restore.
+
+Restore → select `.steward` file → enter passphrase → review record counts/conflicts → Confirm merge. Authentication, size limits (approximately 25 MB plaintext), format/schema, strict fields and row types are validated before writing. One transaction enforces referential integrity. Wrong passwords, damaged envelopes or unsupported future schemas do not write anything.
+
+Merge-only semantics deliberately keep every existing record/tombstone ID and existing preferences. New IDs are added. No overwrite or destructive replace mode exists. On a fresh install, restored preferences disable calendar access, system backup opt-in and timer resumption until the user explicitly enables them again. Existing export files and Apple events remain unchanged. Preparation/notification data is reconciled after restoration.
+
+Schema 1 restores into the migrated schema 2 database (migration 2 only adds indexes). Before introducing new fields or incompatible changes, add an explicit portable payload migration and tests with an independently created database.
+
+If storage fails an integrity check, Steward does not replace it. Preserve the device/container for a developer to investigate, then restore a known backup into a clean verified installation. Never put an actual database or backup into a public issue.
+
+Permanent local deletion also deletes pending local notifications. It cannot erase files already exported to Files, older system backups or external Apple Calendar events.

@@ -1,0 +1,80 @@
+# Steward
+
+A private, local-first iPhone app for the people and responsibilities entrusted to you.
+
+**Status: implemented development build, not yet an iPhone-verified release.** React/TypeScript production build and automated checks run on Linux. The Swift bridges and Xcode project are included, but no macOS, Xcode, simulator, or connected iPhone was available here. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
+
+## Start developing
+
+Requires Node 22+ (tested with Node 24) and npm.
+
+```sh
+npm ci
+npm run check
+npm run dev
+```
+
+Open the local Vite address. The browser is an explicitly labeled development preview: real SQLite through WebAssembly, persisted to IndexedDB. It does not simulate Apple Calendar or native notifications. Browser storage can be cleared by the browser; it is not iOS file protection. Use fictional data for development.
+
+## Build for iPhone
+
+Use a Mac with Xcode 26 or later, its command line tools, a supported iOS simulator, and an iPhone running **iOS 17+** for final verification. The project uses Capacitor 8.6.2 and Swift Package Manager; CocoaPods is not required.
+
+```sh
+npm ci
+npm run ios:sync
+npm run ios:open
+```
+
+In Xcode, choose your development team and a unique bundle identifier, then select a simulator or paired iPhone and Run. Full steps: [iOS setup and verification](docs/IOS.md).
+
+## What is implemented
+
+- Today, My Life, Discover, persistent Quick Add, skippable onboarding and settings
+- Offline SQLite storage, migrations, integrity checks, transactions and private defaults
+- Inbox, tasks, completion/skip/cancel history, editable areas and local assignments
+- Calendar-anchored, completion-based and actual-mileage routines
+- People, private ideas, annual and one-time occasions, movable holidays and preparation templates
+- Timestamp-based prayer timer with recovery, manual sessions, intentions and history
+- Source-checked factual U.S. 2026 liturgical catalog, diocesan alternatives and official readings link
+- Curated offline suggestions that require explicit acceptance
+- Vehicle profiles, mileage readings and maintenance history
+- AES-GCM encrypted manual backup, integrity validation, restore preview and merge
+- Swift SQLite/file-protection, EventKit and Files bridges; native local notification scheduling
+
+No backend, account, analytics, advertising, AI service, cloud database, or multi-device synchronization. The app makes no automatic external API calls. External source/readings links open only when chosen. Native calendar synchronization is controlled by Apple.
+
+## Continue on GitHub
+
+The source ZIP and Git bundle are portable. No repository has been created in your GitHub account.
+
+To retain the development history from `steward.git.bundle`:
+
+```sh
+git clone steward.git.bundle steward
+cd steward
+git remote remove origin
+git remote add origin https://github.com/YOUR-USERNAME/steward.git
+git push -u origin main
+```
+
+Create an empty **private** GitHub repository first; do not initialize it with a README. The bundle contains source history only, no dependencies or personal app data. To use the source ZIP instead, extract it, run `git init -b main`, `git add .`, and `git commit -m "Initial Steward source"`, then add your GitHub remote and push.
+
+GitHub Actions is included for portable checks and an unsigned iOS simulator compilation. These workflows have not been run on GitHub yet. Keep personal data, backups, signing files, and credentials out of Git. No app hosting service is required.
+
+## Project guide
+
+- [Architecture and schema](docs/ARCHITECTURE.md)
+- [iOS build and device checklist](docs/IOS.md)
+- [Privacy and protection boundaries](docs/PRIVACY.md)
+- [Calendar behavior](docs/CALENDAR.md)
+- [Encrypted backups and recovery](docs/BACKUP.md)
+- [Liturgical data provenance and yearly updates](docs/LITURGY.md)
+- [Recommendation sources](docs/RECOMMENDATIONS.md)
+- [Tests and limitations](docs/TESTING.md)
+- [Implementation plan](docs/PLAN.md)
+- [Current status and release gates](docs/STATUS.md)
+
+Run `npm run format` for source formatting. SQL schema migrations are explicit; never edit a released migration in place.
+
+Original application source is supplied for your continued development. No open-source license has been selected on your behalf. Third-party dependencies and referenced publications retain their own licenses and rights.

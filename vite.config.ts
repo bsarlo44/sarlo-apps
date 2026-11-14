@@ -1,3 +1,12 @@
-import {defineConfig} from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-export default defineConfig({plugins:[react()],base:'./',test:{environment:'node',exclude:['node_modules/**','ios/**'],pool:'forks',maxWorkers:2}});
+export default defineConfig({
+  plugins: [react()],
+  base: './',
+  test: {
+    environment: 'node',
+    exclude: ['node_modules/**', 'ios/**'],
+    pool: 'forks',
+    maxWorkers: 2,
+  },
+});

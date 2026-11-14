@@ -1,0 +1,38 @@
+# Current delivery and release gates
+
+This is a substantial implemented development build, **not a production-ready MVP release**. No native iPhone install has been performed. All requested major modules have source implementations; platform behavior and some release requirements are still unverified.
+
+## Verified in this environment
+
+- Linux x86_64, Node 24, compatible Capacitor major-8 dependencies installed with a lockfile.
+- Automated domain, SQLite, persistence, backup, service and component tests pass. See the included verification report for the final test count.
+- All 365 U.S. 2026 catalog dates pass structural/provenance and selected exception validation.
+- TypeScript and Vite production build succeed. SQL/WebAssembly is bundled locally.
+- Xcode project structure parses and the iOS target is set to 17.0. Native source and plugin registrations are present. This is not a compilation result.
+
+## Implemented, awaiting native verification
+
+SQLite file protection/backup exclusion/lock behavior, EventKit permissions/event queries/foreground and change refresh, Apple event-editor export, Files backup export/import, local notification delivery, app lifecycle timer recovery, Dynamic Type observation, app-switcher cover and privacy manifest/signing entitlements. See IOS.md for exact device checks.
+
+## Release gates
+
+1. Run the included macOS compilation job, fix any compiler/package/signing issues, and install on a physical iPhone. No Mac, Xcode, simulator, Swift compiler or paired iPhone was available during implementation.
+2. Pass the real calendar, notification, timer, protected-storage, backup and offline network inspection matrix. Browser/service tests cannot substitute.
+3. Complete independent liturgical editorial review of the source-checked 2026 extraction, local/jurisdiction qualifications, and relevant publication rights. Future years deliberately remain unavailable until separately verified and bundled.
+4. Verify VoiceOver, larger Dynamic Type, keyboard/focus, contrast, small screens, dark mode, app background/lock, launch speed and hundreds-of-record scrolling on supported iPhones.
+5. Run fault-injection and independent native database backup/restore tests, including denied Files access, canceled picker, low storage and protection while locked. Automated independent-database restoration currently covers portable SQLite.
+6. Choose your bundle identifier, signing team, versioning/distribution and App Store privacy/encryption disclosures. The supplied leaf icon is app-specific source artwork; review its raster rendering before submission.
+
+## Deliberate v1 boundaries and remaining product limits
+
+- No server/account/cloud sync/household invitations. Local member names are assignment labels, not authenticated users. Anyone using the unlocked app can see local records.
+- Browser preview data uses IndexedDB with no native protection guarantee and can be evicted. It is for development; real iPhone data uses the Swift SQLite adapter.
+- Calendar imports are selected one-time snapshots. Export creates one all-day Apple event, not an automatically recurring calendar series. It never modifies an existing Apple event. Exact duplicate imports are rejected; ambiguous matches require review.
+- A routine edit resets its anchor to the selected next due date. Deleted/canceled preparation milestones are not automatically resurrected after reverting an occasion edit. Completion history is preserved.
+- Notification reminders use up to 60 pending slots and a rolling horizon refreshed when Steward runs. Long periods without opening the app may exhaust that horizon. Evening prayer reminders can be refreshed only while the app runs; no background worker knows whether a goal changed on another device.
+- The imported catalog reports printed ranks where available; it is not a full precedence engine for diocesan/parish particular calendars. Only 2026 is bundled.
+- Recommendations are a small source-attributed offline library, with general guidance and manufacturer/veterinarian/local conditions. They require explicit acceptance and do not replace model-specific maintenance instructions.
+- Restore merges new IDs, keeps existing IDs/tombstones/preferences, and has no destructive replacement mode. File/password recovery is impossible if the passphrase is lost.
+- Permanent deletion removes local app records and pending reminders, not Apple events, previously exported files or old system backups.
+
+The GitHub source handoff is ready. No GitHub repository was created or pushed to an account; use README.md to migrate the supplied source/history into your own private repository.
