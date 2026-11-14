@@ -5,7 +5,7 @@
 - 100 tests across 11 files pass, including daily Rosary idempotency, uncheck/reopen/recheck, confession clearing plus metadata-only logging, replay protection, transaction-failure rollback, private-scope constraints, portable-backup exclusion and schema 3 compatibility.
 - Chromium checks pass for one-field/list intentions, prominent readings link, removal of source/version UI, the monstrance symbol, Rosary check/reload/uncheck, confession add/list/cancel/confirm/clear/reload, and a date-only log. Enlarged text has no horizontal overflow at 320/390/430/768/1200px. The rendered Prayer and confession-list screens were inspected with fictional entries.
 - The schema 4 migration preserves existing records. Pending confession text never enters the portable backup or prayer log. Bridge logging is disabled; native/browser secure-delete remains enabled.
-- `npm run check` passes all 100 tests, 365-date liturgical validation and the TypeScript/Vite production build. `npm run ios:sync` passes. Native CI and real-device verification of this update remain required.
+- `npm run check` passes all 100 tests, 365-date liturgical validation and the TypeScript/Vite production build. `npm run ios:sync` passes. Native simulator compilation and portable CI passed for implementation commit `ed3ded2a7b292f1454ce3f542424630f40ffde90`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43637696518. Real-device verification of this update remains required.
 
 ## Fold update
 

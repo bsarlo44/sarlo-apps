@@ -14,7 +14,7 @@ This is an implemented development build, **not a production-ready release**. Th
 
 ## Prayer journal update
 
-Compact intentions, a daily Rosary checkbox, a unified prayer log, and the private confession list are implemented. Confirming confession physically deletes its list in the same transaction that records the date-only journal event. Confession-list contents are excluded from portable backups; strict private scope is enforced in SQLite. The liturgical panel is reduced to season, observance and a prominent readings link, and Prayer uses a monstrance symbol. Automated and browser checks pass; the update still requires an iPhone check.
+Compact intentions, a daily Rosary checkbox, a unified prayer log, and the private confession list are implemented. Confirming confession physically deletes its list in the same transaction that records the date-only journal event. Confession-list contents are excluded from portable backups; strict private scope is enforced in SQLite. The liturgical panel is reduced to season, observance and a prominent readings link, and Prayer uses a monstrance symbol. All 100 automated tests and browser checks pass. Native simulator compilation and portable CI also pass for `ed3ded2a7b292f1454ce3f542424630f40ffde90`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43637696518. The update still requires an iPhone check.
 
 ## Implemented, awaiting native verification
 
