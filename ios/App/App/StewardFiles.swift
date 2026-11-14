@@ -6,7 +6,7 @@ import UIKit
 public class StewardFilesPlugin: CAPPlugin, CAPBridgedPlugin, UIDocumentPickerDelegate {
     public let identifier = "StewardFilesPlugin"
     public let jsName = "StewardFiles"
-    public let pluginMethods = [CAPPluginMethod(name: "saveBackup", returnType: CAPPluginReturnPromise)]
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "saveBackup", returnType: CAPPluginReturnPromise)]
     private var pending: CAPPluginCall?
     private var temporary: URL?
     @objc func saveBackup(_ call: CAPPluginCall) {
