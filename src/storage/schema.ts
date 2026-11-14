@@ -1,8 +1,8 @@
-import {LOCAL_HOME,LOCAL_USER} from './models';
-export const SCHEMA_VERSION=2;
-const meta=`id TEXT PRIMARY KEY, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL, createdBy TEXT NOT NULL REFERENCES users(id), assignedTo TEXT REFERENCES users(id), completedBy TEXT REFERENCES users(id), householdId TEXT NOT NULL REFERENCES households(id), visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','household')), revision INTEGER NOT NULL CHECK(revision>0), deletedAt TEXT`;
-export const migrations=[
-`CREATE TABLE households(id TEXT PRIMARY KEY,name TEXT NOT NULL);
+import { LOCAL_HOME, LOCAL_USER } from './models';
+export const SCHEMA_VERSION = 2;
+const meta = `id TEXT PRIMARY KEY, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL, createdBy TEXT NOT NULL REFERENCES users(id), assignedTo TEXT REFERENCES users(id), completedBy TEXT REFERENCES users(id), householdId TEXT NOT NULL REFERENCES households(id), visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','household')), revision INTEGER NOT NULL CHECK(revision>0), deletedAt TEXT`;
+export const migrations = [
+  `CREATE TABLE households(id TEXT PRIMARY KEY,name TEXT NOT NULL);
 CREATE TABLE users(id TEXT PRIMARY KEY,name TEXT NOT NULL,householdId TEXT NOT NULL REFERENCES households(id));
 INSERT INTO households VALUES('${LOCAL_HOME}','My household');
 INSERT INTO users VALUES('${LOCAL_USER}','Me','${LOCAL_HOME}');
@@ -29,10 +29,23 @@ CREATE INDEX occasions_people ON occasions(personId);
 CREATE INDEX prayer_date ON prayer_sessions(localDate,deletedAt);
 CREATE INDEX task_routine ON tasks(routineId,status);
 CREATE INDEX histories ON task_completions(routineId,occurredAt);`,
-`CREATE INDEX ideas_person ON ideas(personId,deletedAt);
+  `CREATE INDEX ideas_person ON ideas(personId,deletedAt);
 CREATE INDEX mileage_vehicle ON mileage_readings(vehicleId,readAt);
-CREATE INDEX occasions_external ON occasions(externalId);`
+CREATE INDEX occasions_external ON occasions(externalId);`,
 ];
-export interface Statement {sql:string;values?:(string|number|null)[]}
-export interface Database {query<T=Record<string,unknown>>(sql:string,values?:Statement['values']):Promise<T[]>;batch(statements:Statement[]):Promise<void>;close():Promise<void>}
-export async function migrate(db:Database){const [{user_version}]=await db.query<{user_version:number}>('PRAGMA user_version');if(user_version>SCHEMA_VERSION)throw new Error('This database needs a newer version of Steward.');for(let v=user_version;v<SCHEMA_VERSION;v++)await db.batch([{sql:migrations[v]},{sql:`PRAGMA user_version=${v+1}`}]);}
+export interface Statement {
+  sql: string;
+  values?: (string | number | null)[];
+}
+export interface Database {
+  query<T = Record<string, unknown>>(sql: string, values?: Statement['values']): Promise<T[]>;
+  batch(statements: Statement[]): Promise<void>;
+  close(): Promise<void>;
+}
+export async function migrate(db: Database) {
+  const [{ user_version }] = await db.query<{ user_version: number }>('PRAGMA user_version');
+  if (user_version > SCHEMA_VERSION)
+    throw new Error('This database needs a newer version of Steward.');
+  for (let v = user_version; v < SCHEMA_VERSION; v++)
+    await db.batch([{ sql: migrations[v] }, { sql: `PRAGMA user_version=${v + 1}` }]);
+}
