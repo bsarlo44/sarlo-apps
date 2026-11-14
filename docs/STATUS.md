@@ -35,4 +35,4 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 - Restore merges new IDs, keeps existing IDs/tombstones/preferences, and has no destructive replacement mode. File/password recovery is impossible if the passphrase is lost.
 - Permanent deletion removes local app records and pending reminders, not Apple events, previously exported files or old system backups.
 
-The GitHub source handoff is ready. No GitHub repository was created or pushed to an account; use README.md to migrate the supplied source/history into your own private repository.
+The complete source and development history are maintained in the private repository `bsarlo44/sarlo-apps`, with the project at the repository root. See README.md for local cloning and docs/CLOUD.md for selecting this repository in Codex Cloud.

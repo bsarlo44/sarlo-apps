@@ -44,28 +44,30 @@ In Xcode, choose your development team and a unique bundle identifier, then sele
 
 No backend, account, analytics, advertising, AI service, cloud database, or multi-device synchronization. The app makes no automatic external API calls. External source/readings links open only when chosen. Native calendar synchronization is controlled by Apple.
 
-## Continue on GitHub
+## Continue development
 
-The source ZIP and Git bundle are portable. No repository has been created in your GitHub account.
+Steward is maintained in the private repository [bsarlo44/sarlo-apps](https://github.com/bsarlo44/sarlo-apps). The project files live at the repository root, and the original development history is preserved.
 
-To retain the development history from `steward.git.bundle`:
+On your Mac:
 
 ```sh
-git clone steward.git.bundle steward
-cd steward
-git remote remove origin
-git remote add origin https://github.com/YOUR-USERNAME/steward.git
-git push -u origin main
+git clone https://github.com/bsarlo44/sarlo-apps.git
+cd sarlo-apps
+npm ci
+npm run check
 ```
 
-Create an empty **private** GitHub repository first; do not initialize it with a README. The bundle contains source history only, no dependencies or personal app data. To use the source ZIP instead, extract it, run `git init -b main`, `git add .`, and `git commit -m "Initial Steward source"`, then add your GitHub remote and push.
+After installing Xcode 26+, run `npm run ios:sync` and `npm run ios:open` to begin iPhone testing. Authenticate to GitHub through your usual browser/credential manager when cloning the private repository; never paste tokens into source files.
 
-GitHub Actions is included for portable checks and an unsigned iOS simulator compilation. These workflows have not been run on GitHub yet. Keep personal data, backups, signing files, and credentials out of Git. No app hosting service is required.
+For Codex Cloud, select this repository and the `main` branch in the environment/repository settings. Use `bash scripts/cloud-setup.sh` as the setup command. The cloud machine supports portable development and tests; iPhone installation/signing still uses Xcode on your Mac. See [Cloud setup](docs/CLOUD.md).
+
+GitHub Actions runs portable checks and an unsigned iOS simulator compilation. Keep personal data, backups, signing files, and credentials out of Git. No app hosting service is required.
 
 ## Project guide
 
 - [Original product specification](docs/SPECIFICATION.md)
 
+- [Cloud setup](docs/CLOUD.md)
 - [Architecture and schema](docs/ARCHITECTURE.md)
 - [iOS build and device checklist](docs/IOS.md)
 - [Privacy and protection boundaries](docs/PRIVACY.md)
