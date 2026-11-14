@@ -10,6 +10,7 @@ public class StewardNativePlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "StewardNative"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "accessibility", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "appearance", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "query", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "batch", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "configureProtection", returnType: CAPPluginReturnPromise),
@@ -25,6 +26,16 @@ public class StewardNativePlugin: CAPPlugin, CAPBridgedPlugin {
     deinit { if let observer = textObserver { NotificationCenter.default.removeObserver(observer) } }
     @objc func accessibility(_ call: CAPPluginCall) {
         DispatchQueue.main.async { call.resolve(["scale": UIFont.preferredFont(forTextStyle: .body).pointSize / 17.0]) }
+    }
+    @objc func appearance(_ call: CAPPluginCall) {
+        let theme = call.getString("theme") ?? "dark"
+        DispatchQueue.main.async {
+            let style: UIUserInterfaceStyle = theme == "dark" ? .dark : theme == "light" ? .light : .unspecified
+            self.bridge?.viewController?.view.window?.overrideUserInterfaceStyle = style
+            self.bridge?.viewController?.overrideUserInterfaceStyle = style
+            self.bridge?.viewController?.setNeedsStatusBarAppearanceUpdate()
+            call.resolve()
+        }
     }
     private let work = DispatchQueue(label: "app.steward.database", qos: .userInitiated)
     private var database: OpaquePointer?

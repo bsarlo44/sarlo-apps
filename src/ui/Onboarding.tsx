@@ -9,12 +9,12 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
   const [title, setTitle] = useState('');
   const [date, setDate] = useState('');
   const titles = [
-    'A little attention.\nA life well cared for.',
-    'Make room for your life.',
-    'Remember their days.',
-    'A window into your calendar.',
-    'Begin with a quiet moment.',
-    'A simple place to begin.',
+    'Welcome to Steward',
+    'Choose your areas',
+    'Important dates',
+    'Apple Calendar',
+    'Prayer goal',
+    'Ready to start',
   ];
   const icons = [Leaf, Heart, CalendarDays, CalendarDays, Cross, Check];
   const Icon = icons[step];
@@ -25,19 +25,19 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
     <Modal title="Welcome to Steward" onClose={() => void finish()}>
       <div className="onboarding">
         <div className="onboard-art">
-          <Icon size={42} strokeWidth={1} />
-          <span className="art-orbit orbit-one" />
-          <span className="art-orbit orbit-two" />
+          {step === 0 ? (
+            <img src="/brand/fold.png" className="onboard-logo" alt="" />
+          ) : (
+            <Icon size={34} strokeWidth={1.6} />
+          )}
         </div>
-        <span className="eyebrow">
-          {step === 0 ? 'A QUIETER KIND OF APP' : `YOUR STEWARD · ${step + 1} OF 6`}
-        </span>
+        <span className="eyebrow">{`SETUP · ${step + 1} OF 6`}</span>
         <h2>{titles[step]}</h2>
         {step === 0 && (
           <>
             <p>
-              Care for the people, possessions, and responsibilities entrusted to you. One
-              thoughtful moment at a time.
+              Tasks, maintenance, important dates and prayer in one place. Your records stay on this
+              device.
             </p>
             <div className="privacy-callout">
               <ShieldCheck size={23} />
@@ -143,10 +143,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
         )}
         {step === 4 && (
           <>
-            <p>
-              A little dependable time with God. Begin with fifteen minutes, and choose a goal that
-              suits this season of life.
-            </p>
+            <p>Set a daily prayer goal. The timer and manual log track your sessions.</p>
             <Field label="Daily prayer goal (minutes)">
               <input
                 type="number"
@@ -167,8 +164,8 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
         )}
         {step === 5 && (
           <p>
-            You don’t need to organize your whole life today. Add one thing, remember someone, or
-            make a little room for prayer.
+            Add vehicle, home, pet and family profiles under My Life to populate your task list with
+            relevant suggestions. You can ignore suggestions you don’t need.
           </p>
         )}
         <div className="onboard-dots" aria-label={`Step ${step + 1} of 6`}>
@@ -181,7 +178,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
           disabled={busy}
           onClick={() => (step === 5 ? void finish() : setStep(step + 1))}
         >
-          {step === 0 ? 'Make a little room' : step === 5 ? 'Open Today' : 'Continue'}
+          {step === 0 ? 'Get started' : step === 5 ? 'Open Today' : 'Continue'}
           <ArrowRight size={18} />
         </button>
         {step < 5 && (

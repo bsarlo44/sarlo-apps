@@ -63,7 +63,10 @@ export function validatePayload(input: unknown): BackupPayload {
     if (!BACKUP_TABLES.includes(table as (typeof BACKUP_TABLES)[number]))
       throw new Error('Backup contains an unsupported table.');
   for (const table of BACKUP_TABLES)
-    if (!payload.tables[table]) throw new Error(`Backup is missing ${table}.`);
+    if (!payload.tables[table]) {
+      if (table === 'care_profiles' && payload.schemaVersion < 3) payload.tables[table] = [];
+      else throw new Error(`Backup is missing ${table}.`);
+    }
   if (
     payload.tables.households.length !== 1 ||
     payload.tables.households[0].id !== LOCAL_HOME ||
@@ -212,6 +215,7 @@ export async function eraseAll(repo: Repository) {
     'prayer_sessions',
     'prayer_intentions',
     'people',
+    'care_profiles',
     'occasion_preparation_templates',
     'liturgical_calendar_entries',
     'settings',

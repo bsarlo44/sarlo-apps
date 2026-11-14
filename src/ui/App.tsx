@@ -1,36 +1,38 @@
 import { useState, useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
 import {
-  Sun,
-  Heart,
-  Compass,
+  ListChecks,
+  LayoutGrid,
   Settings,
   Plus,
   ArrowRight,
   CalendarDays,
   ChevronRight,
-  Lock,
-  Leaf,
-  BookOpen,
   Inbox,
   Cross,
-  Check,
   RefreshCw,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Provider, useSteward } from './context';
-import { Section, Empty, LifeIcon } from './components';
+import { Section, Empty } from './components';
 import { QuickAdd } from './QuickAdd';
 import { Life, TaskList } from './Life';
 import { Prayer } from './Prayer';
-import { Discover } from './Discover';
 import { SettingsView, CalendarView } from './Settings';
+import { Profiles } from './Profiles';
 import { Onboarding } from './Onboarding';
 import { localDate, displayDate, daysBetween } from '../tasks/dates';
 import { relevantTasks, mileageDue } from '../tasks/service';
 import { eventsForDate } from '../calendar/service';
 import { nextOccasion } from '../occasions/service';
 import { secondsForDate } from '../prayer/timer';
-type View = 'Today' | 'My Life' | 'Discover' | 'Prayer' | 'Settings' | 'Calendar';
+import { suggestionKey } from '../recommendations/service';
+type View = 'Today' | 'My Life' | 'Prayer' | 'Settings' | 'Calendar' | 'Profiles';
+const tabs = [
+  ['Today', ListChecks],
+  ['My Life', LayoutGrid],
+  ['Prayer', Cross],
+] as const;
 export function App() {
   return (
     <Provider>
@@ -48,157 +50,126 @@ function Shell() {
     setView(next);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
+  const life = (section: string) => {
+    setLifeKey(section);
+    nav('My Life');
+  };
   return (
-    <div className="app-shell">
+    <div className="app-shell refined">
       <aside className="sidebar">
         <button className="brand" aria-label="Steward home" onClick={() => nav('Today')}>
-          <span className="brand-mark">
-            <Leaf size={23} strokeWidth={1.2} />
-          </span>
-          <span>
-            steward<span className="brand-period">.</span>
-          </span>
+          <img src="/brand/fold.png" alt="" className="fold-logo" />
+          <span>Steward</span>
         </button>
-        <span className="sidebar-label">A LITTLE CARE, EVERY DAY</span>
         <nav aria-label="Main navigation">
-          {(
-            [
-              ['Today', Sun],
-              ['My Life', Heart],
-              ['Discover', Compass],
-            ] as const
-          ).map(([name, Icon]) => (
+          {tabs.map(([name, Icon]) => (
             <button
-              className={view === name ? 'active' : ''}
               key={name}
+              className={view === name ? 'active' : ''}
+              aria-current={view === name ? 'page' : undefined}
               onClick={() => {
                 setLifeKey('');
                 nav(name);
               }}
             >
-              <Icon size={21} strokeWidth={1.6} />
+              <Icon size={21} />
               {name}
-              {view === name && <span className="nav-dot" />}
             </button>
           ))}
         </nav>
         <button className="sidebar-add" onClick={() => setQuick(true)}>
           <Plus size={19} />
-          Quick Add <span>⌘ K</span>
+          Add item<span>⌘ K</span>
         </button>
         <div className="sidebar-divider" />
-        <span className="sidebar-label">CLOSE AT HAND</span>
         <div className="sidebar-shortcuts">
-          <button
-            onClick={() => {
-              setLifeKey('Inbox');
-              nav('My Life');
-            }}
-          >
+          <button onClick={() => life('Inbox')}>
             <Inbox size={18} />
-            Inbox{' '}
-            <span>
-              {data.tasks.filter((t) => t.status === 'open' && !t.categoryId && !t.dueDate)
-                .length || ''}
-            </span>
+            Inbox
           </button>
-          <button
-            onClick={() => {
-              setLifeKey('Important Dates');
-              nav('My Life');
-            }}
-          >
+          <button onClick={() => life('Important Dates')}>
             <CalendarDays size={18} />
-            Important Dates
+            Important dates
           </button>
-          <button onClick={() => nav('Prayer')}>
-            <Cross size={18} />
-            Prayer
+          <button onClick={() => nav('Profiles')}>
+            <SlidersHorizontal size={18} />
+            Profiles & suggestions
           </button>
         </div>
         <div className="sidebar-bottom">
-          <div className="sidebar-quote">
-            <span aria-hidden="true">❧</span>
-            <p>
-              Faithful in the
-              <br />
-              little things.
-            </p>
-          </div>
-          <button className={view === 'Settings' ? 'active' : ''} onClick={() => nav('Settings')}>
+          <button onClick={() => nav('Settings')}>
             <Settings size={18} />
             Settings
           </button>
-          <div className="local-label">
-            <Lock size={12} />
-            Private. On this device.
-          </div>
+          <div className="local-label">Stored on this device</div>
         </div>
       </aside>
       <div className="workspace">
         <header className="topbar">
-          <button className="mobile-brand" onClick={() => nav('Today')}>
-            steward<span>.</span>
+          <button className="mobile-brand" aria-label="Steward home" onClick={() => nav('Today')}>
+            <img src="/brand/fold.png" className="fold-logo" alt="" />
+            <span>Steward</span>
           </button>
-          <div className="breadcrumb">
-            <Leaf size={14} />
-            <span>Your little corner of calm</span>
-          </div>
+          <span className="desktop-page-label">
+            {view === 'Profiles' ? 'Profiles & suggestions' : view}
+          </span>
           <div className="topbar-right">
             {Capacitor.getPlatform() !== 'ios' && (
               <span className="preview-badge">Browser development preview</span>
             )}
-            <span className="private-chip">
-              <span /> LOCAL & PRIVATE
-            </span>
             <button className="icon-button" onClick={() => nav('Settings')} aria-label="Settings">
-              <Settings size={20} strokeWidth={1.5} />
+              <Settings size={21} />
             </button>
           </div>
         </header>
         <main className="main-content" id="main">
           <div key={view === 'My Life' ? view + lifeKey : view} className="page-content">
-            {view === 'Today' && <Today navigate={nav} onAdd={() => setQuick(true)} />}{' '}
-            {view === 'My Life' && <Life initialView={lifeKey} />}{' '}
-            {view === 'Discover' && <Discover />}{' '}
-            {view === 'Prayer' && <Prayer onBack={() => nav('Today')} />}{' '}
+            {view === 'Today' && (
+              <Today
+                navigate={nav}
+                onAdd={() => setQuick(true)}
+                onDates={() => life('Important Dates')}
+              />
+            )}
+            {view === 'My Life' && (
+              <Life initialView={lifeKey} onProfiles={() => nav('Profiles')} />
+            )}
+            {view === 'Prayer' && <Prayer onBack={() => nav('Today')} />}
             {view === 'Settings' && (
-              <SettingsView onBack={() => nav('Today')} onOnboard={() => setWelcome(true)} />
-            )}{' '}
+              <SettingsView
+                onBack={() => nav('Today')}
+                onOnboard={() => setWelcome(true)}
+                onProfiles={() => nav('Profiles')}
+              />
+            )}
             {view === 'Calendar' && <CalendarView onBack={() => nav('Today')} />}
+            {view === 'Profiles' && (
+              <Profiles onBack={() => life('')} onVehicles={() => life('Vehicles')} />
+            )}
           </div>
-          <footer className="page-footer">
-            <Leaf size={15} />
-            <span>A little attention goes a long way.</span>
-          </footer>
         </main>
       </div>
       <button className="floating-add" aria-label="Quick Add" onClick={() => setQuick(true)}>
-        <Plus size={26} />
+        <Plus size={25} />
       </button>
       <nav className="bottom-nav" aria-label="Main navigation">
-        {(
-          [
-            ['Today', Sun],
-            ['My Life', Heart],
-            ['Discover', Compass],
-          ] as const
-        ).map(([name, Icon]) => (
+        {tabs.map(([name, Icon]) => (
           <button
             key={name}
             className={view === name ? 'active' : ''}
+            aria-current={view === name ? 'page' : undefined}
             onClick={() => {
               setLifeKey('');
               nav(name);
             }}
           >
-            <Icon size={22} strokeWidth={1.7} />
+            <Icon size={22} />
             <span>{name}</span>
           </button>
         ))}
       </nav>
       <KeyboardAdd onAdd={() => setQuick(true)} />
-      {quick && <QuickAdd onClose={() => setQuick(false)} />}{' '}
+      {quick && <QuickAdd onClose={() => setQuick(false)} />}
       {(!data.settings.onboarded || welcome) && <Onboarding onClose={() => setWelcome(false)} />}
     </div>
   );
@@ -216,80 +187,82 @@ function KeyboardAdd({ onAdd }: { onAdd: () => void }) {
   }, [onAdd]);
   return null;
 }
-function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => void }) {
+function Today({
+  navigate,
+  onAdd,
+  onDates,
+}: {
+  navigate: (v: View) => void;
+  onAdd: () => void;
+  onDates: () => void;
+}) {
   const { data, calendar, refreshCalendar } = useSteward();
   const [expanded, setExpanded] = useState(false);
   const [overdue, setOverdue] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const today = localDate();
+  const suggested = data.tasks.filter(
+    (t) => t.status === 'open' && suggestionKey(t) && (!t.dueDate || t.dueDate <= today),
+  );
   const tasks = [
     ...new Map(
-      [...relevantTasks(data.tasks, today), ...mileageDue(data)].map((t) => [t.id, t]),
+      [...relevantTasks(data.tasks, today), ...mileageDue(data), ...suggested].map((t) => [
+        t.id,
+        t,
+      ]),
     ).values(),
   ];
   const earlier = tasks.filter((t) => t.dueDate && t.dueDate < today);
-  const current = tasks.filter((t) => !t.dueDate || t.dueDate >= today);
+  const current = tasks
+    .filter((t) => !t.dueDate || t.dueDate >= today)
+    .sort(
+      (a, b) => Number(!!suggestionKey(a)) - Number(!!suggestionKey(b)) || b.priority - a.priority,
+    );
   const occasions = data.occasions
-    .map((o) => ({ occasion: o, date: nextOccasion(o, today) }))
+    .map((occasion) => ({ occasion, date: nextOccasion(occasion, today) }))
     .filter((o) => o.date && daysBetween(today, o.date) <= 42)
     .sort((a, b) => a.date!.localeCompare(b.date!))
     .slice(0, 3);
-  const prayerSeconds = secondsForDate(data.prayer_sessions, today);
-  const prayerMinutes = Math.floor(prayerSeconds / 60);
+  const minutes = Math.floor(secondsForDate(data.prayer_sessions, today) / 60);
   const events = data.settings.calendarEnabled ? eventsForDate(calendar.events, today) : [];
   return (
     <>
       <div className="today-heading">
         <div>
-          <div className="date-label">
-            <span className="date-line" />
-            {displayDate(today, { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase()}
-          </div>
-          <h1>
-            A little care.
-            <br />
-            <em>A meaningful day.</em>
-          </h1>
-          <p>For the people and things entrusted to you.</p>
+          <p className="date-label">
+            {displayDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}
+          </p>
+          <h1>Your day</h1>
         </div>
-        <div className="botanical" aria-hidden="true">
-          <svg viewBox="0 0 220 220" fill="none">
-            <circle cx="112" cy="111" r="89" fill="currentColor" opacity=".055" />
-            <path
-              d="M103 194C111 153 119 116 149 50M117 135C84 133 63 116 60 87C90 85 111 102 117 135ZM130 102C160 103 181 87 184 61C156 61 136 78 130 102ZM108 166C77 164 62 148 61 125C86 125 104 142 108 166ZM145 70C122 63 114 44 119 22C141 30 151 49 145 70Z"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <span>Rooted in what matters.</span>
-        </div>
+        <button className="primary desktop-add" onClick={onAdd}>
+          <Plus size={18} />
+          Add
+        </button>
       </div>
       <div className="today-layout">
         <div className="today-main">
           <Section
-            title="The day ahead"
+            title="Schedule"
             aside={
               <button className="text-button small" onClick={() => navigate('Calendar')}>
-                Calendar <ArrowRight size={15} />
+                Calendar
+                <ArrowRight size={15} />
               </button>
             }
           >
             <div className="calendar-card">
               {!data.settings.calendarEnabled ? (
                 <button className="calendar-connect" onClick={() => navigate('Calendar')}>
-                  <span className="calendar-icon">
-                    <CalendarDays size={24} strokeWidth={1.4} />
-                  </span>
+                  <CalendarDays size={23} />
                   <span>
-                    <strong>Keep your family’s rhythm in view</strong>
+                    <strong>Connect Apple Calendar</strong>
                     <small>
                       {calendar.supported
-                        ? 'Connect the Apple calendars you choose.'
-                        : 'Apple Calendar connects in the iPhone app.'}
+                        ? 'Choose which calendars to display.'
+                        : 'Available in the iPhone app.'}
                     </small>
                   </span>
-                  <Plus size={19} />
+                  <ChevronRight size={18} />
                 </button>
               ) : (
                 <>
@@ -309,31 +282,24 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
                           <div>
                             <h3>{e.title}</h3>
                             <small>
-                              {e.location ||
-                                calendar.calendars.find((c) => c.id === e.calendarId)?.title}
+                              {calendar.calendars.find((c) => c.id === e.calendarId)?.title ??
+                                'Calendar'}
+                              {e.location ? ` · ${e.location}` : ''}
                             </small>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="calendar-quiet">
-                      <Sun size={21} />
-                      <p>
-                        {calendar.permission === 'denied'
-                          ? 'Calendar access is off.'
-                          : 'No events in your selected calendars today.'}
-                      </p>
-                    </div>
+                    <p className="schedule-empty">No events scheduled today.</p>
                   )}
                   <div className="calendar-status">
-                    <small>
-                      {calendar.stale
-                        ? 'Calendar may be out of date'
-                        : calendar.lastRefreshed
+                    <span>
+                      {calendar.error ||
+                        (calendar.lastRefreshed
                           ? `Updated ${new Date(calendar.lastRefreshed).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
-                          : 'Choose calendars to display'}
-                    </small>
+                          : 'Calendar has not refreshed yet.')}
+                    </span>
                     <button
                       className="icon-button"
                       aria-label="Refresh calendar"
@@ -347,7 +313,7 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
                         }
                       }}
                     >
-                      <RefreshCw size={14} />
+                      <RefreshCw size={16} />
                     </button>
                   </div>
                 </>
@@ -355,27 +321,23 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
             </div>
           </Section>
           <Section
-            title="A few things to care for"
-            aside={
-              <span className="section-count">
-                {current.length ? `${current.length} for today` : 'At your own pace'}
-              </span>
-            }
+            title="Things to do"
+            aside={<span className="section-count">{current.length} today</span>}
           >
             <div className="today-task-card">
               {current.length ? (
                 <TaskList tasks={expanded ? current : current.slice(0, 5)} />
               ) : (
-                <Empty icon={<Leaf size={28} strokeWidth={1.2} />} title="A little breathing room.">
-                  Nothing is scheduled for today. Notice what needs your care, or simply be present.
+                <Empty title="No tasks for today">
                   <button className="text-button center" onClick={onAdd}>
-                    <Plus size={16} /> Add a thought or task
+                    <Plus size={16} />
+                    Add task
                   </button>
                 </Empty>
               )}
               {current.length > 5 && (
                 <button className="expand-button" onClick={() => setExpanded(!expanded)}>
-                  {expanded ? 'Show fewer' : `See ${current.length - 5} more tasks`}
+                  {expanded ? 'Show fewer' : `Show ${current.length - 5} more`}
                   <ChevronRight size={15} />
                 </button>
               )}
@@ -383,10 +345,11 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
                 <>
                   <button className="earlier-toggle" onClick={() => setOverdue(!overdue)}>
                     <span>
-                      From earlier <small>{earlier.length}</small>
+                      Earlier <small>{earlier.length}</small>
                     </span>
                     <span>
-                      {overdue ? 'Close' : 'When you have a moment'} <ChevronRight size={14} />
+                      {overdue ? 'Hide' : 'Show'}
+                      <ChevronRight size={14} />
                     </span>
                   </button>
                   {overdue && <TaskList tasks={earlier} />}
@@ -394,55 +357,21 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
               )}
             </div>
           </Section>
-          <button className="quick-capture" onClick={onAdd}>
-            <span className="capture-plus">
-              <Plus size={20} />
-            </span>
+          <button className="compact-prayer" onClick={() => navigate('Prayer')}>
+            <Cross size={21} />
             <span>
-              <strong>Something on your mind?</strong>
-              <small>Set it down here. Sort it out later.</small>
+              <strong>Prayer</strong>
+              <small>
+                {data.settings.timer
+                  ? 'Timer in progress'
+                  : `${minutes} of ${data.settings.prayerGoal} minutes today`}
+              </small>
             </span>
-            <span className="keyboard-hint">⌘ K</span>
+            <ChevronRight size={18} />
           </button>
         </div>
         <aside className="today-aside">
-          <section className="prayer-summary">
-            <div className="prayer-summary-top">
-              <span className="eyebrow">
-                <span className="tiny-cross">✧</span> A QUIET MOMENT
-              </span>
-              <Cross size={19} strokeWidth={1} />
-            </div>
-            <h2>
-              Make room
-              <br />
-              for prayer.
-            </h2>
-            <p>
-              Bring your day, and the people
-              <br />
-              on your heart.
-            </p>
-            <div className="prayer-progress">
-              <span
-                style={{
-                  width: `${Math.min(100, (prayerSeconds / (data.settings.prayerGoal * 60)) * 100)}%`,
-                }}
-              />
-            </div>
-            <div className="prayer-goal">
-              <strong>{prayerMinutes} min</strong>
-              <span>of {data.settings.prayerGoal} today</span>
-            </div>
-            <button className="prayer-button" onClick={() => navigate('Prayer')}>
-              {data.settings.timer ? 'Return to prayer' : 'Begin a little quiet time'}
-              <ArrowRight size={17} />
-            </button>
-            <button className="readings-shortcut" onClick={() => navigate('Prayer')}>
-              <BookOpen size={15} /> Prayer intentions & daily readings
-            </button>
-          </section>
-          <Section title="On the horizon">
+          <Section title="Upcoming dates">
             <div className="horizon">
               {occasions.length ? (
                 occasions.map(({ occasion: o, date }) => (
@@ -456,35 +385,28 @@ function Today({ navigate, onAdd }: { navigate: (v: View) => void; onAdd: () => 
                       <small>
                         {daysBetween(today, date!) === 0
                           ? 'Today'
-                          : `In ${daysBetween(today, date!)} days`}{' '}
-                        · {o.preparation} preparation
+                          : `In ${daysBetween(today, date!)} days`}
                       </small>
                     </div>
                   </div>
                 ))
               ) : (
-                <div className="horizon-empty">
-                  <CalendarDays size={22} strokeWidth={1.2} />
-                  <h3>Good days are worth remembering.</h3>
-                  <p>Keep birthdays, anniversaries, and a little preparation close.</p>
-                </div>
+                <p className="small muted">No important dates in the next six weeks.</p>
               )}
-              <button className="text-button small" onClick={() => navigate('My Life')}>
-                Your important dates <ArrowRight size={15} />
+              <button className="text-button small" onClick={onDates}>
+                Manage dates
+                <ArrowRight size={15} />
               </button>
             </div>
           </Section>
-          <div className="quiet-note">
-            <span>“</span>
-            <p>
-              It is not how much we do,
-              <br />
-              but how much love we put
-              <br />
-              into the doing.
-            </p>
-            <small>— Saint Teresa of Calcutta</small>
-          </div>
+          <button className="profiles-shortcut" onClick={() => navigate('Profiles')}>
+            <SlidersHorizontal size={21} />
+            <span>
+              <strong>Profiles & suggestions</strong>
+              <small>Vehicle, home, pet and family tasks</small>
+            </span>
+            <ChevronRight size={17} />
+          </button>
         </aside>
       </div>
     </>

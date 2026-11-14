@@ -3,7 +3,7 @@
 React components call domain services and a repository. Only adapters touch native plugins or SQLite. No application server is involved.
 
 ```
-src/ui → tasks / occasions / prayer / calendar / notifications / backup
+src/ui → tasks / recommendations / occasions / prayer / calendar / notifications / backup
                   ↓
              Repository → Database interface
                              ├ iOS: Swift SQLite3, protected local file
@@ -12,7 +12,7 @@ src/ui → tasks / occasions / prayer / calendar / notifications / backup
 
 `src/storage/models.ts` defines records. `schema.ts` contains versioned normalized SQLite migrations. `repository.ts` owns parameterized record writes and explicit private/household queries. Native bridges are ordinary app-local Capacitor plugins registered in `StewardViewController`; there is no external native plugin dependency for SQLite or EventKit. Capacitor App handles foreground events; Local Notifications handles iOS local reminders.
 
-The schema has local users/households, categories, vehicles/readings, people, routines, tasks/completions, occasions, preparation links/templates, ideas, prayer sessions/intentions, calendar links, notification metadata, settings and a reserved liturgical table. Immutable liturgical catalog data is shipped as JSON, separate from user data; active preparation template preferences are stored in settings. The normalized preparation-link table records generated milestones. Calendar event contents are memory-only.
+The schema has local care profiles (home, pet, family), users/households, categories, vehicles/readings, people, routines, tasks/completions, occasions, preparation links/templates, ideas, prayer sessions/intentions, calendar links, notification metadata, settings and a reserved liturgical table. Immutable liturgical catalog data is shipped as JSON, separate from user data; active preparation template preferences are stored in settings. The normalized preparation-link table records generated milestones. Calendar event contents are memory-only.
 
 Absolute instants are ISO UTC timestamps. Date-only fields are `YYYY-MM-DD`, never UTC midnight birthdays. Prayer sessions retain the session’s starting IANA time zone and are split at its local midnight. Calendar events distinguish all-day data from timed events. No time-zone arithmetic uses fixed 24-hour offsets for local reminder scheduling.
 
@@ -30,4 +30,4 @@ Record IDs are UUIDs. Steward-owned personal records carry creator, assignee, co
 
 ## Migrations
 
-`PRAGMA user_version` selects ordered migrations; each migration and its version update are one transaction. Startup performs `quick_check`. A corrupt database is reported, never silently replaced. Backups include an explicit schema version and are validated against strict row schemas. Schema 1 and 2 share record fields; migration 2 adds indexes. Future field changes must add a payload migration and fixtures before accepting older backups.
+`PRAGMA user_version` selects ordered migrations; each migration and its version update are one transaction. Startup performs `quick_check`. A corrupt database is reported, never silently replaced. Backups include an explicit schema version and are validated against strict row schemas. Schema 1 and 2 share record fields; migration 2 adds indexes. Migration 3 adds care_profiles without altering existing tables. Schema 1/2 backup payloads gain an empty care_profiles table before validation/merge; new preference fields have backward-compatible defaults. Suggestion state lives in task generation keys, completion history and ignoredSuggestions preferences. Future field changes must add a payload migration and fixtures before accepting older backups.

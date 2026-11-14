@@ -11,6 +11,7 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "ios:prepare": "bash scripts/ios-prepare.sh",
     "ios:sync": "npm run build && cap sync ios",
     "ios:open": "cap open ios",
     "liturgy:validate": "node scripts/validate-liturgy.mjs",

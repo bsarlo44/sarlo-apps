@@ -1,5 +1,5 @@
 import { LOCAL_HOME, LOCAL_USER } from './models';
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 const meta = `id TEXT PRIMARY KEY, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL, createdBy TEXT NOT NULL REFERENCES users(id), assignedTo TEXT REFERENCES users(id), completedBy TEXT REFERENCES users(id), householdId TEXT NOT NULL REFERENCES households(id), visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','household')), revision INTEGER NOT NULL CHECK(revision>0), deletedAt TEXT`;
 export const migrations = [
   `CREATE TABLE households(id TEXT PRIMARY KEY,name TEXT NOT NULL);
@@ -32,6 +32,8 @@ CREATE INDEX histories ON task_completions(routineId,occurredAt);`,
   `CREATE INDEX ideas_person ON ideas(personId,deletedAt);
 CREATE INDEX mileage_vehicle ON mileage_readings(vehicleId,readAt);
 CREATE INDEX occasions_external ON occasions(externalId);`,
+  `CREATE TABLE care_profiles(${meta},name TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('home','pet','family')),detail TEXT NOT NULL,nextDate TEXT,repeatDays INTEGER CHECK(repeatDays IS NULL OR repeatDays BETWEEN 1 AND 3650));
+CREATE INDEX care_profiles_kind ON care_profiles(kind,deletedAt);`,
 ];
 export interface Statement {
   sql: string;

@@ -32,7 +32,15 @@ import { LOCAL_HOME } from '../storage/models';
 const Files = registerPlugin<{ saveBackup(o: { data: string }): Promise<{ canceled: boolean }> }>(
   'StewardFiles',
 );
-export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnboard: () => void }) {
+export function SettingsView({
+  onBack,
+  onOnboard,
+  onProfiles,
+}: {
+  onBack: () => void;
+  onOnboard: () => void;
+  onProfiles?: () => void;
+}) {
   const { data, run, saveSettings, busy, notify } = useSteward();
   const [backup, setBackup] = useState<'export' | 'restore'>();
   const [deleting, setDeleting] = useState(false);
@@ -54,15 +62,13 @@ export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnbo
       </button>
       <div className="page-title">
         <div>
-          <span className="eyebrow">MAKE STEWARD YOURS</span>
-          <h1>A few preferences.</h1>
-          <p>Simple by choice. Private by default.</p>
+          <h1>Settings</h1>
         </div>
         <ShieldCheck size={29} strokeWidth={1} />
       </div>
       <div className="settings-grid">
         <div>
-          <Section title="Your space">
+          <Section title="General">
             <div className="settings-card stack">
               <Field label="Appearance">
                 <select
@@ -85,6 +91,11 @@ export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnbo
               <button className="settings-link" onClick={onOnboard}>
                 Welcome & setup <span>Revisit →</span>
               </button>
+              {onProfiles && (
+                <button className="settings-link" onClick={onProfiles}>
+                  Profiles & suggestions<span>Manage →</span>
+                </button>
+              )}
             </div>
           </Section>
           <Section title="Prayer">
@@ -101,7 +112,7 @@ export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnbo
                   }}
                 />
               </Field>
-              <Field label="A gentle daily reminder">
+              <Field label="Daily reminder">
                 <input
                   type="time"
                   value={s.prayerReminder}
@@ -111,7 +122,7 @@ export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnbo
               <label className="toggle-row">
                 <span>
                   Evening reminder if today’s goal is incomplete
-                  <small>One reminder, only if helpful.</small>
+                  <small>One evening notification.</small>
                 </span>
                 <input
                   type="checkbox"
@@ -138,7 +149,7 @@ export function SettingsView({ onBack, onOnboard }: { onBack: () => void; onOnbo
           </Section>
         </div>
         <div>
-          <Section title="Gentle reminders">
+          <Section title="Notifications">
             <div className="settings-card stack">
               <p className="small">
                 {permission === 'granted'
@@ -549,9 +560,8 @@ export function CalendarView({ onBack }: { onBack: () => void }) {
       </button>
       <div className="page-title">
         <div>
-          <span className="eyebrow">YOUR FAMILY’S EXISTING RHYTHM</span>
           <h1>Apple Calendar</h1>
-          <p>Apple remains the source of truth. Steward gives you a quiet view.</p>
+          <p>Choose calendars to display and occasions to import.</p>
         </div>
         <CalendarDays size={28} strokeWidth={1} />
       </div>

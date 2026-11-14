@@ -9,6 +9,7 @@ export interface NativeBridge {
   }): Promise<{ rows: Record<string, unknown>[] }>;
   batch(options: { statements: Statement[] }): Promise<void>;
   accessibility(): Promise<{ scale: number }>;
+  appearance(options: { theme: 'dark' | 'light' | 'system' }): Promise<void>;
   addListener(
     event: 'textSizeChanged',
     listener: (data: { scale: number }) => void,

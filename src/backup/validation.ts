@@ -26,6 +26,8 @@ export const preferenceSchema = z.object({
   onboarded: z.boolean(),
   prayerGoal: z.number().int().min(1).max(240),
   theme: z.enum(['system', 'light', 'dark']),
+  automaticSuggestions: z.boolean().optional(),
+  ignoredSuggestions: z.array(z.string().max(200)).max(5000).optional(),
   calendarIds: z.array(z.string()).max(100),
   calendarEnabled: z.boolean(),
   notificationCategories: z.object({
@@ -48,6 +50,15 @@ export const preferenceSchema = z.object({
   }),
 });
 export const backupRows: Record<string, z.ZodType> = {
+  care_profiles: base
+    .extend({
+      name: text,
+      kind: z.enum(['home', 'pet', 'family']),
+      detail: text,
+      nextDate: date.nullable(),
+      repeatDays: z.number().int().min(1).max(3650).nullable(),
+    })
+    .strict(),
   households: z.object({ id, name: text }).strict(),
   users: z.object({ id, name: text, householdId: id }).strict(),
   categories: base

@@ -10,7 +10,7 @@ Restore → select `.steward` file → enter passphrase → review record counts
 
 Merge-only semantics deliberately keep every existing record/tombstone ID and existing preferences. New IDs are added. No overwrite or destructive replace mode exists. On a fresh install, restored preferences disable calendar access, system backup opt-in and timer resumption until the user explicitly enables them again. Existing export files and Apple events remain unchanged. Preparation/notification data is reconciled after restoration.
 
-Schema 1 restores into the migrated schema 2 database (migration 2 only adds indexes). Before introducing new fields or incompatible changes, add an explicit portable payload migration and tests with an independently created database.
+Schema 1 and 2 restore into schema 3. Older payloads receive an empty care_profiles table; existing fields are preserved. Care profiles, generated tasks and persistent ignored-suggestion preferences are included in new encrypted backups. Before introducing new fields or incompatible changes, add an explicit portable payload migration and tests with an independently created database.
 
 If storage fails an integrity check, Steward does not replace it. Preserve the device/container for a developer to investigate, then restore a known backup into a clean verified installation. Never put an actual database or backup into a public issue.
 

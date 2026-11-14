@@ -24,7 +24,7 @@ describe('application workflow with real SQLite', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Set up later' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     fireEvent.click(screen.getByRole('button', { name: 'Quick Add' }));
-    fireEvent.change(screen.getByLabelText('What needs a little care?'), {
+    fireEvent.change(screen.getByLabelText('Task title'), {
       target: { value: 'Fix backyard gate' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Save task' }));

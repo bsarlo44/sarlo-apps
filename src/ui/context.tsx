@@ -3,6 +3,7 @@ import { openDatabase, StewardNative } from '../storage/database';
 import { Repository } from '../storage/repository';
 import type { Snapshot, Settings } from '../storage/models';
 import { reconcilePreparations } from '../occasions/service';
+import { reconcileSuggestions } from '../recommendations/service';
 import { reconcileNotifications } from '../notifications/service';
 import { CalendarService } from '../calendar/service';
 import { Capacitor } from '@capacitor/core';
@@ -13,6 +14,7 @@ function repository() {
     const repo = new Repository(await openDatabase());
     await repo.init();
     await reconcilePreparations(repo);
+    await reconcileSuggestions(repo);
     return repo;
   })());
 }
@@ -94,6 +96,7 @@ export function Provider({ children }: { children: ReactNode }) {
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
         void reconcilePreparations(repo)
+          .then(() => reconcileSuggestions(repo))
           .then(() => repo.snapshot())
           .then(async (d) => {
             setData(d);
@@ -122,6 +125,8 @@ export function Provider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!data) return;
     document.documentElement.dataset.theme = data.settings.theme;
+    if (Capacitor.getPlatform() === 'ios')
+      void StewardNative.appearance({ theme: data.settings.theme }).catch(() => {});
   }, [data?.settings.theme]);
   useEffect(() => {
     if (!message) return;
@@ -139,7 +144,7 @@ export function Provider({ children }: { children: ReactNode }) {
   if (!repo || !data)
     return (
       <main className="loading">
-        <div className="brand-mark">s</div>
+        <img src="/brand/fold.png" className="onboard-logo" alt="" />
         <h1>Steward</h1>
         <p>Opening your private space…</p>
       </main>
@@ -150,6 +155,7 @@ export function Provider({ children }: { children: ReactNode }) {
       setBusy(true);
       try {
         await work(repo);
+        await reconcileSuggestions(repo);
         const d = await repo.snapshot();
         setData(d);
         result = true;

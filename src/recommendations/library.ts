@@ -57,7 +57,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'vet',
-    title: 'Plan your pet’s preventive care',
+    title: 'Plan preventive pet care',
     category: 'Pets',
     description:
       'Ask your veterinarian about examinations, vaccination and parasite prevention for your pet.',
@@ -72,7 +72,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'family-walk',
-    title: 'Make room for a family walk',
+    title: 'Schedule a family walk',
     category: 'Family',
     description:
       'Choose a familiar route, leave the phone in your pocket and enjoy a little unhurried time together.',
@@ -86,7 +86,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'date-night',
-    title: 'Plan something just for the two of you',
+    title: 'Plan time together',
     category: 'Marriage',
     description:
       'Ask your spouse what would feel restful or enjoyable. Make any needed childcare arrangements.',
@@ -115,7 +115,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'prayer',
-    title: 'Set aside a quiet quarter hour',
+    title: 'Schedule daily prayer',
     category: 'Prayer',
     description:
       'Choose a time and place for prayer. Start simply, with the day’s readings or an intention.',

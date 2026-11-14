@@ -10,6 +10,7 @@ import {
   Sun,
   Cross,
   Leaf,
+  Inbox,
 } from 'lucide-react';
 export function Modal({
   title,
@@ -73,7 +74,7 @@ export function Field({
   );
 }
 export function Empty({
-  icon = <Leaf size={28} />,
+  icon = <Inbox size={28} />,
   title,
   children,
   action,

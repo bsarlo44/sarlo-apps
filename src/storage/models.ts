@@ -87,6 +87,13 @@ export interface Vehicle extends RecordBase {
   mileage: number;
   lastMileageAt: string;
 }
+export interface CareProfile extends RecordBase {
+  name: string;
+  kind: 'home' | 'pet' | 'family';
+  detail: string;
+  nextDate: string | null;
+  repeatDays: number | null;
+}
 export interface MileageReading extends RecordBase {
   vehicleId: string;
   mileage: number;
@@ -118,6 +125,8 @@ export interface Settings {
   onboarded: boolean;
   prayerGoal: number;
   theme: 'system' | 'light' | 'dark';
+  automaticSuggestions: boolean;
+  ignoredSuggestions: string[];
   calendarIds: string[];
   calendarEnabled: boolean;
   notificationCategories: {
@@ -138,7 +147,9 @@ export interface Settings {
 export const defaultSettings: Settings = {
   onboarded: false,
   prayerGoal: 15,
-  theme: 'system',
+  theme: 'dark',
+  automaticSuggestions: true,
+  ignoredSuggestions: [],
   calendarIds: [],
   calendarEnabled: false,
   notificationCategories: { prayer: false, occasions: false, maintenance: false, tasks: false },
@@ -152,6 +163,7 @@ export const defaultSettings: Settings = {
   prepTemplates: { simple: [1, 0], thoughtful: [14, 3, 0], major: [42, 21, 10, 2, 0] },
 };
 export interface Tables {
+  care_profiles: CareProfile;
   categories: Category;
   tasks: Task;
   recurrence_rules: Routine;

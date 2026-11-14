@@ -1,3 +1,5 @@
+> Approved design update (2026-11-14): use the Fold icon and refined dark-first functional interface; main tabs are Today, My Life and Prayer. Remove decorative taglines. Replace browsing Discover with automatically generated, profile-based suggested tasks and persistent Ignore/Restore controls. These explicit user instructions supersede the original Discover/explicit-acceptance clauses below; privacy, authoritative guidance and all other requirements remain in force.
+
 # CODEX MASTER BUILD PROMPT
 # STEWARD — Private Family Stewardship App
 

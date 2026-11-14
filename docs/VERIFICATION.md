@@ -1,5 +1,15 @@
 # Verification record — 2026-11-14
 
+## Fold update
+
+- User confirmed initial iPhone launch/setup after switching SceneDelegate to StewardViewController; that correction is included in this update.
+- `npm run check`: 90 tests across 10 files, 365-date liturgical validation and TypeScript/Vite build pass. New tests cover profile-specific generation, concurrent-refresh idempotency, Ignore across database reopen and encrypted backup/restore, Restore, calendar-month versus user-entered care intervals, manual task dates, tombstones, removed profiles, disabled automatic generation and schema 2 compatibility.
+- Headless Chromium interaction checks pass: onboarding, default dark appearance, home profile → Today task, source details, Ignore/page reload/Restore, primary Prayer navigation and timer recovery. Settings fields fit at 320/390/430/768/1200px and text scales 1 and 1.4. Today and Prayer screenshots were inspected.
+- Fold production icon is opaque RGB 1024×1024; web and launch-screen assets are local. No runtime packages or external calls were added.
+- Updated Swift appearance control, launch-screen storyboard, real iPhone safe areas and native time-input rendering still require native compilation/device confirmation. Browser checks do not establish those behaviors.
+
+## Earlier baseline verification
+
 Environment: managed Linux x86_64, Node v24.22.1, npm 11.9.0. Xcode/Swift/iOS simulator/paired-iPhone tooling unavailable.
 
 - `npm run check`: 80 tests across 9 files passed; liturgical validation passed; TypeScript and Vite production build passed.

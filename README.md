@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, not yet an iPhone-verified release.** All 80 automated tests and the production build pass. The native app also compiles for the iOS simulator on GitHub’s macOS/Xcode runner. Physical iPhone installation, signing and native runtime behavior still require device verification. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
+**Status: implemented development build, not yet an iPhone-verified release.** All 90 automated tests and the production build pass. The native app also compiles for the iOS simulator on GitHub’s macOS/Xcode runner. Physical iPhone installation, signing and native runtime behavior still require device verification. Do not entrust irreplaceable records to this build until the [release gates](docs/STATUS.md) pass.
 
 ## Start developing
 
@@ -28,16 +28,18 @@ npm run ios:open
 
 In Xcode, choose your development team and a unique bundle identifier, then select a simulator or paired iPhone and Run. Full steps: [iOS setup and verification](docs/IOS.md).
 
+For a first installation, `bash scripts/ios-prepare.sh` checks the Mac tools, installs dependencies, runs checks, syncs the app and opens Xcode. A free Apple Account can generally install a development build on your own phone, with provisioning limits and periodic reinstalling. TestFlight requires a paid Apple Developer Program membership and a signed upload; the unsigned GitHub simulator build cannot be installed on an iPhone. See the [first-install guide](docs/IOS.md#first-install-on-your-iphone).
+
 ## What is implemented
 
-- Today, My Life, Discover, persistent Quick Add, skippable onboarding and settings
+- Today, My Life, Prayer, persistent Quick Add, skippable onboarding and settings
 - Offline SQLite storage, migrations, integrity checks, transactions and private defaults
 - Inbox, tasks, completion/skip/cancel history, editable areas and local assignments
 - Calendar-anchored, completion-based and actual-mileage routines
 - People, private ideas, annual and one-time occasions, movable holidays and preparation templates
 - Timestamp-based prayer timer with recovery, manual sessions, intentions and history
 - Source-checked factual U.S. 2026 liturgical catalog, diocesan alternatives and official readings link
-- Curated offline suggestions that require explicit acceptance
+- Profile-based offline suggested tasks with persistent Ignore/Restore controls
 - Vehicle profiles, mileage readings and maintenance history
 - AES-GCM encrypted manual backup, integrity validation, restore preview and merge
 - Swift SQLite/file-protection, EventKit and Files bridges; native local notification scheduling

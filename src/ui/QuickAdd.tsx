@@ -175,9 +175,9 @@ export function QuickAdd({
     if (okay) onClose();
   };
   return (
-    <Modal title={isEdit ? 'Edit item' : 'Make a little room'} onClose={onClose}>
+    <Modal title={isEdit ? 'Edit item' : 'Add item'} onClose={onClose}>
       <form onSubmit={submit} className="stack">
-        <p className="muted">A thought, a responsibility, someone to remember.</p>
+        <p className="muted">Choose an item type and enter its details.</p>
         {!isEdit && (
           <div className="type-picker">
             {(['Task', 'Important Date', 'Recurring Routine', 'Idea'] as AddType[]).map((t) => (
@@ -198,7 +198,7 @@ export function QuickAdd({
               ? 'What would you like to remember?'
               : type === 'Idea'
                 ? 'What’s on your mind?'
-                : 'What needs a little care?'
+                : 'Task title'
           }
         >
           <input
@@ -269,7 +269,7 @@ export function QuickAdd({
                 />
               </Field>
             )}
-            <Field label="A little preparation">
+            <Field label="Preparation level">
               <select
                 value={preparation}
                 onChange={(e) => setPreparation(e.target.value as Occasion['preparation'])}

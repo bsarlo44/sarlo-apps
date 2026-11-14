@@ -1,6 +1,6 @@
 # Current delivery and release gates
 
-This is a substantial implemented development build, **not a production-ready MVP release**. No native iPhone install has been performed. All requested major modules have source implementations; platform behavior and some release requirements are still unverified.
+This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through a forward-only schema 3 migration. Platform behavior and editorial release gates below remain open.
 
 ## Verified in this environment
 
@@ -31,7 +31,7 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 - A routine edit resets its anchor to the selected next due date. Deleted/canceled preparation milestones are not automatically resurrected after reverting an occasion edit. Completion history is preserved.
 - Notification reminders use up to 60 pending slots and a rolling horizon refreshed when Steward runs. Long periods without opening the app may exhaust that horizon. Evening prayer reminders can be refreshed only while the app runs; no background worker knows whether a goal changed on another device.
 - The imported catalog reports printed ranks where available; it is not a full precedence engine for diocesan/parish particular calendars. Only 2026 is bundled.
-- Recommendations are a small source-attributed offline library, with general guidance and manufacturer/veterinarian/local conditions. They require explicit acceptance and do not replace model-specific maintenance instructions.
+- Recommendations are a small source-attributed offline library, with general guidance and manufacturer/veterinarian/local conditions. They now feed the task list automatically from saved profiles, under the user-approved change to the original specification. Ignore persists per suggestion/profile. No model-specific service or veterinary interval is invented.
 - Restore merges new IDs, keeps existing IDs/tombstones/preferences, and has no destructive replacement mode. File/password recovery is impossible if the passphrase is lost.
 - Permanent deletion removes local app records and pending reminders, not Apple events, previously exported files or old system backups.
 

@@ -1510,8 +1510,11 @@ small,
 }
 .settings-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 30px;
+}
+.settings-grid > div {
+  min-width: 0;
 }
 .settings-card {
   padding: 24px;
@@ -1550,6 +1553,8 @@ small,
   cursor: pointer;
 }
 .toggle-row > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
   line-height: 1.6;
 }
 .toggle-row > span > svg {
@@ -1701,6 +1706,7 @@ small,
 }
 .field {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 8px;
   text-align: left;
@@ -1719,6 +1725,7 @@ input:not([type='checkbox']),
 select,
 textarea {
   width: 100%;
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -2002,7 +2009,8 @@ textarea {
     margin-left: 0;
   }
   .topbar {
-    height: 70px;
+    height: auto;
+    min-height: calc(70px + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0) 24px 0;
     justify-content: space-between;
   }
@@ -2114,7 +2122,7 @@ textarea {
     max-width: calc(100% - 35px);
   }
   .settings-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .prayer-layout {
     grid-template-columns: 1fr 1fr;

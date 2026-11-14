@@ -3,7 +3,7 @@ const config: CapacitorConfig = {
   appId: 'app.steward.local',
   appName: 'Steward',
   webDir: 'dist',
-  ios: { contentInset: 'never', backgroundColor: '#f7f6f0' },
+  ios: { contentInset: 'never', backgroundColor: '#1c231f' },
   plugins: { LocalNotifications: { smallIcon: 'ic_stat_icon', iconColor: '#354f43' } },
 };
 export default config;

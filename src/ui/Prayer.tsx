@@ -54,16 +54,14 @@ export function Prayer({ onBack }: { onBack: () => void }) {
       </button>
       <div className="page-title">
         <div>
-          <span className="eyebrow">BE STILL FOR A MOMENT</span>
-          <h1>A little room for prayer.</h1>
-          <p>No hurry. No measure of your worth. Just time with God.</p>
+          <h1>Prayer</h1>
         </div>
         <Cross size={27} strokeWidth={1} />
       </div>
       <div className="prayer-layout">
         <section className="timer-panel">
           <div className="timer-ring">
-            <span className="eyebrow">{timer ? 'YOUR QUIET TIME' : 'DAILY PRAYER'}</span>
+            <span className="eyebrow">DAILY PRAYER</span>
             <div
               className="timer-digits"
               aria-label={`${Math.floor(elapsed / 60)} minutes ${elapsed % 60} seconds`}
@@ -75,8 +73,8 @@ export function Prayer({ onBack }: { onBack: () => void }) {
             <p>
               {timer
                 ? timer.startedAt === null
-                  ? 'Paused · come back when you’re ready'
-                  : 'A moment in His presence'
+                  ? 'Paused'
+                  : 'Timer running'
                 : `${Math.floor(seconds / 60)} of ${data.settings.prayerGoal} minutes today`}
             </p>
           </div>
@@ -87,7 +85,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
                 disabled={busy}
                 onClick={() => void update({ ...data.settings, timer: startTimer() })}
               >
-                <Play size={17} /> Begin prayer
+                <Play size={17} /> Start prayer
               </button>
             ) : (
               <>
@@ -117,7 +115,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
               setLogging(true);
             }}
           >
-            Log time I’ve already prayed
+            Log prayer time
           </button>
           {timer && (
             <button
@@ -127,12 +125,10 @@ export function Prayer({ onBack }: { onBack: () => void }) {
               Discard this session
             </button>
           )}
-          <p className="timer-footnote">
-            Your timer is saved on this device. It keeps time when your phone rests.
-          </p>
+          <p className="timer-footnote">Timer progress is saved when you lock or leave the app.</p>
         </section>
         <div>
-          <Section title="In the life of the Church">
+          <Section title="Liturgical calendar & readings">
             <div className="liturgy-card">
               <span className="season">
                 <span />
@@ -176,7 +172,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
         </div>
       </div>
       <Section
-        title={archive ? 'Archived intentions' : 'Carried in prayer'}
+        title={archive ? 'Archived intentions' : 'Intentions'}
         aside={
           <div className="inline-actions">
             <button className="text-button" onClick={() => setArchive(!archive)}>
@@ -224,13 +220,13 @@ export function Prayer({ onBack }: { onBack: () => void }) {
         {!data.prayer_intentions.some((i) => i.status === (archive ? 'archived' : 'active')) && (
           <Empty
             icon={<Cross size={25} />}
-            title={archive ? 'A place for answered prayers' : 'Who is on your heart?'}
+            title={archive ? 'No archived intentions' : 'No intentions added'}
           >
-            Your intentions stay private, here on this device.
+            Intentions are stored privately on this device.
           </Empty>
         )}
       </Section>
-      <Section title="Recent quiet moments">
+      <Section title="Prayer history">
         <div className="session-list">
           {data.prayer_sessions
             .slice()
@@ -243,9 +239,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
                 <small>{s.manual ? 'Manually logged' : 'Prayer session'}</small>
               </div>
             ))}
-          {!data.prayer_sessions.length && (
-            <p className="muted">Your prayer sessions will be remembered here.</p>
-          )}
+          {!data.prayer_sessions.length && <p className="muted">No prayer sessions logged.</p>}
         </div>
       </Section>
       {logging && (
@@ -269,7 +263,7 @@ function ManualLog({ onClose, recovery }: { onClose: () => void; recovery: boole
   const [date, setDate] = useState(localDate());
   return (
     <Modal
-      title={recovery ? 'How long did you actually pray?' : 'A little time with God'}
+      title={recovery ? 'How long did you actually pray?' : 'Log prayer time'}
       onClose={onClose}
     >
       <form
