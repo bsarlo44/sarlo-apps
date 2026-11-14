@@ -64,6 +64,8 @@ GitHub Actions is included for portable checks and an unsigned iOS simulator com
 
 ## Project guide
 
+- [Original product specification](docs/SPECIFICATION.md)
+
 - [Architecture and schema](docs/ARCHITECTURE.md)
 - [iOS build and device checklist](docs/IOS.md)
 - [Privacy and protection boundaries](docs/PRIVACY.md)
