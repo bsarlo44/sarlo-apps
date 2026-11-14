@@ -50,6 +50,16 @@ export const preferenceSchema = z.object({
   }),
 });
 export const backupRows: Record<string, z.ZodType> = {
+  prayer_events: base
+    .extend({
+      visibility: z.literal('private'),
+      kind: z.enum(['rosary', 'confession']),
+      occurredAt: timestamp,
+      localDate: date,
+      timeZone: text,
+      generationKey: text,
+    })
+    .strict(),
   care_profiles: base
     .extend({
       name: text,

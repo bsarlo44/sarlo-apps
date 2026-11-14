@@ -1,3 +1,5 @@
+> Approved prayer update (2026-11-14): intentions are single continuous list entries; add a daily Rosary checkbox to the prayer log and a private confession list. Confirming confession erases that list and logs only the received-confession event/date, with time since the last confession shown next time. This explicitly supersedes the original v1 exclusion of confession tracking. The liturgical panel shows only season, observance and a prominent Mass readings link. Use a graphical monstrance for Prayer.
+
 > Approved design update (2026-11-14): use the Fold icon and refined dark-first functional interface; main tabs are Today, My Life and Prayer. Remove decorative taglines. Replace browsing Discover with automatically generated, profile-based suggested tasks and persistent Ignore/Restore controls. These explicit user instructions supersede the original Discover/explicit-acceptance clauses below; privacy, authoritative guidance and all other requirements remain in force.
 
 # CODEX MASTER BUILD PROMPT

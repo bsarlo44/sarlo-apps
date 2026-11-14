@@ -1,0 +1,172 @@
+.intention-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.intention-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.intention-line {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 0;
+  text-align: left;
+  font-size: calc(16px * var(--text-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.intention-list .icon-button {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.rosary-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  margin: 0 0 28px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: calc(15px * var(--text-scale));
+  cursor: pointer;
+}
+.rosary-check input {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--green);
+}
+.mass-readings {
+  margin-top: 22px;
+}
+.mass-readings .external {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 15px;
+  background: var(--green);
+  color: var(--bg);
+  border-radius: 9px;
+  font-size: calc(17px * var(--text-scale));
+  font-weight: 600;
+  text-decoration: none;
+}
+.mass-readings .external svg:last-child {
+  margin-left: auto;
+}
+.liturgy-compact h3 {
+  font-family: inherit;
+  font-size: calc(21px * var(--text-scale));
+  line-height: 1.35;
+  margin-top: 12px;
+}
+.liturgy-compact .season {
+  margin: 0;
+  font-size: calc(13px * var(--text-scale));
+}
+.confession-panel {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.confession-elapsed {
+  font-size: calc(14px * var(--text-scale));
+  color: var(--text);
+  line-height: 1.5;
+}
+.confession-elapsed small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--text-scale));
+  margin-top: 4px;
+}
+.confession-add {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+  margin-top: 16px;
+}
+.confession-add input {
+  min-width: 0;
+  flex: 1;
+}
+.confession-add .secondary {
+  width: 48px;
+  min-width: 48px;
+  padding: 10px;
+  justify-content: center;
+}
+.confession-open {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+  padding: 18px 0 0;
+  text-align: left;
+  font-size: calc(15px * var(--text-scale));
+}
+.confession-open > span {
+  flex: 1;
+}
+.confession-open small {
+  display: block;
+  font-size: calc(12px * var(--text-scale));
+  color: var(--muted);
+  margin-top: 4px;
+}
+.confession-list {
+  margin: 0;
+  padding-left: 24px;
+}
+.confession-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: calc(16px * var(--text-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.confession-list li > span {
+  vertical-align: middle;
+}
+.confession-list .icon-button {
+  float: right;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+.confession-list li::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.prayer-journal > div {
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+.prayer-journal strong {
+  font-size: calc(15px * var(--text-scale));
+  font-weight: 550;
+}
+.prayer-journal small {
+  font-size: calc(12px * var(--text-scale));
+}
+@media (max-width: 360px) {
+  .mass-readings .external {
+    gap: 8px;
+    padding: 13px 10px;
+    font-size: calc(15px * var(--text-scale));
+  }
+}

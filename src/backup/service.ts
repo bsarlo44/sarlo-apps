@@ -6,7 +6,7 @@ import { defaultSettings, LOCAL_HOME, LOCAL_USER } from '../storage/models';
 export const BACKUP_TABLES = [
   'households',
   'users',
-  ...tableNames,
+  ...tableNames.filter((table) => table !== 'confession_items'),
   'occasion_preparation_templates',
   'generated_preparation_tasks',
   'maintenance_records',
@@ -65,6 +65,7 @@ export function validatePayload(input: unknown): BackupPayload {
   for (const table of BACKUP_TABLES)
     if (!payload.tables[table]) {
       if (table === 'care_profiles' && payload.schemaVersion < 3) payload.tables[table] = [];
+      else if (table === 'prayer_events' && payload.schemaVersion < 4) payload.tables[table] = [];
       else throw new Error(`Backup is missing ${table}.`);
     }
   if (
@@ -146,6 +147,7 @@ export async function restorePreview(repo: Repository, payload: BackupPayload) {
   validatePayload(payload);
   const counts = [];
   for (const table of tableNames) {
+    if (table === 'confession_items') continue;
     const current = new Set((await repo.list(table, true)).map((r) => r.id));
     const rows = payload.tables[table] ?? [];
     counts.push({
@@ -201,6 +203,8 @@ export async function restoreBackup(repo: Repository, input: BackupPayload) {
 }
 export async function eraseAll(repo: Repository) {
   const ordered = [
+    'confession_items',
+    'prayer_events',
     'notification_schedule',
     'calendar_event_links',
     'maintenance_records',

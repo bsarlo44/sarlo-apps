@@ -1,6 +1,6 @@
 # Current delivery and release gates
 
-This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through a forward-only schema 3 migration. Platform behavior and editorial release gates below remain open.
+This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through forward-only migrations: schema 3 added profiles, and schema 4 adds the private prayer journal. Platform behavior and editorial release gates below remain open.
 
 ## Verified in this environment
 
@@ -11,6 +11,10 @@ This is an implemented development build, **not a production-ready release**. Th
 - The complete native app compiles unsigned for the iOS simulator on GitHub’s macOS runner with Xcode 26.6. Portable and native jobs both passed for commit `108c180920853c8cb1a95f700c0fb58ef965cba3`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43600700861. This proves compilation, not device behavior.
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
+
+## Prayer journal update
+
+Compact intentions, a daily Rosary checkbox, a unified prayer log, and the private confession list are implemented. Confirming confession physically deletes its list in the same transaction that records the date-only journal event. Confession-list contents are excluded from portable backups; strict private scope is enforced in SQLite. The liturgical panel is reduced to season, observance and a prominent readings link, and Prayer uses a monstrance symbol. Automated and browser checks pass; the update still requires an iPhone check.
 
 ## Implemented, awaiting native verification
 
@@ -23,7 +27,7 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 3. Complete independent liturgical editorial review of the source-checked 2026 extraction, local/jurisdiction qualifications, and relevant publication rights. Future years deliberately remain unavailable until separately verified and bundled.
 4. Verify VoiceOver, larger Dynamic Type, keyboard/focus, contrast, small screens, dark mode, app background/lock, launch speed and hundreds-of-record scrolling on supported iPhones.
 5. Run fault-injection and independent native database backup/restore tests, including denied Files access, canceled picker, low storage and protection while locked. Automated independent-database restoration currently covers portable SQLite.
-6. Choose your bundle identifier, signing team, versioning/distribution and App Store privacy/encryption disclosures. The supplied leaf icon is app-specific source artwork; review its raster rendering before submission.
+6. Choose your bundle identifier, signing team, versioning/distribution and App Store privacy/encryption disclosures. The approved Fold icon is app-specific artwork; review its raster rendering before submission.
 
 ## Deliberate v1 boundaries and remaining product limits
 

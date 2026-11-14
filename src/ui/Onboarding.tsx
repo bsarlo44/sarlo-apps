@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowRight, ShieldCheck, Heart, CalendarDays, Cross, Leaf, Check } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Heart, CalendarDays, Leaf, Check } from 'lucide-react';
 import { useSteward } from './context';
 import { Modal, Field, LifeIcon } from './components';
+import { Monstrance } from './Monstrance';
 import { newOccasion, reconcilePreparations } from '../occasions/service';
 export function Onboarding({ onClose }: { onClose: () => void }) {
   const { data, run, calendar, busy, saveSettings } = useSteward();
@@ -16,7 +17,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
     'Prayer goal',
     'Ready to start',
   ];
-  const icons = [Leaf, Heart, CalendarDays, CalendarDays, Cross, Check];
+  const icons = [Leaf, Heart, CalendarDays, CalendarDays, Monstrance, Check];
   const Icon = icons[step];
   const finish = async () => {
     if (await saveSettings({ ...data.settings, onboarded: true })) onClose();

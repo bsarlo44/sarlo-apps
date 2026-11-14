@@ -114,6 +114,18 @@ export interface Intention extends RecordBase {
   status: 'active' | 'archived';
   answeredAt: string | null;
 }
+export interface PrayerEvent extends RecordBase {
+  visibility: 'private';
+  kind: 'rosary' | 'confession';
+  occurredAt: string;
+  localDate: string;
+  timeZone: string;
+  generationKey: string;
+}
+export interface ConfessionItem extends RecordBase {
+  visibility: 'private';
+  title: string;
+}
 export interface TimerState {
   startedAt: number | null;
   accumulatedMs: number;
@@ -163,6 +175,8 @@ export const defaultSettings: Settings = {
   prepTemplates: { simple: [1, 0], thoughtful: [14, 3, 0], major: [42, 21, 10, 2, 0] },
 };
 export interface Tables {
+  prayer_events: PrayerEvent;
+  confession_items: ConfessionItem;
   care_profiles: CareProfile;
   categories: Category;
   tasks: Task;

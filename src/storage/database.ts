@@ -61,7 +61,7 @@ export class BrowserDatabase implements Database {
       throw new Error('The local database is damaged. It has not been replaced.');
     }
     this.db = bytes ? new SQL.Database(bytes) : new SQL.Database();
-    this.db.run('PRAGMA foreign_keys=ON');
+    this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
     return this;
   }
   async query<T>(sql: string, values: Statement['values'] = []) {
@@ -79,7 +79,7 @@ export class BrowserDatabase implements Database {
   batch(statements: Statement[]) {
     const task = this.queue.then(async () => {
       const before = this.db.export();
-      this.db.run('PRAGMA foreign_keys=ON');
+      this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
       this.db.run('BEGIN IMMEDIATE');
       try {
         for (const s of statements) {
@@ -105,7 +105,7 @@ export class BrowserDatabase implements Database {
         this.db.close();
         const SQL = await initSqlJs({ locateFile: () => this.wasmPath });
         this.db = new SQL.Database(before);
-        this.db.run('PRAGMA foreign_keys=ON');
+        this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
         throw error;
       }
     });

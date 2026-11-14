@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Play, Pause, Check, Plus, BookOpen, ArrowLeft, Cross, Archive } from 'lucide-react';
+import { Play, Pause, Check, Plus, BookOpen, ArrowLeft, Archive } from 'lucide-react';
 import { useSteward } from './context';
-import { Section, Modal, Field, Empty, External } from './components';
+import { Section, Modal, Field, External } from './components';
 import { base, type Intention, type Settings } from '../storage/models';
 import {
   startTimer,
@@ -13,8 +13,11 @@ import {
   manualSession,
   secondsForDate,
 } from '../prayer/timer';
-import { observance, provenance, readingsUrl } from '../liturgy/service';
+import { observance, readingsUrl } from '../liturgy/service';
 import { localDate, displayDate } from '../tasks/dates';
+import { Monstrance } from './Monstrance';
+import { Confession } from './Confession';
+import { setRosaryPrayed } from '../prayer/journal';
 export function Prayer({ onBack }: { onBack: () => void }) {
   const { data, run, busy } = useSteward();
   const [now, setNow] = useState(Date.now());
@@ -22,11 +25,30 @@ export function Prayer({ onBack }: { onBack: () => void }) {
   const [recover, setRecover] = useState(false);
   const [intention, setIntention] = useState<Intention | null | undefined>();
   const [archive, setArchive] = useState(false);
+  const [allHistory, setAllHistory] = useState(false);
+  const [rosaryPending, setRosaryPending] = useState<boolean | null>(null);
   const timer = data.settings.timer;
   const elapsed = timer ? Math.floor(elapsedMs(timer, now) / 1000) : 0;
   const seconds = secondsForDate(data.prayer_sessions);
   const today = localDate();
   const day = observance(today);
+  const rosaryPrayed = data.prayer_events.some((e) => e.kind === 'rosary' && e.localDate === today);
+  const history = [
+    ...data.prayer_sessions.map((s) => ({
+      id: s.id,
+      date: s.localDate,
+      at: s.startedAt,
+      title: `${Math.round(s.durationSeconds / 60)} min`,
+      detail: s.manual ? 'Manually logged' : 'Prayer session',
+    })),
+    ...data.prayer_events.map((e) => ({
+      id: e.id,
+      date: e.localDate,
+      at: e.occurredAt,
+      title: e.kind === 'rosary' ? 'Rosary prayed' : 'Confession received',
+      detail: '',
+    })),
+  ].sort((a, b) => b.at.localeCompare(a.at));
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -56,7 +78,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
         <div>
           <h1>Prayer</h1>
         </div>
-        <Cross size={27} strokeWidth={1} />
+        <Monstrance size={29} />
       </div>
       <div className="prayer-layout">
         <section className="timer-panel">
@@ -128,49 +150,40 @@ export function Prayer({ onBack }: { onBack: () => void }) {
           <p className="timer-footnote">Timer progress is saved when you lock or leave the app.</p>
         </section>
         <div>
-          <Section title="Liturgical calendar & readings">
-            <div className="liturgy-card">
-              <span className="season">
-                <span />
-                {day?.season ?? 'U.S. liturgical calendar'}
-              </span>
-              <h3>{day ? day.title : 'Observance unavailable'}</h3>
-              {day?.rank && <span className="badge">{day.rank}</span>}
-              {day?.optionalMemorials.length ? (
-                <p className="small">
-                  Optional / permitted observances: {day.optionalMemorials.join('; ')}
-                </p>
-              ) : null}
-              {day?.variants?.map((v) => (
-                <p className="small" key={v.title}>
-                  Diocesan alternative: {v.title} {v.rank ? `(${v.rank})` : ''}
-                </p>
-              ))}
-              <p className="small muted">
-                {day?.qualification ??
-                  'Verified data for this date is not bundled. Prayer and your intentions are still available offline.'}
-              </p>
-              {day?.holyDayOfObligation && (
-                <p className="small">
-                  Holy day of obligation where applicable. Confirm local requirements.
-                </p>
-              )}
-              <External href={readingsUrl}>
-                <BookOpen size={17} /> Today’s Mass readings
-              </External>
-              <p className="tiny muted">Opens the official USCCB website. Internet required.</p>
-              <details>
-                <summary>Calendar source & version</summary>
-                <p className="tiny">
-                  {provenance.jurisdiction} · {provenance.version} · source checked{' '}
-                  {provenance.verifiedAt}. Independent editorial review is pending.
-                </p>
-                <External href={provenance.source}>Official annual calendar</External>
-              </details>
+          <Section title="Today’s liturgy">
+            <div className="liturgy-card liturgy-compact">
+              <span className="season">{day?.season ?? 'Calendar unavailable'}</span>
+              <h3>{day?.title ?? 'Observance unavailable'}</h3>
+              <div className="mass-readings">
+                <External href={readingsUrl}>
+                  <BookOpen size={23} />
+                  Today’s Mass readings
+                </External>
+              </div>
             </div>
           </Section>
         </div>
       </div>
+      <label className="rosary-check">
+        <input
+          type="checkbox"
+          checked={rosaryPending ?? rosaryPrayed}
+          disabled={busy || rosaryPending !== null}
+          onChange={async (e) => {
+            const checked = e.currentTarget.checked;
+            setRosaryPending(checked);
+            try {
+              await run(
+                (r) => setRosaryPrayed(r, checked, today),
+                checked ? 'Rosary added to your log.' : 'Rosary removed from your log.',
+              );
+            } finally {
+              setRosaryPending(null);
+            }
+          }}
+        />
+        <span>Prayed a Rosary today</span>
+      </label>
       <Section
         title={archive ? 'Archived intentions' : 'Intentions'}
         aside={
@@ -180,27 +193,25 @@ export function Prayer({ onBack }: { onBack: () => void }) {
               {archive ? 'Active' : 'Archive'}
             </button>
             <button className="text-button" onClick={() => setIntention(null)}>
-              <Plus size={17} /> Intention
+              <Plus size={17} />
+              Intention
             </button>
           </div>
         }
       >
-        <div className="intentions-grid">
+        <ul className="intention-list">
           {data.prayer_intentions
             .filter((i) => i.status === (archive ? 'archived' : 'active'))
             .map((i) => (
-              <article className="intention-card" key={i.id}>
-                <button className="plain grow" onClick={() => setIntention(i)}>
-                  <span className="eyebrow">PRIVATE INTENTION</span>
-                  <h3>{i.title}</h3>
-                  {i.notes && <p>{i.notes}</p>}
-                  {i.answeredAt && (
-                    <small>Answered {displayDate(localDate(new Date(i.answeredAt)))}</small>
-                  )}
+              <li key={i.id}>
+                <button className="intention-line" onClick={() => setIntention(i)}>
+                  {i.title}
+                  {i.notes ? ` — ${i.notes.replace(/\s+/g, ' ').trim()}` : ''}
                 </button>
                 <button
-                  className="text-button small"
+                  className="icon-button"
                   disabled={busy}
+                  aria-label={`${archive ? 'Restore' : 'Archive'} intention ${i.title}`}
                   onClick={() =>
                     void run((r) =>
                       r.save('prayer_intentions', {
@@ -212,35 +223,34 @@ export function Prayer({ onBack }: { onBack: () => void }) {
                     )
                   }
                 >
-                  {archive ? 'Make active' : 'Archive as answered'}
+                  <Archive size={17} />
                 </button>
-              </article>
+              </li>
             ))}
-        </div>
+        </ul>
         {!data.prayer_intentions.some((i) => i.status === (archive ? 'archived' : 'active')) && (
-          <Empty
-            icon={<Cross size={25} />}
-            title={archive ? 'No archived intentions' : 'No intentions added'}
-          >
-            Intentions are stored privately on this device.
-          </Empty>
+          <p className="small muted">
+            {archive ? 'No archived intentions.' : 'No intentions added.'}
+          </p>
         )}
       </Section>
-      <Section title="Prayer history">
-        <div className="session-list">
-          {data.prayer_sessions
-            .slice()
-            .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
-            .slice(0, 10)
-            .map((s) => (
-              <div key={s.id}>
-                <span>{displayDate(s.localDate)}</span>
-                <strong>{Math.round(s.durationSeconds / 60)} min</strong>
-                <small>{s.manual ? 'Manually logged' : 'Prayer session'}</small>
-              </div>
-            ))}
-          {!data.prayer_sessions.length && <p className="muted">No prayer sessions logged.</p>}
+      <Confession />
+      <Section title="Prayer log">
+        <div className="session-list prayer-journal">
+          {(allHistory ? history : history.slice(0, 10)).map((item) => (
+            <div key={item.id}>
+              <span>{displayDate(item.date)}</span>
+              <strong>{item.title}</strong>
+              {item.detail && <small>{item.detail}</small>}
+            </div>
+          ))}
+          {!history.length && <p className="muted">No prayer entries logged.</p>}
         </div>
+        {history.length > 10 && (
+          <button className="text-button" onClick={() => setAllHistory(!allHistory)}>
+            {allHistory ? 'Show recent entries' : 'Show full log'}
+          </button>
+        )}
       </Section>
       {logging && (
         <ManualLog
@@ -323,11 +333,12 @@ function IntentionForm({
   onClose: () => void;
 }) {
   const { data, run, busy } = useSteward();
-  const [title, setTitle] = useState(intention?.title ?? '');
-  const [notes, setNotes] = useState(intention?.notes ?? '');
+  const [title, setTitle] = useState(
+    intention ? [intention.title, intention.notes].filter(Boolean).join(' — ') : '',
+  );
   const [person, setPerson] = useState(intention?.personId ?? '');
   return (
-    <Modal title={intention ? 'Your prayer intention' : 'An intention to carry'} onClose={onClose}>
+    <Modal title={intention ? 'Edit intention' : 'Add intention'} onClose={onClose}>
       <form
         className="stack"
         onSubmit={async (e) => {
@@ -337,7 +348,7 @@ function IntentionForm({
               r.save('prayer_intentions', {
                 ...(intention ?? base()),
                 title: title.trim(),
-                notes,
+                notes: '',
                 personId: person || null,
                 status: intention?.status ?? 'active',
                 answeredAt: intention?.answeredAt ?? null,
@@ -355,11 +366,8 @@ function IntentionForm({
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="For someone I love…"
+            placeholder="For my family"
           />
-        </Field>
-        <Field label="Notes (optional)">
-          <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
         </Field>
         <Field label="For someone">
           <select value={person} onChange={(e) => setPerson(e.target.value)}>

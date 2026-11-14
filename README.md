@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 90 automated tests, production build and native simulator compilation pass. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 100 automated tests, production build and native simulator compilation pass. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
@@ -37,7 +37,8 @@ For a first installation, `bash scripts/ios-prepare.sh` checks the Mac tools, in
 - Inbox, tasks, completion/skip/cancel history, editable areas and local assignments
 - Calendar-anchored, completion-based and actual-mileage routines
 - People, private ideas, annual and one-time occasions, movable holidays and preparation templates
-- Timestamp-based prayer timer with recovery, manual sessions, intentions and history
+- Timestamp-based prayer timer, compact intention lists, Rosary checkbox and unified prayer log
+- Private confession list with confirmed clearing and a dated confession log
 - Source-checked factual U.S. 2026 liturgical catalog, diocesan alternatives and official readings link
 - Profile-based offline suggested tasks with persistent Ignore/Restore controls
 - Vehicle profiles, mileage readings and maintenance history

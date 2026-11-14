@@ -8,6 +8,8 @@ import {
 } from './models';
 import { migrate, type Database, type Statement } from './schema';
 export const tableNames: TableName[] = [
+  'prayer_events',
+  'confession_items',
   'care_profiles',
   'categories',
   'vehicles',

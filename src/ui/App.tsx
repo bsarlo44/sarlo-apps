@@ -9,7 +9,6 @@ import {
   CalendarDays,
   ChevronRight,
   Inbox,
-  Cross,
   RefreshCw,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -18,6 +17,7 @@ import { Section, Empty } from './components';
 import { QuickAdd } from './QuickAdd';
 import { Life, TaskList } from './Life';
 import { Prayer } from './Prayer';
+import { Monstrance } from './Monstrance';
 import { SettingsView, CalendarView } from './Settings';
 import { Profiles } from './Profiles';
 import { Onboarding } from './Onboarding';
@@ -31,7 +31,7 @@ type View = 'Today' | 'My Life' | 'Prayer' | 'Settings' | 'Calendar' | 'Profiles
 const tabs = [
   ['Today', ListChecks],
   ['My Life', LayoutGrid],
-  ['Prayer', Cross],
+  ['Prayer', Monstrance],
 ] as const;
 export function App() {
   return (
@@ -358,7 +358,7 @@ function Today({
             </div>
           </Section>
           <button className="compact-prayer" onClick={() => navigate('Prayer')}>
-            <Cross size={21} />
+            <Monstrance size={23} />
             <span>
               <strong>Prayer</strong>
               <small>

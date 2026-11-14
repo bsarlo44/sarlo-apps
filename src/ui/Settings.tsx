@@ -427,7 +427,7 @@ function BackupDialog({ mode, onClose }: { mode: 'export' | 'restore'; onClose: 
       <div className="stack">
         <p>
           {mode === 'export'
-            ? 'Your complete Steward data, encrypted with a passphrase only you know. The passphrase is never saved.'
+            ? 'Your Steward records, encrypted with a passphrase only you know. Confession list entries are excluded. The passphrase is never saved.'
             : 'Choose an encrypted Steward backup. You’ll review its contents before restoring.'}
         </p>
         {payload && preview ? (

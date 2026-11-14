@@ -3,7 +3,7 @@ import { type Database, type Statement } from '../src/storage/schema';
 import { Repository } from '../src/storage/repository';
 export class TestDatabase implements Database {
   constructor(readonly raw: SQLDatabase) {
-    raw.run('PRAGMA foreign_keys=ON');
+    raw.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
   }
   async query<T>(sql: string, values: Statement['values'] = []) {
     const stmt = this.raw.prepare(sql);
