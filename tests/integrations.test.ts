@@ -105,6 +105,7 @@ describe('calendar service contract (not native device verification)', () => {
 describe('notification planner', () => {
   const now = new Date('2026-11-14T10:00:00');
   const snapshot = (tasks: Snapshot['tasks']): Snapshot => ({
+    imported_records: [],
     care_profiles: [],
     prayer_events: [],
     confession_items: [],

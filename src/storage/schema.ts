@@ -1,5 +1,5 @@
 import { LOCAL_HOME, LOCAL_USER } from './models';
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 const meta = `id TEXT PRIMARY KEY, createdAt TEXT NOT NULL, updatedAt TEXT NOT NULL, createdBy TEXT NOT NULL REFERENCES users(id), assignedTo TEXT REFERENCES users(id), completedBy TEXT REFERENCES users(id), householdId TEXT NOT NULL REFERENCES households(id), visibility TEXT NOT NULL DEFAULT 'private' CHECK(visibility IN ('private','household')), revision INTEGER NOT NULL CHECK(revision>0), deletedAt TEXT`;
 export const migrations = [
   `CREATE TABLE households(id TEXT PRIMARY KEY,name TEXT NOT NULL);
@@ -37,6 +37,9 @@ CREATE INDEX care_profiles_kind ON care_profiles(kind,deletedAt);`,
   `CREATE TABLE prayer_events(${meta},kind TEXT NOT NULL CHECK(kind IN ('rosary','confession')),occurredAt TEXT NOT NULL,localDate TEXT NOT NULL,timeZone TEXT NOT NULL,generationKey TEXT NOT NULL UNIQUE,CHECK(visibility='private'));
 CREATE INDEX prayer_events_date ON prayer_events(localDate,deletedAt);
 CREATE TABLE confession_items(${meta},title TEXT NOT NULL CHECK(length(trim(title)) BETWEEN 1 AND 500),CHECK(visibility='private'));`,
+  `CREATE TABLE imported_records(${meta},vehicleId TEXT REFERENCES vehicles(id),profileId TEXT REFERENCES care_profiles(id),kind TEXT NOT NULL CHECK(kind IN ('service','registration','property','component','note')),date TEXT,mileage INTEGER CHECK(mileage IS NULL OR mileage>=0),title TEXT NOT NULL,details TEXT NOT NULL,factKey TEXT NOT NULL,factValue TEXT NOT NULL,provider TEXT NOT NULL,sourceName TEXT NOT NULL,sourceRef TEXT NOT NULL,importKey TEXT NOT NULL UNIQUE,CHECK((vehicleId IS NOT NULL AND profileId IS NULL) OR (vehicleId IS NULL AND profileId IS NOT NULL)),CHECK(visibility='private'));
+CREATE INDEX imported_vehicle_date ON imported_records(vehicleId,date,deletedAt);
+CREATE INDEX imported_profile ON imported_records(profileId,factKey,deletedAt);`,
 ];
 export interface Statement {
   sql: string;

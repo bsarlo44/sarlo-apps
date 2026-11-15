@@ -65,6 +65,8 @@ export function validatePayload(input: unknown): BackupPayload {
   for (const table of BACKUP_TABLES)
     if (!payload.tables[table]) {
       if (table === 'care_profiles' && payload.schemaVersion < 3) payload.tables[table] = [];
+      else if (table === 'imported_records' && payload.schemaVersion < 5)
+        payload.tables[table] = [];
       else if (table === 'prayer_events' && payload.schemaVersion < 4) payload.tables[table] = [];
       else throw new Error(`Backup is missing ${table}.`);
     }
@@ -203,6 +205,7 @@ export async function restoreBackup(repo: Repository, input: BackupPayload) {
 }
 export async function eraseAll(repo: Repository) {
   const ordered = [
+    'imported_records',
     'confession_items',
     'prayer_events',
     'notification_schedule',

@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 110 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 124 automated tests, liturgical validation and production build pass; native compilation of the document-import update is being checked. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
@@ -42,6 +42,7 @@ For a first installation, `bash scripts/ios-prepare.sh` checks the Mac tools, in
 - Source-checked factual U.S. 2026 liturgical catalog, diocesan alternatives and official readings link
 - Profile-based offline suggested tasks with persistent Ignore/Restore controls
 - Vehicle profiles, mileage readings and maintenance history
+- Reviewed document import with private service/property records and source provenance
 - AES-GCM encrypted manual backup, integrity validation, restore preview and merge
 - Swift SQLite/file-protection, EventKit and Files bridges; native local notification scheduling
 
@@ -78,7 +79,7 @@ GitHub Actions runs portable checks and an unsigned iOS simulator compilation. K
 - [Encrypted backups and recovery](docs/BACKUP.md)
 - [Liturgical data provenance and yearly updates](docs/LITURGY.md)
 - [Recommendation sources](docs/RECOMMENDATIONS.md)
-- [Document import feasibility and proposal](docs/DOCUMENT-IMPORT.md)
+- [Local document import and limits](docs/DOCUMENT-IMPORT.md)
 - [Tests and limitations](docs/TESTING.md)
 - [Implementation plan](docs/PLAN.md)
 - [Current status and release gates](docs/STATUS.md)

@@ -72,3 +72,7 @@ Verify the Fold icon, dark launch, Today/My Life/Prayer tabs, adding a home or p
 - Verify network activity during normal offline flows and backup exclusions using Apple tooling. Confirm no app-created personal data goes to a remote service.
 
 Never use production family data as an issue attachment or CI fixture.
+
+## Document import device checks
+
+Back up first. On the same app installation, open Profiles & suggestions → Import documents. Verify JSON pickup from local Files, cancel picker/Cancel reading, review all groups, map existing vehicles/home, and confirm selected records only. Repeat import and check duplicates; confirm no existing routines/identity/odometer changed without input. Compare every PDF service card and its provider/date/miles/page references against the original, including page-spanning cards and the duplicate left index. Test a locked PDF, over-limit document, a rotated photo, a scanned page and unreadable content. Verify OCR warnings and reference-only handling for unsupported layouts. Import a source with a missing card and confirm rejection rather than partial silent success. Quit/relaunch, inspect imported ledger, export an encrypted backup, and verify protection/offline behavior. No browser test establishes this native extraction behavior.

@@ -12,9 +12,13 @@ This is an implemented development build, **not a production-ready release**. Th
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
 
+## Document import update — 2026-11-15
+
+Reviewed JSON import, CARFAX Car Care detail parsing, and native Files/PDFKit/Vision extraction are implemented, with a private source-attributed ledger and schema 5 forward migration. Home appraisal facts currently use reviewed JSON; unsupported document layouts are reference notes only. No manufacturer schedule inference, automatic routine resetting, remote AI, or user-data bundling is included. See [support boundaries and setup](DOCUMENT-IMPORT.md). All 124 tests, portable production/catalog checks, iOS sync and Chromium import flows pass. Native compilation is being verified. Actual iPhone PDF/image/picker/OCR behavior remains a device gate.
+
 ## Task feedback update — 2026-11-15
 
-Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Portable checks and unsigned iOS simulator compilation passed for `eae3c37fcce23ed677c84405fd7eb9d1bd4c418f`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43712702444. This confirms compilation, not iPhone runtime behavior. Native iPhone focus/zoom behavior still needs device verification. Document-assisted vehicle/home profiles are [proposed](DOCUMENT-IMPORT.md), not implemented; current rules remain limited.
+Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Portable checks and unsigned iOS simulator compilation passed for `eae3c37fcce23ed677c84405fd7eb9d1bd4c418f`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43712702444. This confirms compilation, not iPhone runtime behavior. Native iPhone focus/zoom behavior still needs device verification. That task-feedback build predates the document importer described below.
 
 ## Prayer journal update
 

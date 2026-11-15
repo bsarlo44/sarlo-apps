@@ -4,6 +4,8 @@ import { useSteward } from './context';
 import { Section, Field, Modal } from './components';
 import { base, type CareProfile } from '../storage/models';
 import { suggestionCandidates, restoreSuggestion } from '../recommendations/service';
+import { DocumentImport } from './DocumentImport';
+import { ImportedRecords } from './ImportedRecords';
 import { displayDate, validDate } from '../tasks/dates';
 
 export function Profiles({
@@ -17,6 +19,7 @@ export function Profiles({
 }) {
   const { data, run, saveSettings, busy } = useSteward();
   const [editing, setEditing] = useState<CareProfile | null | undefined>();
+  const [importing, setImporting] = useState(false);
   const candidates = suggestionCandidates(data);
   const icons = { home: House, pet: PawPrint, family: Users };
   const ignored = candidates.filter((c) => data.settings.ignoredSuggestions.includes(c.key));
@@ -33,6 +36,15 @@ export function Profiles({
         </div>
         <SlidersHorizontal size={25} />
       </div>
+      <button className="profiles-shortcut" onClick={() => setImporting(true)}>
+        <Plus size={22} />
+        <span>
+          <strong>Import documents</strong>
+          <small>Service history & reviewed home facts</small>
+        </span>
+      </button>
+      <ImportedRecords />
+      {importing && <DocumentImport onClose={() => setImporting(false)} />}
       <Section title="Marriage, family & spiritual life">
         <div className="settings-card stack">
           <p className="small muted">
@@ -116,6 +128,14 @@ export function Profiles({
                   {[v.year, v.make, v.model].filter(Boolean).join(' ')} ·{' '}
                   {v.mileage.toLocaleString()} mi
                 </p>
+                <small>
+                  Odometer recorded{' '}
+                  {displayDate(v.lastMileageAt.slice(0, 10), {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </small>
               </span>
             </button>
           ))}

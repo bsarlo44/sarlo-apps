@@ -1,5 +1,13 @@
 # Verification record — 2026-11-15
 
+## Document import update
+
+- `npm run check` passes 124 automated tests, 365-date liturgical validation and the TypeScript/Vite production build. `npm run ios:sync` passes.
+- 124 automated tests across 13 files cover the parser, strict package validation, schema 4→5 migration, SQL constraints, per-group rollback, deduplication/tombstones/source assignment, conflicts, unchanged existing profile identity/odometer, explicit current mileage, future dates, encrypted backup/restore and deletion.
+- Chromium import flows pass at 320/390/430/768/1200px: multi-group JSON review, explicit acknowledgement, target mapping, inline invalid-odometer error, duplicate prevention, unaltered service wording, persisted home facts and reload. The fictional review screen was inspected.
+- Both supplied service-history PDFs were privately extracted and compared against their detailed cards. The separate setup JSON validates and imports all 68 selected records, with three qualification notes. Re-importing raw service-card extraction matches existing records. No source report or personal fixture is tracked, bundled or attached to CI.
+- Native Files/PDFKit/Vision extraction, OCR orientation/accuracy, cancellation and output ordering still require an iPhone check. Unsupported property/invoice layouts are reference notes; reviewed JSON is the verified structured home-fact path.
+
 ## Task feedback update
 
 - 110 tests across 12 files pass, including completion Undo, recurrence regeneration, later-edit guards, mileage history retention and expanded personal suggestions.

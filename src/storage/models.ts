@@ -94,6 +94,21 @@ export interface CareProfile extends RecordBase {
   nextDate: string | null;
   repeatDays: number | null;
 }
+export interface ImportedRecord extends RecordBase {
+  vehicleId: string | null;
+  profileId: string | null;
+  kind: 'service' | 'registration' | 'property' | 'component' | 'note';
+  date: string | null;
+  mileage: number | null;
+  title: string;
+  details: string;
+  factKey: string;
+  factValue: string;
+  provider: string;
+  sourceName: string;
+  sourceRef: string;
+  importKey: string;
+}
 export interface MileageReading extends RecordBase {
   vehicleId: string;
   mileage: number;
@@ -177,6 +192,7 @@ export const defaultSettings: Settings = {
   prepTemplates: { simple: [1, 0], thoughtful: [14, 3, 0], major: [42, 21, 10, 2, 0] },
 };
 export interface Tables {
+  imported_records: ImportedRecord;
   prayer_events: PrayerEvent;
   confession_items: ConfessionItem;
   care_profiles: CareProfile;

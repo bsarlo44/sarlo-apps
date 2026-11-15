@@ -1,3 +1,4 @@
+import { ImportedRecords } from './ImportedRecords';
 import { useState, type FormEvent } from 'react';
 import {
   Inbox,
@@ -741,6 +742,7 @@ export function Life({
             )}
             {view === 'Maintenance History' && (
               <div className="stack">
+                {!household && <ImportedRecords vehiclesOnly />}
                 {data.task_completions
                   .filter((c) => c.routineId && matches(c))
                   .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))
@@ -760,12 +762,13 @@ export function Life({
                       </span>
                     </button>
                   ))}
-                {!data.task_completions.filter((c) => c.routineId && matches(c)).length && (
-                  <Empty title="No maintenance history">
-                    Routine completions and skipped services stay here, even when a schedule
-                    changes.
-                  </Empty>
-                )}
+                {(!data.imported_records.some((r) => r.vehicleId) || household) &&
+                  !data.task_completions.filter((c) => c.routineId && matches(c)).length && (
+                    <Empty title="No maintenance history">
+                      Routine completions and skipped services stay here, even when a schedule
+                      changes.
+                    </Empty>
+                  )}
               </div>
             )}
           </Section>

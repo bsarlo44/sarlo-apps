@@ -22,6 +22,7 @@ export const tableNames: TableName[] = [
   'mileage_readings',
   'prayer_sessions',
   'prayer_intentions',
+  'imported_records',
 ];
 export class Repository {
   constructor(readonly db: Database) {}

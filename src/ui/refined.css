@@ -754,3 +754,48 @@ input::-webkit-date-and-time-value {
     margin-left: 32px;
   }
 }
+
+/* Reviewed local document import */
+.refined .document-import {
+  overflow-wrap: anywhere;
+}
+.refined .import-record {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.refined .import-record ul,
+.refined .import-warnings ul {
+  padding-left: 20px;
+}
+.refined .import-record li,
+.refined .import-warnings li {
+  margin: 7px 0;
+}
+.refined .import-warnings {
+  padding: 14px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.refined .import-records {
+  display: grid;
+  gap: 12px;
+}
+.refined .import-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.refined .import-history summary {
+  padding: 16px 0;
+  cursor: pointer;
+}
+.refined .import-record small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.refined .document-import input[type='file'] {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
