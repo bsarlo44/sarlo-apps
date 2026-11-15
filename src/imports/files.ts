@@ -10,7 +10,11 @@ export async function cancelNativeDocument() {
 }
 export const nativeDocumentImport = () => Capacitor.getPlatform() === 'ios';
 export async function pickNativeDocument(): Promise<ImportPackage | null> {
-  const document = await Files.pickDocument();
+  return packageFromDocument(await Files.pickDocument());
+}
+export async function packageFromDocument(
+  document: ExtractedDocument,
+): Promise<ImportPackage | null> {
   if (document.canceled) return null;
   if (document.json !== undefined) return readPackage(document.json);
   if (
@@ -25,6 +29,10 @@ export async function pickNativeDocument(): Promise<ImportPackage | null> {
     throw new Error(
       'This reference is too long. Use a shorter document or a reviewed JSON import.',
     );
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  const sourceId =
+    'Local document ' +
+    Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
   return {
     format: 'steward-profile-import',
     version: 1,
@@ -34,7 +42,7 @@ export async function pickNativeDocument(): Promise<ImportPackage | null> {
         kind: 'home',
         label: 'Home document reference',
         sourceName: document.name,
-        sourceId: 'User-selected document',
+        sourceId,
         asOf: null,
         warnings: [
           ...document.warnings,

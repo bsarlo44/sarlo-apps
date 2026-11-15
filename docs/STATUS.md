@@ -14,7 +14,7 @@ This is an implemented development build, **not a production-ready release**. Th
 
 ## Document import update — 2026-11-15
 
-Reviewed JSON import, CARFAX Car Care detail parsing, and native Files/PDFKit/Vision extraction are implemented, with a private source-attributed ledger and schema 5 forward migration. Home appraisal facts currently use reviewed JSON; unsupported document layouts are reference notes only. No manufacturer schedule inference, automatic routine resetting, remote AI, or user-data bundling is included. See [support boundaries and setup](DOCUMENT-IMPORT.md). All 124 tests, portable production/catalog checks, iOS sync and Chromium import flows pass. Native compilation is being verified. Actual iPhone PDF/image/picker/OCR behavior remains a device gate.
+Reviewed JSON import, CARFAX Car Care detail parsing, and native Files/PDFKit/Vision extraction are implemented, with a private source-attributed ledger and schema 5 forward migration. Home appraisal facts currently use reviewed JSON; unsupported document layouts are reference notes only. No manufacturer schedule inference, automatic routine resetting, remote AI, or user-data bundling is included. See [support boundaries and setup](DOCUMENT-IMPORT.md). All 125 tests, portable production/catalog checks, iOS sync and Chromium import flows pass. Native compilation is being verified. Actual iPhone PDF/image/picker/OCR behavior remains a device gate.
 
 ## Task feedback update — 2026-11-15
 
