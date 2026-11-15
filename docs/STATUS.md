@@ -14,7 +14,7 @@ This is an implemented development build, **not a production-ready release**. Th
 
 ## Task feedback update — 2026-11-15
 
-Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Native iPhone focus/zoom behavior still needs device verification. Document-assisted vehicle/home profiles are [proposed](DOCUMENT-IMPORT.md), not implemented; current rules remain limited.
+Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Portable checks and unsigned iOS simulator compilation passed for `eae3c37fcce23ed677c84405fd7eb9d1bd4c418f`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43712702444. This confirms compilation, not iPhone runtime behavior. Native iPhone focus/zoom behavior still needs device verification. Document-assisted vehicle/home profiles are [proposed](DOCUMENT-IMPORT.md), not implemented; current rules remain limited.
 
 ## Prayer journal update
 

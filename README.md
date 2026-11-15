@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 110 automated tests, liturgical validation and production build pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 110 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
