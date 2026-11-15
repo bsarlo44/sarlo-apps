@@ -1,4 +1,11 @@
-# Verification record — 2026-11-14
+# Verification record — 2026-11-15
+
+## Task feedback update
+
+- 110 tests across 12 files pass, including completion Undo, recurrence regeneration, later-edit guards, mileage history retention and expanded personal suggestions.
+- Chromium checks pass at 320/390/430/768/1200px: minimum 16px search text and Done blur; monthly smoke-alarm successor grouped under Upcoming with Next due label; toast Undo; completed-area Undo; Marriage/Prayer prompts; and individual child attention prompts. Fictional data only.
+- `npm run check` passes all 110 tests, liturgical validation and TypeScript/Vite build. `npm run ios:sync` passes.
+- This confirms CSS and browser behavior, not actual iPhone keyboard/viewport behavior. The new build still requires an iPhone check.
 
 ## Prayer journal update
 

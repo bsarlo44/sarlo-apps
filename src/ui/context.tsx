@@ -21,13 +21,21 @@ function repository() {
 interface Context {
   repo: Repository;
   data: Snapshot;
-  run: (work: (repo: Repository) => Promise<unknown>, message?: string) => Promise<boolean>;
+  run: (
+    work: (repo: Repository) => Promise<unknown>,
+    message?: string,
+    action?: MessageAction,
+  ) => Promise<boolean>;
   saveSettings: (s: Settings) => Promise<boolean>;
   busy: boolean;
   notify: (message: string) => void;
   calendar: CalendarService;
   refreshCalendar: () => Promise<void>;
   calendarRevision: number;
+}
+interface MessageAction {
+  label: string;
+  work: (repo: Repository) => Promise<unknown>;
 }
 const C = createContext<Context | null>(null);
 export function useSteward() {
@@ -40,6 +48,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Snapshot>();
   const [fatal, setFatal] = useState('');
   const [message, setMessage] = useState('');
+  const [messageAction, setMessageAction] = useState<MessageAction>();
   const [busy, setBusy] = useState(false);
   const [calendarRevision, setRevision] = useState(0);
   const queue = useRef(Promise.resolve());
@@ -130,9 +139,15 @@ export function Provider({ children }: { children: ReactNode }) {
   }, [data?.settings.theme]);
   useEffect(() => {
     if (!message) return;
-    const t = setTimeout(() => setMessage(''), 6500);
+    const t = setTimeout(
+      () => {
+        setMessage('');
+        setMessageAction(undefined);
+      },
+      messageAction ? 10000 : 6500,
+    );
     return () => clearTimeout(t);
-  }, [message]);
+  }, [message, messageAction]);
   if (fatal)
     return (
       <main className="loading">
@@ -149,20 +164,29 @@ export function Provider({ children }: { children: ReactNode }) {
         <p>Opening your private space…</p>
       </main>
     );
-  const run = (work: (r: Repository) => Promise<unknown>, success?: string) => {
+  const run = (
+    work: (r: Repository) => Promise<unknown>,
+    success?: string,
+    action?: MessageAction,
+  ) => {
     let result = false;
     const next = queue.current.then(async () => {
       setBusy(true);
+      setMessageAction(undefined);
       try {
         await work(repo);
         await reconcileSuggestions(repo);
         const d = await repo.snapshot();
         setData(d);
         result = true;
-        if (success) setMessage(success);
+        if (success) {
+          setMessage(success);
+          setMessageAction(action);
+        }
         try {
           await reconcileNotifications(repo, d);
         } catch {
+          setMessageAction(undefined);
           setMessage('Saved. Reminders could not refresh; check notification settings.');
         }
       } catch (error) {
@@ -186,7 +210,10 @@ export function Provider({ children }: { children: ReactNode }) {
         run,
         saveSettings: (s) => run((r) => r.setSettings(s)),
         busy,
-        notify: setMessage,
+        notify: (text) => {
+          setMessageAction(undefined);
+          setMessage(text);
+        },
         calendar,
         refreshCalendar: async () => {
           await calendar.refresh(latest.current?.settings.calendarIds ?? [], () =>
@@ -200,6 +227,15 @@ export function Provider({ children }: { children: ReactNode }) {
       {message && (
         <div className="toast" role="status">
           <span>{message}</span>
+          {messageAction && (
+            <button
+              className="toast-action"
+              disabled={busy}
+              onClick={() => void run(messageAction.work, 'Task reopened.')}
+            >
+              {messageAction.label}
+            </button>
+          )}
           <button aria-label="Dismiss message" onClick={() => setMessage('')}>
             ×
           </button>

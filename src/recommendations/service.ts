@@ -42,6 +42,7 @@ export function suggestionCandidates(data: Snapshot): Suggestion[] {
       Pets: 'paw',
       Family: 'users',
       Marriage: 'heart',
+      Prayer: 'cross',
     };
     const category =
       data.categories.find((c) => c.icon === icons[recommendation.category]) ??
@@ -69,10 +70,48 @@ export function suggestionCandidates(data: Snapshot): Suggestion[] {
     .forEach((p) => {
       if (p.kind === 'home') add('smoke', 'home', p);
       if (p.kind === 'pet') add('vet', 'pet', p);
-      if (p.kind === 'family') add('family-walk', 'family', p);
+      if (p.kind === 'family') {
+        const family = { ...p, repeatDays: p.repeatDays ?? data.settings.suggestionCadence.family };
+        add('family-walk', 'family', family);
+        add('family-time', 'family', family);
+      }
     });
-  if (data.people.length && !data.care_profiles.some((p) => !p.deletedAt && p.kind === 'family'))
-    add('family-walk', 'family', { id: 'people', name: 'Family', visibility: 'private' });
+  if (!data.care_profiles.some((p) => !p.deletedAt && p.kind === 'family')) {
+    const family = {
+      id: 'people',
+      name: 'Family',
+      visibility: 'private' as const,
+      repeatDays: data.settings.suggestionCadence.family,
+    };
+    add('family-walk', 'family', family);
+    add('family-time', 'family', family);
+  }
+  for (const person of data.people.filter(
+    (p) =>
+      !p.deletedAt &&
+      /\b(child|children|son|daughter|kid|stepchild|stepson|stepdaughter)\b/i.test(p.relationship),
+  ))
+    add('child-time', 'person', {
+      ...person,
+      visibility: 'private',
+      repeatDays: data.settings.suggestionCadence.family,
+    });
+  const marriage = data.categories.find((c) => c.icon === 'heart');
+  if (marriage)
+    add('date-night', 'area', {
+      id: marriage.id,
+      name: marriage.name,
+      visibility: 'private',
+      repeatDays: data.settings.suggestionCadence.marriage,
+    });
+  const spiritual = data.categories.find((c) => c.icon === 'cross');
+  if (spiritual)
+    add('prayer', 'area', {
+      id: spiritual.id,
+      name: spiritual.name,
+      visibility: 'private',
+      repeatDays: data.settings.suggestionCadence.spiritual,
+    });
   return out;
 }
 const queues = new WeakMap<Repository, Promise<void>>();
@@ -127,13 +166,18 @@ async function reconcile(repo: Repository) {
           ? addMonths(localDate(new Date(completed!)), 1)
           : addDays(localDate(new Date(completed!)), c.repeatDays!)
         : c.firstDate;
-      const t = newTask(`${c.recommendation.title} · ${c.profileName}`, {
-        categoryId: c.categoryId,
-        visibility: c.visibility,
-        dueDate,
-        generationKey: `${c.key}:${cycle}`,
-        description: `${c.recommendation.description}\n\n${c.recommendation.conditions}\n\nSource: ${c.recommendation.source}\n${c.recommendation.url}`,
-      });
+      const t = newTask(
+        c.recommendation.id === 'child-time'
+          ? `Spend 20 uninterrupted minutes with ${c.profileName}`
+          : `${c.recommendation.title} · ${c.profileName}`,
+        {
+          categoryId: c.categoryId,
+          visibility: c.visibility,
+          dueDate,
+          generationKey: `${c.key}:${cycle}`,
+          description: `${c.recommendation.description}\n\n${c.recommendation.conditions}\n\nSource: ${c.recommendation.source}\n${c.recommendation.url}`,
+        },
+      );
       statements.push(repo.put('tasks', t));
     }
   if (statements.length) await repo.db.batch(statements);

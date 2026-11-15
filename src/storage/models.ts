@@ -139,6 +139,7 @@ export interface Settings {
   theme: 'system' | 'light' | 'dark';
   automaticSuggestions: boolean;
   ignoredSuggestions: string[];
+  suggestionCadence: Record<'marriage' | 'family' | 'spiritual', number | null>;
   calendarIds: string[];
   calendarEnabled: boolean;
   notificationCategories: {
@@ -162,6 +163,7 @@ export const defaultSettings: Settings = {
   theme: 'dark',
   automaticSuggestions: true,
   ignoredSuggestions: [],
+  suggestionCadence: { marriage: null, family: null, spiritual: null },
   calendarIds: [],
   calendarEnabled: false,
   notificationCategories: { prayer: false, occasions: false, maintenance: false, tasks: false },

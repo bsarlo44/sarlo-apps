@@ -12,6 +12,10 @@ This is an implemented development build, **not a production-ready release**. Th
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
 
+## Task feedback update — 2026-11-15
+
+Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Native iPhone focus/zoom behavior still needs device verification. Document-assisted vehicle/home profiles are [proposed](DOCUMENT-IMPORT.md), not implemented; current rules remain limited.
+
 ## Prayer journal update
 
 Compact intentions, a daily Rosary checkbox, a unified prayer log, and the private confession list are implemented. Confirming confession physically deletes its list in the same transaction that records the date-only journal event. Confession-list contents are excluded from portable backups; strict private scope is enforced in SQLite. The liturgical panel is reduced to season, observance and a prominent readings link, and Prayer uses a monstrance symbol. All 100 automated tests and browser checks pass. Native simulator compilation and portable CI also pass for `ed3ded2a7b292f1454ce3f542424630f40ffde90`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43637696518. The update still requires an iPhone check.

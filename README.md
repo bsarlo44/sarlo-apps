@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 100 automated tests, production build and native simulator compilation pass. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 110 automated tests, liturgical validation and production build pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
@@ -34,7 +34,7 @@ For a first installation, `bash scripts/ios-prepare.sh` checks the Mac tools, in
 
 - Today, My Life, Prayer, persistent Quick Add, skippable onboarding and settings
 - Offline SQLite storage, migrations, integrity checks, transactions and private defaults
-- Inbox, tasks, completion/skip/cancel history, editable areas and local assignments
+- Inbox, tasks, completion Undo, completion/skip/cancel history, editable areas and local assignments
 - Calendar-anchored, completion-based and actual-mileage routines
 - People, private ideas, annual and one-time occasions, movable holidays and preparation templates
 - Timestamp-based prayer timer, compact intention lists, Rosary checkbox and unified prayer log
@@ -78,6 +78,7 @@ GitHub Actions runs portable checks and an unsigned iOS simulator compilation. K
 - [Encrypted backups and recovery](docs/BACKUP.md)
 - [Liturgical data provenance and yearly updates](docs/LITURGY.md)
 - [Recommendation sources](docs/RECOMMENDATIONS.md)
+- [Document import feasibility and proposal](docs/DOCUMENT-IMPORT.md)
 - [Tests and limitations](docs/TESTING.md)
 - [Implementation plan](docs/PLAN.md)
 - [Current status and release gates](docs/STATUS.md)

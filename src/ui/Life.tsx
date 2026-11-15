@@ -26,7 +26,7 @@ import {
   type Category,
   type Completion,
 } from '../storage/models';
-import { TaskService } from '../tasks/service';
+import { TaskService, isUpcomingTask } from '../tasks/service';
 import { displayDate, localDate, daysBetween } from '../tasks/dates';
 import { nextOccasion, anniversaryNumber } from '../occasions/service';
 import { ignoreSuggestion, suggestionKey, suggestionForTask } from '../recommendations/service';
@@ -47,10 +47,18 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
             <div className={`task-row ${t.status === 'completed' ? 'completed' : ''}`} key={t.id}>
               <button
                 className="task-check"
-                aria-label={`Complete ${t.title}`}
-                disabled={busy || t.status !== 'open'}
+                aria-label={
+                  t.status === 'completed' ? `Undo completion of ${t.title}` : `Complete ${t.title}`
+                }
+                disabled={busy || !['open', 'completed'].includes(t.status)}
                 onClick={() =>
-                  void run((r) => new TaskService(r).resolve(t, 'completed'), 'Task completed.')
+                  t.status === 'completed'
+                    ? void run((r) => new TaskService(r).reopen(t), 'Task reopened.')
+                    : void run(
+                        (r) => new TaskService(r).resolve(t, 'completed'),
+                        'Task completed.',
+                        { label: 'Undo', work: (r) => new TaskService(r).reopen(t) },
+                      )
                 }
               >
                 <Check size={16} />
@@ -66,13 +74,36 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
                   {t.dueDate && (
                     <>
                       {' '}
-                      <span>·</span> {displayDate(t.dueDate)}
+                      <span>·</span> {t.dueDate > localDate() ? 'Next due ' : ''}
+                      {displayDate(t.dueDate, { month: 'short', day: 'numeric', year: 'numeric' })}
                       {t.dueDate < localDate() ? ' · Earlier' : ''}
                     </>
                   )}
                   {t.visibility === 'household' ? ' · Household' : ''}
+                  {data.recurrence_rules
+                    .filter(
+                      (r) =>
+                        r.id === t.routineId && r.frequency === 'mileage' && r.nextMileage !== null,
+                    )
+                    .map((r) => (
+                      <span key={r.id}>
+                        {' '}
+                        · {isUpcomingTask(t, data) ? 'Next at' : 'Due at'}{' '}
+                        {r.nextMileage!.toLocaleString()} mi
+                      </span>
+                    ))}
                 </small>
               </button>
+              {t.status === 'completed' && (
+                <button
+                  className="text-button small"
+                  disabled={busy}
+                  aria-label={`Reopen ${t.title}`}
+                  onClick={() => void run((r) => new TaskService(r).reopen(t), 'Task reopened.')}
+                >
+                  Undo
+                </button>
+              )}
               {suggestionKey(t) && t.status === 'open' && (
                 <button
                   className="suggestion-ignore"
@@ -98,6 +129,18 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
       {menu && (
         <Modal title={menu.title} onClose={() => setMenu(undefined)}>
           <div className="stack">
+            {menu.status === 'completed' && (
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={async () => {
+                  if (await run((r) => new TaskService(r).reopen(menu), 'Task reopened.'))
+                    setMenu(undefined);
+                }}
+              >
+                Undo completion
+              </button>
+            )}
             {suggestionKey(menu) && (
               <button
                 className="secondary"
@@ -288,6 +331,7 @@ export function Life({
   const [vehicle, setVehicle] = useState<Vehicle | null | undefined>();
   const [categories, setCategories] = useState(false);
   const [completion, setCompletion] = useState<Completion>();
+  const [searching, setSearching] = useState(false);
   const matches = (r: { visibility: string; title?: string; name?: string }) =>
     (!household || r.visibility === 'household') &&
     (!query || (r.title ?? r.name ?? '').toLowerCase().includes(query.toLowerCase()));
@@ -321,9 +365,27 @@ export function Life({
           type="search"
           aria-label="Search My Life"
           placeholder="Find something…"
+          enterKeyHint="done"
+          onFocus={() => setSearching(true)}
+          onBlur={() => setSearching(false)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === 'Escape') e.currentTarget.blur();
+          }}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        {searching && (
+          <button
+            type="button"
+            className="text-button search-done"
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => {
+              if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+            }}
+          >
+            Done
+          </button>
+        )}
       </div>
       {household && (
         <p className="small muted">
@@ -355,10 +417,16 @@ export function Life({
                     <span>
                       <strong>{c.name}</strong>
                       <small>
-                        {openTasks.filter((t) => t.categoryId === c.id).length} open{' '}
-                        {openTasks.filter((t) => t.categoryId === c.id).length === 1
-                          ? 'task'
-                          : 'tasks'}
+                        {
+                          openTasks.filter((t) => t.categoryId === c.id && !isUpcomingTask(t, data))
+                            .length
+                        }{' '}
+                        now ·{' '}
+                        {
+                          openTasks.filter((t) => t.categoryId === c.id && isUpcomingTask(t, data))
+                            .length
+                        }{' '}
+                        upcoming
                       </small>
                     </span>
                     <ChevronRight size={17} />
@@ -425,18 +493,57 @@ export function Life({
             }
           >
             {(selectedCategory || view === 'Inbox') && (
-              <TaskList
-                tasks={openTasks.filter((t) =>
-                  selectedCategory
-                    ? t.categoryId === selectedCategory.id
-                    : !t.categoryId && !t.dueDate,
+              <>
+                <TaskList
+                  tasks={openTasks.filter(
+                    (t) =>
+                      !isUpcomingTask(t, data) &&
+                      (selectedCategory
+                        ? t.categoryId === selectedCategory.id
+                        : !t.categoryId && !t.dueDate),
+                  )}
+                  empty={
+                    view === 'Inbox' ? 'A place to set a thought down' : 'Nothing due here now'
+                  }
+                />
+                {selectedCategory &&
+                  openTasks.some(
+                    (t) => t.categoryId === selectedCategory.id && isUpcomingTask(t, data),
+                  ) && (
+                    <details className="upcoming-tasks" key={`upcoming:${selectedCategory.id}`}>
+                      <summary>
+                        Upcoming (
+                        {
+                          openTasks.filter(
+                            (t) => t.categoryId === selectedCategory.id && isUpcomingTask(t, data),
+                          ).length
+                        }
+                        )
+                      </summary>
+                      <TaskList
+                        tasks={openTasks.filter(
+                          (t) => t.categoryId === selectedCategory.id && isUpcomingTask(t, data),
+                        )}
+                      />
+                    </details>
+                  )}
+                {selectedCategory && (
+                  <details className="completed-area" key={`completed:${selectedCategory.id}`}>
+                    <summary>Completed in this area</summary>
+                    <TaskList
+                      tasks={data.tasks
+                        .filter(
+                          (t) =>
+                            t.status === 'completed' &&
+                            t.categoryId === selectedCategory.id &&
+                            matches(t),
+                        )
+                        .sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''))}
+                      empty="No completed tasks in this area"
+                    />
+                  </details>
                 )}
-                empty={
-                  view === 'Inbox'
-                    ? 'A place to set a thought down'
-                    : 'Nothing to take care of here yet'
-                }
-              />
+              </>
             )}
             {view === 'Important Dates' && (
               <div className="stack">

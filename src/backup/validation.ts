@@ -28,6 +28,13 @@ export const preferenceSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']),
   automaticSuggestions: z.boolean().optional(),
   ignoredSuggestions: z.array(z.string().max(200)).max(5000).optional(),
+  suggestionCadence: z
+    .object({
+      marriage: z.number().int().min(1).max(3650).nullable(),
+      family: z.number().int().min(1).max(3650).nullable(),
+      spiritual: z.number().int().min(1).max(3650).nullable(),
+    })
+    .optional(),
   calendarIds: z.array(z.string()).max(100),
   calendarEnabled: z.boolean(),
   notificationCategories: z.object({

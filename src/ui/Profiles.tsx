@@ -6,7 +6,15 @@ import { base, type CareProfile } from '../storage/models';
 import { suggestionCandidates, restoreSuggestion } from '../recommendations/service';
 import { displayDate, validDate } from '../tasks/dates';
 
-export function Profiles({ onBack, onVehicles }: { onBack: () => void; onVehicles: () => void }) {
+export function Profiles({
+  onBack,
+  onVehicles,
+  onPeople,
+}: {
+  onBack: () => void;
+  onVehicles: () => void;
+  onPeople?: () => void;
+}) {
   const { data, run, saveSettings, busy } = useSteward();
   const [editing, setEditing] = useState<CareProfile | null | undefined>();
   const candidates = suggestionCandidates(data);
@@ -25,6 +33,50 @@ export function Profiles({ onBack, onVehicles }: { onBack: () => void; onVehicle
         </div>
         <SlidersHorizontal size={25} />
       </div>
+      <Section title="Marriage, family & spiritual life">
+        <div className="settings-card stack">
+          <p className="small muted">
+            Enabled areas now feed your task list too. Choose a repeat interval, or keep prompts
+            one-time. Ignore any individual suggestion to stop it.
+          </p>
+          {(['marriage', 'family', 'spiritual'] as const).map((kind) => (
+            <Field
+              key={kind}
+              label={`${kind === 'marriage' ? 'Marriage' : kind === 'family' ? 'Family' : 'Spiritual life'} suggestions`}
+            >
+              <select
+                value={data.settings.suggestionCadence[kind] ?? ''}
+                disabled={busy}
+                onChange={(e) =>
+                  void saveSettings({
+                    ...data.settings,
+                    suggestionCadence: {
+                      ...data.settings.suggestionCadence,
+                      [kind]: e.target.value ? Number(e.target.value) : null,
+                    },
+                  })
+                }
+              >
+                <option value="">One-time prompts</option>
+                <option value="1">Every day</option>
+                <option value="7">Every week</option>
+                <option value="14">Every 2 weeks</option>
+                <option value="30">Every 30 days</option>
+              </select>
+            </Field>
+          ))}
+          <p className="small muted">
+            Add each child in People with a Child, Son or Daughter relationship for individual time
+            prompts. Turning an area off in My Life stops its suggestions. The prayer-planning
+            prompt does not replace the Prayer page or add time to your log.
+          </p>
+          {onPeople && (
+            <button className="settings-link" onClick={onPeople}>
+              People & family<span>Manage →</span>
+            </button>
+          )}
+        </div>
+      </Section>
       <div className="settings-card stack">
         <label className="toggle-row">
           <span>

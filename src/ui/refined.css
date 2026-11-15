@@ -1,4 +1,32 @@
 /* Approved Fold direction: restrained dark surfaces, system type and direct controls. */
+.refined .view-tools input.search {
+  font-size: max(16px, calc(16px * var(--text-scale)));
+  min-width: 0;
+}
+.search-done {
+  flex-shrink: 0;
+}
+.upcoming-tasks,
+.completed-area {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.upcoming-tasks > summary,
+.completed-area > summary {
+  font-size: calc(14px * var(--text-scale));
+  color: var(--muted);
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.toast .toast-action {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 48px;
+  padding: 8px;
+  text-decoration: underline;
+}
 :root {
   --bg: #1c231f;
   --surface: #242d27;

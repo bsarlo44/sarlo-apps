@@ -29,12 +29,18 @@ describe('application workflow with real SQLite', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Save task' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    expect((await repository.list('tasks'))[0].title).toBe('Fix backyard gate');
+    expect((await repository.list('tasks')).some((t) => t.title === 'Fix backyard gate')).toBe(
+      true,
+    );
     fireEvent.click(screen.getAllByRole('button', { name: 'My Life' })[0]);
     fireEvent.click(within(screen.getByRole('main')).getByRole('button', { name: /Inbox/ }));
     expect(screen.getByRole('button', { name: 'Complete Fix backyard gate' })).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Complete Fix backyard gate' }));
-    await waitFor(async () => expect((await repository.list('tasks'))[0].status).toBe('completed'));
+    await waitFor(async () =>
+      expect(
+        (await repository.list('tasks')).find((t) => t.title === 'Fix backyard gate')?.status,
+      ).toBe('completed'),
+    );
     expect(await repository.list('task_completions')).toHaveLength(1);
     cleanup();
   });

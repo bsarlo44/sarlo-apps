@@ -90,6 +90,7 @@ export class Repository {
     return {
       ...defaultSettings,
       ...saved,
+      suggestionCadence: { ...defaultSettings.suggestionCadence, ...saved.suggestionCadence },
       notificationCategories: {
         ...defaultSettings.notificationCategories,
         ...saved.notificationCategories,

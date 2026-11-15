@@ -78,6 +78,108 @@ export function relevantTasks(tasks: Task[], today = localDate()) {
 }
 export class TaskService {
   constructor(private repo: Repository) {}
+  async reopen(task: Task) {
+    const [current] = await this.repo.db.query<Task>(
+      'SELECT * FROM tasks WHERE id=? AND deletedAt IS NULL',
+      [task.id],
+    );
+    if (!current || current.status === 'open') return;
+    if (current.status !== 'completed') throw new Error('Only a completed task can be reopened.');
+    const now = new Date().toISOString();
+    const tasks = await this.repo.list('tasks', true);
+    const completions = await this.repo.list('task_completions');
+    const statements: Statement[] = [];
+    let following: Task[] = [];
+    if (current.routineId) {
+      const [routine] = await this.repo.db.query<Routine>(
+        'SELECT * FROM recurrence_rules WHERE id=?',
+        [current.routineId],
+      );
+      const latest = completions
+        .filter((c) => c.routineId === current.routineId)
+        .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt))[0];
+      if (!routine || !routine.active || routine.deletedAt || latest?.taskId !== current.id)
+        throw new Error(
+          'Later routine activity or edits exist. Undo the most recent completion first, or review the routine.',
+        );
+      following = tasks.filter(
+        (t) =>
+          !t.deletedAt &&
+          t.id !== current.id &&
+          t.routineId === current.routineId &&
+          t.status === 'open',
+      );
+      const expected = `routine:${routine.id}:${routine.frequency === 'mileage' ? routine.nextMileage : routine.nextDate}`;
+      if (
+        following.length !== 1 ||
+        following[0].generationKey !== expected ||
+        following[0].revision !== 1
+      )
+        throw new Error(
+          'The next occurrence has changed. Review it before undoing this completion.',
+        );
+      const threshold = Number(current.generationKey?.split(':')[2]);
+      if (routine.frequency === 'mileage' && (!Number.isFinite(threshold) || threshold < 0))
+        throw new Error('The previous mileage threshold is unavailable. Review the routine.');
+      statements.push(
+        this.repo.put('recurrence_rules', {
+          ...routine,
+          nextDate: current.dueDate,
+          nextMileage: routine.frequency === 'mileage' ? threshold : routine.nextMileage,
+          updatedAt: now,
+          revision: routine.revision + 1,
+        }),
+      );
+    } else if (current.generationKey?.startsWith('suggestion:')) {
+      const key = current.generationKey.slice(0, current.generationKey.lastIndexOf(':'));
+      const cycle = Number(current.generationKey.split(':').at(-1));
+      following = tasks.filter(
+        (t) =>
+          !t.deletedAt &&
+          t.generationKey?.slice(0, t.generationKey.lastIndexOf(':')) === key &&
+          Number(t.generationKey.split(':').at(-1)) > cycle,
+      );
+      if (following.some((t) => t.status !== 'open' || t.revision !== 1))
+        throw new Error(
+          'A later suggestion has already been changed or completed. Review it before undoing this one.',
+        );
+    }
+    // Retain an audit trail, but free the generation key for a subsequent genuine completion.
+    for (const next of following)
+      statements.push(
+        this.repo.put('tasks', {
+          ...next,
+          status: 'canceled',
+          deletedAt: now,
+          updatedAt: now,
+          revision: next.revision + 1,
+          generationKey: next.generationKey ? `${next.generationKey}:undone:${next.id}` : null,
+        }),
+      );
+    for (const history of completions.filter(
+      (c) => c.taskId === current.id && c.status === 'completed',
+    ))
+      statements.push(
+        this.repo.put('task_completions', {
+          ...history,
+          deletedAt: now,
+          updatedAt: now,
+          revision: history.revision + 1,
+        }),
+      );
+    statements.push(
+      this.repo.put('tasks', {
+        ...current,
+        status: 'open',
+        completedAt: null,
+        completedBy: null,
+        updatedAt: now,
+        revision: current.revision + 1,
+      }),
+    );
+    // Actual odometer readings are factual and remain recorded when a completion is undone.
+    await this.repo.db.batch(statements);
+  }
   async addRoutine(r: Routine) {
     if (!Number.isInteger(r.interval) || r.interval < 1)
       throw new Error('Interval must be a positive whole number.');
@@ -235,6 +337,15 @@ export class TaskService {
         ),
     ]);
   }
+}
+export function isUpcomingTask(task: Task, data: Snapshot, today = localDate()) {
+  if (task.dueDate && task.dueDate > today) return true;
+  const rule = data.recurrence_rules.find(
+    (r) => r.id === task.routineId && r.frequency === 'mileage',
+  );
+  if (!rule) return false;
+  const vehicle = data.vehicles.find((v) => v.id === rule.vehicleId);
+  return !!vehicle && vehicle.mileage < (rule.nextMileage ?? Infinity);
 }
 export function mileageDue(data: Snapshot) {
   const vehicles = new Map(data.vehicles.map((v) => [v.id, v]));

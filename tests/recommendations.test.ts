@@ -1,6 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import initSqlJs from 'sql.js';
-import { testRepo, TestDatabase } from './helpers';
+import { testRepo as baseRepo, TestDatabase } from './helpers';
+async function testRepo() {
+  const r = await baseRepo();
+  for (const c of await r.list('categories'))
+    if (['heart', 'cross', 'users'].includes(c.icon))
+      await r.save('categories', { ...c, hidden: 1 });
+  return r;
+}
 import { Repository } from '../src/storage/repository';
 import { base, type CareProfile } from '../src/storage/models';
 import {
@@ -21,6 +28,60 @@ const profile = (kind: CareProfile['kind'], name = 'Test profile'): CareProfile 
   repeatDays: null,
 });
 describe('profile-based suggested tasks', () => {
+  it('feeds enabled marriage, family and prayer areas without requiring an unrelated asset profile', async () => {
+    const r = await baseRepo();
+    await reconcileSuggestions(r);
+    const tasks = await r.list('tasks');
+    expect(tasks).toHaveLength(4);
+    expect(tasks.some((t) => t.title.startsWith('Plan a date'))).toBe(true);
+    expect(tasks.some((t) => t.title.startsWith('Plan uninterrupted family time'))).toBe(true);
+    expect(tasks.some((t) => t.title.startsWith('Choose a regular time for prayer'))).toBe(true);
+    expect(tasks.every((t) => t.reminderAt === null && t.dueDate === null)).toBe(true);
+  });
+  it('creates per-child attention prompts without treating a spouse as a child', async () => {
+    const r = await baseRepo();
+    for (const [name, relationship] of [
+      ['Example Child', 'Daughter'],
+      ['Example Spouse', 'Spouse'],
+    ])
+      await r.save('people', { ...base(), name, relationship, birthday: null, notes: '' });
+    await reconcileSuggestions(r);
+    const tasks = await r.list('tasks');
+    expect(tasks.filter((t) => t.generationKey?.startsWith('suggestion:child-time:'))).toHaveLength(
+      1,
+    );
+    expect(tasks.some((t) => t.title === 'Spend 20 uninterrupted minutes with Example Child')).toBe(
+      true,
+    );
+  });
+  it('applies a selected relationship cadence and respects disabled areas and Ignore', async () => {
+    const r = await baseRepo();
+    const s = await r.getSettings();
+    await r.setSettings({ ...s, suggestionCadence: { ...s.suggestionCadence, marriage: 14 } });
+    await reconcileSuggestions(r);
+    let date = (await r.list('tasks')).find((t) =>
+      t.generationKey?.startsWith('suggestion:date-night:'),
+    )!;
+    await new TaskService(r).resolve(date, 'completed', {}, new Date('2026-11-15T12:00:00'));
+    await reconcileSuggestions(r);
+    date = (await r.list('tasks')).find(
+      (t) => t.status === 'open' && t.generationKey?.startsWith('suggestion:date-night:'),
+    )!;
+    expect(date.dueDate).toBe('2026-11-29');
+    await ignoreSuggestion(r, date);
+    await reconcileSuggestions(r);
+    expect(
+      (await r.list('tasks')).filter(
+        (t) => t.status === 'open' && t.generationKey?.startsWith('suggestion:date-night:'),
+      ),
+    ).toHaveLength(0);
+    const prayer = (await r.list('categories')).find((c) => c.icon === 'cross')!;
+    await r.save('categories', { ...prayer, hidden: 1 });
+    await reconcileSuggestions(r);
+    expect(
+      (await r.list('tasks')).filter((t) => t.status === 'open' && t.categoryId === prayer.id),
+    ).toHaveLength(0);
+  });
   it('does not create irrelevant tasks without profiles', async () => {
     const r = await testRepo();
     await reconcileSuggestions(r);
@@ -28,6 +89,8 @@ describe('profile-based suggested tasks', () => {
   });
   it('creates profile-specific tasks once even across concurrent refreshes', async () => {
     const r = await testRepo();
+    const familyCategory = (await r.list('categories')).find((c) => c.icon === 'users')!;
+    await r.save('categories', { ...familyCategory, hidden: 0 });
     for (const kind of ['home', 'pet', 'family'] as const)
       await r.save('care_profiles', profile(kind));
     await r.save('vehicles', {
@@ -42,7 +105,7 @@ describe('profile-based suggested tasks', () => {
     });
     await Promise.all([reconcileSuggestions(r), reconcileSuggestions(r), reconcileSuggestions(r)]);
     const tasks = await r.list('tasks');
-    expect(tasks).toHaveLength(5);
+    expect(tasks).toHaveLength(6);
     expect(tasks.every((t) => !t.dueDate && !t.reminderAt && t.visibility === 'private')).toBe(
       true,
     );

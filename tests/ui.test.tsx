@@ -32,6 +32,9 @@ HTMLDialogElement.prototype.close = function () {
 afterEach(cleanup);
 async function setup() {
   repo = await testRepo();
+  for (const c of await repo.list('categories'))
+    if (['heart', 'cross', 'users'].includes(c.icon))
+      await repo.save('categories', { ...c, hidden: 1 });
   data = await repo.snapshot();
 }
 describe('core interaction flows', () => {

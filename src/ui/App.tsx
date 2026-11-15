@@ -144,7 +144,11 @@ function Shell() {
             )}
             {view === 'Calendar' && <CalendarView onBack={() => nav('Today')} />}
             {view === 'Profiles' && (
-              <Profiles onBack={() => life('')} onVehicles={() => life('Vehicles')} />
+              <Profiles
+                onBack={() => life('')}
+                onVehicles={() => life('Vehicles')}
+                onPeople={() => life('People')}
+              />
             )}
           </div>
         </main>
