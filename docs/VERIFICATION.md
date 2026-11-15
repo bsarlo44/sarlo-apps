@@ -2,6 +2,8 @@
 
 ## Document import update
 
+- Portable checks and unsigned iOS simulator compilation passed for `131af8fdb5f95e97953a94f01b161adfb54c4c15`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43717446546. This proves compilation, not device runtime behavior.
+
 - `npm run check` passes 125 automated tests, 365-date liturgical validation and the TypeScript/Vite production build. `npm run ios:sync` passes.
 - 125 automated tests across 13 files cover the parser, strict package validation, schema 4→5 migration, SQL constraints, per-group rollback, deduplication/tombstones/source assignment, conflicts, unchanged existing profile identity/odometer, explicit current mileage, future dates, encrypted backup/restore and deletion.
 - Chromium import flows pass at 320/390/430/768/1200px: multi-group JSON review, explicit acknowledgement, target mapping, inline invalid-odometer error, duplicate prevention, unaltered service wording, persisted home facts and reload. The fictional review screen was inspected.
