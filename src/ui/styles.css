@@ -2574,3 +2574,14 @@ textarea {
     font-size: calc(13px * var(--text-scale));
   }
 }
+
+.todo-scopes {
+  width: fit-content;
+  max-width: 100%;
+}
+.todo-scopes button {
+  min-height: 44px;
+}
+.todo-scope-hint {
+  margin: 10px 0 14px;
+}

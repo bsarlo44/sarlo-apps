@@ -12,6 +12,12 @@ This is an implemented development build, **not a production-ready release**. Th
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
 
+## To Do planning views — 2026-11-18
+
+Things to do now offers Today, Upcoming and All. Today stays focused on due work and keeps Earlier collapsed. Upcoming lists future-dated tasks and mileage maintenance before its actual entered threshold, without estimating mileage dates. All includes every open task, including undated Inbox and earlier work. Future/All lists sort by date with undated work last, show up to 20 rows initially and can expand. Tasks can be completed early through the existing completion/history/Undo flow; no additional recurrence occurrences are generated for browsing.
+
+All 128 tests, catalog validation and TypeScript/Vite build pass locally. New interaction tests cover scope changes, completed/deleted exclusions, early completion and future mileage thresholds. This change has not been checked visually or on an iPhone in this session.
+
 ## Document import update — 2026-11-15
 
 Reviewed JSON import, CARFAX Car Care detail parsing, and native Files/PDFKit/Vision extraction are implemented, with a private source-attributed ledger and schema 5 forward migration. Home appraisal facts currently use reviewed JSON; unsupported document layouts are reference notes only. No manufacturer schedule inference, automatic routine resetting, remote AI, or user-data bundling is included. See [support boundaries and setup](DOCUMENT-IMPORT.md). All 125 tests, portable production/catalog checks, iOS sync and Chromium import flows pass. Portable checks and unsigned iOS simulator compilation passed for `131af8fdb5f95e97953a94f01b161adfb54c4c15`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43717446546. This proves compilation, not device runtime behavior. Actual iPhone PDF/image/picker/OCR behavior remains a device gate.

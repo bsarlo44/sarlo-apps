@@ -13,20 +13,19 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { Provider, useSteward } from './context';
-import { Section, Empty } from './components';
+import { Section } from './components';
 import { QuickAdd } from './QuickAdd';
-import { Life, TaskList } from './Life';
+import { Life } from './Life';
+import { ToDo } from './ToDo';
 import { Prayer } from './Prayer';
 import { Monstrance } from './Monstrance';
 import { SettingsView, CalendarView } from './Settings';
 import { Profiles } from './Profiles';
 import { Onboarding } from './Onboarding';
 import { localDate, displayDate, daysBetween } from '../tasks/dates';
-import { relevantTasks, mileageDue } from '../tasks/service';
 import { eventsForDate } from '../calendar/service';
 import { nextOccasion } from '../occasions/service';
 import { secondsForDate } from '../prayer/timer';
-import { suggestionKey } from '../recommendations/service';
 type View = 'Today' | 'My Life' | 'Prayer' | 'Settings' | 'Calendar' | 'Profiles';
 const tabs = [
   ['Today', ListChecks],
@@ -201,27 +200,8 @@ function Today({
   onDates: () => void;
 }) {
   const { data, calendar, refreshCalendar } = useSteward();
-  const [expanded, setExpanded] = useState(false);
-  const [overdue, setOverdue] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const today = localDate();
-  const suggested = data.tasks.filter(
-    (t) => t.status === 'open' && suggestionKey(t) && (!t.dueDate || t.dueDate <= today),
-  );
-  const tasks = [
-    ...new Map(
-      [...relevantTasks(data.tasks, today), ...mileageDue(data), ...suggested].map((t) => [
-        t.id,
-        t,
-      ]),
-    ).values(),
-  ];
-  const earlier = tasks.filter((t) => t.dueDate && t.dueDate < today);
-  const current = tasks
-    .filter((t) => !t.dueDate || t.dueDate >= today)
-    .sort(
-      (a, b) => Number(!!suggestionKey(a)) - Number(!!suggestionKey(b)) || b.priority - a.priority,
-    );
   const occasions = data.occasions
     .map((occasion) => ({ occasion, date: nextOccasion(occasion, today) }))
     .filter((o) => o.date && daysBetween(today, o.date) <= 42)
@@ -324,43 +304,7 @@ function Today({
               )}
             </div>
           </Section>
-          <Section
-            title="Things to do"
-            aside={<span className="section-count">{current.length} today</span>}
-          >
-            <div className="today-task-card">
-              {current.length ? (
-                <TaskList tasks={expanded ? current : current.slice(0, 5)} />
-              ) : (
-                <Empty title="No tasks for today">
-                  <button className="text-button center" onClick={onAdd}>
-                    <Plus size={16} />
-                    Add task
-                  </button>
-                </Empty>
-              )}
-              {current.length > 5 && (
-                <button className="expand-button" onClick={() => setExpanded(!expanded)}>
-                  {expanded ? 'Show fewer' : `Show ${current.length - 5} more`}
-                  <ChevronRight size={15} />
-                </button>
-              )}
-              {earlier.length > 0 && (
-                <>
-                  <button className="earlier-toggle" onClick={() => setOverdue(!overdue)}>
-                    <span>
-                      Earlier <small>{earlier.length}</small>
-                    </span>
-                    <span>
-                      {overdue ? 'Hide' : 'Show'}
-                      <ChevronRight size={14} />
-                    </span>
-                  </button>
-                  {overdue && <TaskList tasks={earlier} />}
-                </>
-              )}
-            </div>
-          </Section>
+          <ToDo onAdd={onAdd} />
           <button className="compact-prayer" onClick={() => navigate('Prayer')}>
             <Monstrance size={23} />
             <span>
