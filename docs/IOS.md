@@ -48,6 +48,14 @@ Without a Mac, a signed cloud build still requires your developer team, register
 
 ## Required real-device checks
 
+### Avoid installing the original interface by mistake
+
+The current work is on `codex/steward-fold-redesign`; `main` remains the original interface until the Fold PR is merged. Source files and the generated native `public` directory are separate: opening Xcode or switching Git branches alone does not regenerate that directory. If an older Xcode project window is used, it can install v1 again.
+
+The Fold Xcode target now runs `scripts/ios-bundle.sh` before copying app resources. This rebuilds the checked-out React app and copies it into iOS every Run/Archive, failing the build if Node/dependencies/building are unavailable. Node installed under `/opt/homebrew/bin` or `/usr/local/bin` is supported directly; other Node managers must make Node available to Xcode’s build environment. Initial `npm ci` and `npm run ios:sync` are still needed to install/update native plugin dependencies. The build script never changes signing, bundle identifier or the device’s records. GitHub CI also hashes the actual packaged web files against the current build and checks their source revision.
+
+For a clean update, close the older Xcode project window, then clone the explicit branch into a new folder as described below. Do not delete the installed app or discard your old signing changes. After Run, expect the Fold icon, To Do / My Life / Prayer tabs, and the Today / Plan ahead / Inbox layout. If v1 still appears, check that Xcode opened the project inside the new Fold folder and that you are launching the matching installed bundle identifier.
+
 ### Install the Fold update alongside your existing checkout
 
 The Fold branch includes the scene-controller startup fix, new icon/launch screen, native appearance control, schema 3 care profiles and automatic suggested tasks. To avoid conflicts with locally edited Xcode signing files, clone the update into a new folder rather than replacing your working checkout:
@@ -60,7 +68,7 @@ bash scripts/ios-prepare.sh
 
 In Xcode select the **same signing team and exact bundle identifier as the installed app** (for this tester, `com.benjaminsarlo.steward`), select the iPhone and Run. Matching both updates the existing app and retains its container. A different identifier creates a separate app. Keep the installed app; uninstalling it removes its local records. Your earlier checkout remains available.
 
-Verify the Fold icon, dark launch, Today/My Life/Prayer tabs, adding a home or pet profile in My Life → Profiles & suggestions, source details via a task’s More menu, Ignore/relaunch/Restore, and the Settings time fields. Confirm the previous tasks, dates and prayer sessions remain after the schema update. Use Appearance to check dark/light/system status-bar readability on the real phone.
+Verify the Fold icon, dark launch, To Do/My Life/Prayer tabs, adding a home or pet profile in My Life → Profiles & suggestions, source details via a task’s More menu, Ignore/relaunch/Restore, and the Settings time fields. Confirm the previous tasks, dates and prayer sessions remain after the schema update. Use Appearance to check dark/light/system status-bar readability on the real phone.
 
 - Install, offline launch, rapid task creation and completion; force quit/relaunch and reboot persistence.
 - Locked-device file access, backup-exclusion flags, SQLite protection and crash/interrupted-transaction behavior. Check the Steward Application Support directory and temporary export files. Test restore from Files and cancellation of the picker.
