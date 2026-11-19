@@ -12,6 +12,10 @@ This is an implemented development build, **not a production-ready release**. Th
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
 
+## iOS stale-assets prevention — 2026-11-19
+
+The latest fixes remain on `codex/steward-fold-redesign`; `main` still contains the original interface while the PR is open. Generated iOS web assets are ignored by Git and previously could stay at v1 even when newer source was present. The Fold Xcode target now rebuilds and copies current web assets before packaging on Run/Archive, with clear missing-Node/dependency/build failures. GitHub hashes the actual app’s packaged public files against the new build and verifies its source revision. All 136 tests, portable build, native simulator compilation and the packaged-asset verification passed for `c7b8b42e2d3e6d6b7f45e3ddff2683e3307905f5`: https://github.com/bsarlo44/sarlo-apps/actions/runs/44599948186. See docs/IOS.md for a clean explicit-branch checkout and preserving the installed app’s team/bundle identifier. The actual Mac folder/app identifier used for the reported v1 installation could not be inspected remotely.
+
 ## Unified To Do and prayer review — 2026-11-19
 
 The primary tab is now To Do. It starts with up to five tasks due today (or at actual entered mileage), followed by a prominent Inbox and expandable area lists for all other user tasks, including earlier and undated work. Existing tasks in hidden areas remain accessible. Each group shows its count and earliest scheduled date; undated tasks say No date. Optional generated suggestions have their own collapsed group below personal commitments. Calendar and Prayer access remain on the page. No database migration or record regeneration is involved.

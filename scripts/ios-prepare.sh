@@ -29,7 +29,7 @@ cat <<'NEXT'
 
 In Xcode:
 1. Select the App project, then the App target > Signing & Capabilities.
-2. Enable automatic signing, choose your team, and set a unique bundle identifier.
+2. Enable automatic signing. For an update, keep the installed app’s exact team and bundle identifier; only choose a new identifier for a separate installation.
 3. Connect and unlock your iPhone, trust the Mac, and select the phone as the run destination.
 4. Enable Developer Mode on the phone if prompted, then press Run (Command-R).
 
