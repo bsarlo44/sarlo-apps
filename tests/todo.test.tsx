@@ -51,9 +51,7 @@ describe('unified To Do planning', () => {
     expect(screen.getByRole('button', { name: 'Complete Due today' })).toBeDefined();
     expect(
       within(
-        screen
-          .getByRole('heading', { name: 'Today', exact: true })
-          .closest<HTMLElement>('section')!,
+        screen.getByRole('heading', { name: 'Today' }).closest<HTMLElement>('section')!,
       ).queryByRole('button', { name: 'Complete Earlier task' }),
     ).toBeNull();
     const group = screen.getByText('Inbox').closest('details')!;
