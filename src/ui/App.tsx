@@ -211,6 +211,16 @@ function Today({
   const events = data.settings.calendarEnabled ? eventsForDate(calendar.events, today) : [];
   return (
     <>
+      <button className="compact-prayer prayer-banner" onClick={() => navigate('Prayer')}>
+        <Monstrance size={19} />
+        <span>
+          <strong>Prayer</strong>
+          <small>
+            {data.settings.timer ? 'Timer in progress' : `${minutes} minutes logged today`}
+          </small>
+        </span>
+        <ChevronRight size={18} />
+      </button>
       <div className="today-heading">
         <div>
           <p className="date-label">
@@ -225,7 +235,6 @@ function Today({
       </div>
       <div className="today-layout">
         <div className="today-main">
-          <ToDo onAdd={onAdd} />
           <Section
             title="Schedule"
             aside={
@@ -305,16 +314,7 @@ function Today({
               )}
             </div>
           </Section>
-          <button className="compact-prayer" onClick={() => navigate('Prayer')}>
-            <Monstrance size={23} />
-            <span>
-              <strong>Prayer</strong>
-              <small>
-                {data.settings.timer ? 'Timer in progress' : `${minutes} minutes logged today`}
-              </small>
-            </span>
-            <ChevronRight size={18} />
-          </button>
+          <ToDo onAdd={onAdd} />
         </div>
         <aside className="today-aside">
           <Section title="Upcoming dates">

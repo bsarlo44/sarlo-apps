@@ -2,7 +2,7 @@
 
 A private, local-first iPhone app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 136 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 137 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
@@ -32,7 +32,7 @@ For a first installation, `bash scripts/ios-prepare.sh` checks the Mac tools, in
 
 ## What is implemented
 
-- Unified To Do with focused Today, prominent Inbox, expandable areas, quick scheduling and separate suggestions
+- To Do with a top Prayer banner, Schedule first, area tabs, Inbox, quick scheduling and separate suggestions
 - My Life, Prayer, persistent Quick Add, skippable onboarding and settings
 - Offline SQLite storage, migrations, integrity checks, transactions and private defaults
 - Inbox, tasks, completion Undo, completion/skip/cancel history, editable areas and local assignments

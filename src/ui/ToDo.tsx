@@ -1,107 +1,103 @@
 import { useState } from 'react';
-import { Plus, Inbox } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { Section, Empty } from './components';
 import { TaskList } from './Life';
 import { useSteward } from './context';
 import { taskPlan } from '../tasks/planning';
-import { displayDate, localDate } from '../tasks/dates';
 import type { Task } from '../storage/models';
-function PlanningGroup({
-  title,
-  tasks,
-  inbox = false,
-}: {
-  title: string;
-  tasks: Task[];
-  inbox?: boolean;
-}) {
-  const [expanded, setExpanded] = useState(false);
-  const next = tasks.find((t) => t.dueDate)?.dueDate;
-  return (
-    <details className={`planning-group ${inbox ? 'planning-inbox' : ''}`}>
-      <summary>
-        <span className="planning-group-name">
-          {inbox && <Inbox size={20} />}
-          <strong>{title}</strong>
-          <span className="planning-count">{tasks.length}</span>
-        </span>
-        <span className="planning-preview">
-          {tasks.length
-            ? next
-              ? `${next < localDate() ? 'Earlier' : 'Next due'} ${displayDate(next, { month: 'short', day: 'numeric', year: 'numeric' })}`
-              : 'No dates yet'
-            : 'Nothing waiting'}
-        </span>
-      </summary>
-      {tasks.length ? (
-        <>
-          <TaskList planning tasks={expanded ? tasks : tasks.slice(0, 20)} />
-          {tasks.length > 20 && (
-            <button className="expand-button" onClick={() => setExpanded(!expanded)}>
-              {expanded ? 'Show fewer' : `Show ${tasks.length - 20} more`}
-            </button>
-          )}
-        </>
-      ) : (
-        <p className="planning-empty small muted">Tasks without an area will be kept here.</p>
-      )}
-    </details>
-  );
-}
+
 export function ToDo({ onAdd }: { onAdd: () => void }) {
   const { data } = useSteward();
-  const [expanded, setExpanded] = useState(false);
+  const [selected, setSelected] = useState('all');
+  const [limit, setLimit] = useState(20);
   const plan = taskPlan(data);
+  const sort = (a: Task, b: Task) =>
+    (a.dueDate ?? '9999-12-31').localeCompare(b.dueDate ?? '9999-12-31') ||
+    b.priority - a.priority ||
+    a.createdAt.localeCompare(b.createdAt) ||
+    a.id.localeCompare(b.id);
+  const all = [...plan.due, ...plan.inbox, ...plan.groups.flatMap((g) => g.tasks)].sort(sort);
+  const knownAreas = new Set(data.categories.filter((c) => !c.deletedAt).map((c) => c.id));
+  const tabs = [
+    { id: 'all', name: 'All', tasks: all },
+    { id: 'today', name: 'Today', tasks: plan.due },
+    {
+      id: 'inbox',
+      name: 'Inbox',
+      tasks: all.filter((t) => !t.categoryId || !knownAreas.has(t.categoryId)),
+    },
+    ...data.categories
+      .filter((c) => !c.deletedAt && (all.some((t) => t.categoryId === c.id) || selected === c.id))
+      .sort((a, b) => a.position - b.position)
+      .map((c) => ({ id: c.id, name: c.name, tasks: all.filter((t) => t.categoryId === c.id) })),
+    ...(plan.suggestions.length
+      ? [{ id: 'suggestions', name: 'Suggestions', tasks: plan.suggestions }]
+      : []),
+  ];
+  const active = tabs.find((t) => t.id === selected) ?? tabs[0];
   return (
-    <>
-      <Section
-        title="Today"
-        aside={<span className="section-count">{plan.due.length} to care for</span>}
-      >
-        <div className="today-task-card">
-          {plan.due.length ? (
-            <TaskList planning tasks={expanded ? plan.due : plan.due.slice(0, 5)} />
-          ) : (
-            <Empty title="Nothing due today">
-              Your other tasks are below, whenever you want to plan ahead.
-            </Empty>
-          )}
-          {plan.due.length > 5 && (
-            <button
-              className="expand-button"
-              aria-expanded={expanded}
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? 'Show fewer' : `Show ${plan.due.length - 5} more`}
-            </button>
-          )}
-        </div>
-      </Section>
-      <Section
-        title="Plan ahead"
-        aside={
-          <button className="text-button" onClick={onAdd}>
-            <Plus size={17} />
-            Add task
+    <Section
+      title="Things to do"
+      aside={
+        <button className="text-button" onClick={onAdd}>
+          <Plus size={17} />
+          Add task
+        </button>
+      }
+    >
+      <div className="todo-area-tabs" role="group" aria-label="Filter tasks by area">
+        {tabs.map((tab) => (
+          <button
+            type="button"
+            key={tab.id}
+            className={`todo-area-tab ${tab.id === 'suggestions' ? 'todo-suggestion-tab' : ''}`}
+            aria-pressed={active.id === tab.id}
+            aria-label={`${tab.name}, ${tab.tasks.length} open ${tab.tasks.length === 1 ? 'task' : 'tasks'}`}
+            onClick={() => {
+              setSelected(tab.id);
+              setLimit(20);
+            }}
+          >
+            {tab.name}
+            <span className="todo-tab-count">{tab.tasks.length}</span>
           </button>
-        }
-      >
-        <p className="small muted planning-hint">
-          Everything else, one area at a time. Add a date when you’re ready.
-        </p>
-        <PlanningGroup title="Inbox" tasks={plan.inbox} inbox />
-        {plan.groups.map((g) => (
-          <PlanningGroup key={g.category.id} title={g.category.name} tasks={g.tasks} />
         ))}
-      </Section>
-      {plan.suggestions.length > 0 && (
-        <Section title="Suggestions">
-          <p className="small muted planning-hint">
-            Optional prompts, separate from your own commitments.
-          </p>
-          <PlanningGroup title="Suggested tasks" tasks={plan.suggestions} />
-        </Section>
+      </div>
+      <div className="todo-list-heading" aria-live="polite">
+        <h3>{active.id === 'all' ? 'All your tasks' : active.name}</h3>
+        <span className="small muted">{active.tasks.length} open</span>
+      </div>
+      {active.id === 'suggestions' && (
+        <p className="small muted todo-list-note">
+          Optional prompts, separate from your own commitments.
+        </p>
       )}
-    </>
+      <div className="today-task-card" role="region" aria-label={`${active.name} task list`}>
+        {active.tasks.length ? (
+          <TaskList planning tasks={active.tasks.slice(0, limit)} />
+        ) : (
+          <Empty
+            title={
+              active.id === 'today'
+                ? 'Nothing due today'
+                : active.id === 'inbox'
+                  ? 'Inbox is clear'
+                  : 'No open tasks here'
+            }
+          >
+            {active.id === 'today'
+              ? 'Choose All or an area to plan ahead.'
+              : active.id === 'inbox'
+                ? 'Tasks without an area appear here, with or without a date.'
+                : 'Add a task whenever something comes to mind.'}
+          </Empty>
+        )}
+        {active.tasks.length > limit && (
+          <button className="expand-button" onClick={() => setLimit(limit + 20)}>
+            Show {Math.min(20, active.tasks.length - limit)} more tasks
+          </button>
+        )}
+      </div>
+    </Section>
   );
 }

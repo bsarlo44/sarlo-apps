@@ -23,6 +23,13 @@ describe('application workflow with real SQLite', () => {
     await screen.findByRole('button', { name: 'Set up later' }, { timeout: 5000 });
     fireEvent.click(screen.getByRole('button', { name: 'Set up later' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    const main = screen.getByRole('main');
+    const banner = within(main).getByRole('button', { name: /Prayer.*minutes logged today/ });
+    const date = main.querySelector('.date-label')!;
+    expect(banner.compareDocumentPosition(date) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const schedule = within(main).getByRole('heading', { name: 'Schedule' });
+    const tasks = within(main).getByRole('heading', { name: 'Things to do' });
+    expect(schedule.compareDocumentPosition(tasks) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Quick Add' }));
     fireEvent.change(screen.getByLabelText('Task title'), {
       target: { value: 'Fix backyard gate' },

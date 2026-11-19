@@ -799,3 +799,69 @@ input::-webkit-date-and-time-value {
   min-width: 0;
   font-size: 16px;
 }
+
+/* Approved area tabs and compact Prayer placement; retain the existing Fold tokens. */
+.compact-prayer.prayer-banner {
+  min-height: 48px;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+  gap: 10px;
+}
+.compact-prayer.prayer-banner > span {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.compact-prayer.prayer-banner strong {
+  font-size: calc(14px * var(--text-scale));
+}
+.compact-prayer.prayer-banner small {
+  margin: 0;
+}
+.todo-area-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.todo-area-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: calc(13px * var(--text-scale));
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.todo-area-tab[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--bg);
+  border-color: var(--green);
+}
+.todo-tab-count {
+  font-size: calc(12px * var(--text-scale));
+  font-variant-numeric: tabular-nums;
+}
+.todo-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.todo-list-heading h3 {
+  font-size: calc(14px * var(--text-scale));
+  overflow-wrap: anywhere;
+}
+.todo-list-note {
+  margin-bottom: 12px;
+}
