@@ -556,7 +556,7 @@ export function CalendarView({ onBack }: { onBack: () => void }) {
   return (
     <>
       <button className="back-link" onClick={onBack}>
-        <ArrowLeft size={16} /> Today
+        <ArrowLeft size={16} /> To Do
       </button>
       <div className="page-title">
         <div>

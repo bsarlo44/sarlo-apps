@@ -12,6 +12,16 @@ This is an implemented development build, **not a production-ready release**. Th
 
 - Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
 
+## Unified To Do and prayer review — 2026-11-19
+
+The primary tab is now To Do. It starts with up to five tasks due today (or at actual entered mileage), followed by a prominent Inbox and expandable area lists for all other user tasks, including earlier and undated work. Existing tasks in hidden areas remain accessible. Each group shows its count and earliest scheduled date; undated tasks say No date. Optional generated suggestions have their own collapsed group below personal commitments. Calendar and Prayer access remain on the page. No database migration or record regeneration is involved.
+
+Every planning row supports direct scheduling: Today, Tomorrow, a chosen date, no date, and area selection. Planning updates the current open task only; it does not reset a recurring anchor or silently move an independent reminder. Existing reminders are disclosed in the scheduling sheet and remain editable in full task details.
+
+Prayer retains Rosary, intentions, Mass readings, confession and the journal. Logged duration replaces the prominent goal comparison; goal/reminder preferences remain available. Finish pauses and persists the timer before a review sheet. Save preserves exact measured seconds and local-midnight splits; Adjust records only the explicitly supplied minutes/date as a manual session. Closing keeps the session paused. Long/clock-changed sessions still require an explicit duration. Empty manual logs no longer prefill fifteen minutes.
+
+All 136 automated tests, catalog validation and TypeScript/Vite build pass. Real Chromium checks cover capture, Inbox, moving to Home, immediate scheduling, adjusted prayer time after reload, 320/390/1200px overflow and no automatic external requests. Mobile and desktop screenshots were inspected. Native iPhone interaction still requires an updated device build.
+
 ## To Do planning views — 2026-11-18
 
 Things to do now offers Today, Upcoming and All. Today stays focused on due work and keeps Earlier collapsed. Upcoming lists future-dated tasks and mileage maintenance before its actual entered threshold, without estimating mileage dates. All includes every open task, including undated Inbox and earlier work. Future/All lists sort by date with undated work last, show up to 20 rows initially and can expand. Tasks can be completed early through the existing completion/history/Undo flow; no additional recurrence occurrences are generated for browsing.

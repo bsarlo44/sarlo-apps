@@ -179,7 +179,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
           disabled={busy}
           onClick={() => (step === 5 ? void finish() : setStep(step + 1))}
         >
-          {step === 0 ? 'Get started' : step === 5 ? 'Open Today' : 'Continue'}
+          {step === 0 ? 'Get started' : step === 5 ? 'Open To Do' : 'Continue'}
           <ArrowRight size={18} />
         </button>
         {step < 5 && (

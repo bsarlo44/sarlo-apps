@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react';
 import { Play, Pause, Check, Plus, BookOpen, ArrowLeft, Archive } from 'lucide-react';
 import { useSteward } from './context';
 import { Section, Modal, Field, External } from './components';
-import { base, type Intention, type Settings } from '../storage/models';
+import { base, type Intention, type Settings, type TimerState } from '../storage/models';
 import {
   startTimer,
   pauseTimer,
   resumeTimer,
   elapsedMs,
-  finishSessions,
-  needsConfirmation,
   manualSession,
   secondsForDate,
 } from '../prayer/timer';
@@ -17,12 +15,13 @@ import { observance, readingsUrl } from '../liturgy/service';
 import { localDate, displayDate } from '../tasks/dates';
 import { Monstrance } from './Monstrance';
 import { Confession } from './Confession';
+import { PrayerFinish } from './PrayerFinish';
 import { setRosaryPrayed } from '../prayer/journal';
 export function Prayer({ onBack }: { onBack: () => void }) {
   const { data, run, busy } = useSteward();
   const [now, setNow] = useState(Date.now());
   const [logging, setLogging] = useState(false);
-  const [recover, setRecover] = useState(false);
+  const [review, setReview] = useState<TimerState>();
   const [intention, setIntention] = useState<Intention | null | undefined>();
   const [archive, setArchive] = useState(false);
   const [allHistory, setAllHistory] = useState(false);
@@ -56,23 +55,13 @@ export function Prayer({ onBack }: { onBack: () => void }) {
   const update = (s: Settings) => run((r) => r.setSettings(s));
   const finish = async () => {
     if (!timer) return;
-    if (needsConfirmation(timer)) {
-      setRecover(true);
-      setLogging(true);
-      return;
-    }
-    await run(async (r) => {
-      const sessions = finishSessions(timer);
-      await r.db.batch([
-        ...sessions.map((s) => r.put('prayer_sessions', s)),
-        r.settingsStatement({ ...data.settings, timer: null }),
-      ]);
-    }, 'Prayer time saved.');
+    const paused = pauseTimer(timer);
+    if (await update({ ...data.settings, timer: paused })) setReview(paused);
   };
   return (
     <>
       <button className="back-link" onClick={onBack}>
-        <ArrowLeft size={16} /> Today
+        <ArrowLeft size={16} /> To Do
       </button>
       <div className="page-title">
         <div>
@@ -97,7 +86,7 @@ export function Prayer({ onBack }: { onBack: () => void }) {
                 ? timer.startedAt === null
                   ? 'Paused'
                   : 'Timer running'
-                : `${Math.floor(seconds / 60)} of ${data.settings.prayerGoal} minutes today`}
+                : `${Math.floor(seconds / 60)} minutes logged today`}
             </p>
           </div>
           <div className="timer-actions">
@@ -133,7 +122,6 @@ export function Prayer({ onBack }: { onBack: () => void }) {
           <button
             className="text-button center"
             onClick={() => {
-              setRecover(false);
               setLogging(true);
             }}
           >
@@ -252,30 +240,20 @@ export function Prayer({ onBack }: { onBack: () => void }) {
           </button>
         )}
       </Section>
-      {logging && (
-        <ManualLog
-          recovery={recover}
-          onClose={() => {
-            setLogging(false);
-            setRecover(false);
-          }}
-        />
-      )}
+      {logging && <ManualLog onClose={() => setLogging(false)} />}
+      {review && <PrayerFinish timer={review} onClose={() => setReview(undefined)} />}
       {intention !== undefined && (
         <IntentionForm intention={intention} onClose={() => setIntention(undefined)} />
       )}
     </>
   );
 }
-function ManualLog({ onClose, recovery }: { onClose: () => void; recovery: boolean }) {
-  const { data, run, busy } = useSteward();
-  const [minutes, setMinutes] = useState('15');
+function ManualLog({ onClose }: { onClose: () => void }) {
+  const { run, busy } = useSteward();
+  const [minutes, setMinutes] = useState('');
   const [date, setDate] = useState(localDate());
   return (
-    <Modal
-      title={recovery ? 'How long did you actually pray?' : 'Log prayer time'}
-      onClose={onClose}
-    >
+    <Modal title="Log prayer time" onClose={onClose}>
       <form
         className="stack"
         onSubmit={async (e) => {
@@ -283,21 +261,12 @@ function ManualLog({ onClose, recovery }: { onClose: () => void; recovery: boole
           if (
             await run(async (r) => {
               const s = manualSession(Number(minutes), date);
-              await r.db.batch([
-                r.put('prayer_sessions', s),
-                ...(recovery ? [r.settingsStatement({ ...data.settings, timer: null })] : []),
-              ]);
+              await r.db.batch([r.put('prayer_sessions', s)]);
             }, 'Prayer time saved.')
           )
             onClose();
         }}
       >
-        {recovery && (
-          <p>
-            Your timer ran for a long time, or the clock changed. Confirm the time you actually
-            spent in prayer.
-          </p>
-        )}
         <Field label="Minutes">
           <input
             autoFocus

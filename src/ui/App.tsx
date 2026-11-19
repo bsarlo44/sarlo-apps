@@ -72,7 +72,7 @@ function Shell() {
               }}
             >
               <Icon size={21} />
-              {name}
+              {name === 'Today' ? 'To Do' : name}
             </button>
           ))}
         </nav>
@@ -110,7 +110,7 @@ function Shell() {
             <span>Steward</span>
           </button>
           <span className="desktop-page-label">
-            {view === 'Profiles' ? 'Profiles & suggestions' : view}
+            {view === 'Profiles' ? 'Profiles & suggestions' : view === 'Today' ? 'To Do' : view}
           </span>
           <div className="topbar-right">
             {Capacitor.getPlatform() !== 'ios' && (
@@ -167,7 +167,7 @@ function Shell() {
             }}
           >
             <Icon size={22} />
-            <span>{name}</span>
+            <span>{name === 'Today' ? 'To Do' : name}</span>
           </button>
         ))}
       </nav>
@@ -216,7 +216,7 @@ function Today({
           <p className="date-label">
             {displayDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}
           </p>
-          <h1>Your day</h1>
+          <h1>To Do</h1>
         </div>
         <button className="primary desktop-add" onClick={onAdd}>
           <Plus size={18} />
@@ -225,6 +225,7 @@ function Today({
       </div>
       <div className="today-layout">
         <div className="today-main">
+          <ToDo onAdd={onAdd} />
           <Section
             title="Schedule"
             aside={
@@ -304,15 +305,12 @@ function Today({
               )}
             </div>
           </Section>
-          <ToDo onAdd={onAdd} />
           <button className="compact-prayer" onClick={() => navigate('Prayer')}>
             <Monstrance size={23} />
             <span>
               <strong>Prayer</strong>
               <small>
-                {data.settings.timer
-                  ? 'Timer in progress'
-                  : `${minutes} of ${data.settings.prayerGoal} minutes today`}
+                {data.settings.timer ? 'Timer in progress' : `${minutes} minutes logged today`}
               </small>
             </span>
             <ChevronRight size={18} />

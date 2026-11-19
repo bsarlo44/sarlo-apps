@@ -2585,3 +2585,68 @@ textarea {
 .todo-scope-hint {
   margin: 10px 0 14px;
 }
+
+.planning-hint {
+  margin: 0 0 15px;
+}
+.planning-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 12px 0;
+  overflow: hidden;
+}
+.planning-group summary {
+  cursor: pointer;
+  padding: 18px;
+  min-height: 64px;
+  list-style-position: inside;
+}
+.planning-group-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.planning-group-name strong {
+  font-weight: 550;
+  font-size: calc(15px * var(--text-scale));
+}
+.planning-count {
+  font-size: calc(12px * var(--text-scale));
+  color: var(--muted);
+  background: var(--subtle);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+.planning-preview {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--text-scale));
+  margin: 7px 0 0 19px;
+}
+.planning-inbox {
+  border-color: var(--green);
+}
+.planning-empty {
+  padding: 0 18px 18px;
+}
+.planning-group[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.planning-group .task-content {
+  overflow-wrap: anywhere;
+}
+.planning-group .task-row {
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .planning-group .task-row {
+    padding-inline: 12px;
+  }
+  .planning-group .icon-button {
+    min-width: 36px;
+    width: 36px;
+  }
+}

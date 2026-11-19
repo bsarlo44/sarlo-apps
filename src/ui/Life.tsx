@@ -19,6 +19,7 @@ import {
 import { useSteward } from './context';
 import { Section, Empty, Modal, Field, LifeIcon } from './components';
 import { QuickAdd, type AddType } from './QuickAdd';
+import { QuickSchedule } from './QuickSchedule';
 import {
   base,
   type Task,
@@ -32,9 +33,18 @@ import { displayDate, localDate, daysBetween } from '../tasks/dates';
 import { nextOccasion, anniversaryNumber } from '../occasions/service';
 import { ignoreSuggestion, suggestionKey, suggestionForTask } from '../recommendations/service';
 import { External } from './components';
-export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?: string }) {
+export function TaskList({
+  tasks,
+  empty = 'No tasks',
+  planning = false,
+}: {
+  tasks: Task[];
+  empty?: string;
+  planning?: boolean;
+}) {
   const { data, run, busy } = useSteward();
   const [edit, setEdit] = useState<Task>();
+  const [scheduling, setScheduling] = useState<Task>();
   const [menu, setMenu] = useState<Task>();
   const [details, setDetails] = useState<Task>();
   const [source, setSource] = useState<Task>();
@@ -80,6 +90,11 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
                       {t.dueDate < localDate() ? ' · Earlier' : ''}
                     </>
                   )}
+                  {!t.dueDate &&
+                    !data.recurrence_rules.some(
+                      (r) => r.id === t.routineId && r.frequency === 'mileage',
+                    ) &&
+                    ' · No date'}
                   {t.visibility === 'household' ? ' · Household' : ''}
                   {data.recurrence_rules
                     .filter(
@@ -95,6 +110,15 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
                     ))}
                 </small>
               </button>
+              {planning && t.status === 'open' && (
+                <button
+                  className="icon-button"
+                  aria-label={`Schedule ${t.title}`}
+                  onClick={() => setScheduling(t)}
+                >
+                  <CalendarDays size={18} />
+                </button>
+              )}
               {t.status === 'completed' && (
                 <button
                   className="text-button small"
@@ -126,6 +150,7 @@ export function TaskList({ tasks, empty = 'No tasks' }: { tasks: Task[]; empty?:
           ))}
         </div>
       )}
+      {scheduling && <QuickSchedule task={scheduling} onClose={() => setScheduling(undefined)} />}
       {edit && <QuickAdd edit={edit} onClose={() => setEdit(undefined)} />}{' '}
       {menu && (
         <Modal title={menu.title} onClose={() => setMenu(undefined)}>
