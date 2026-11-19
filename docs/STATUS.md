@@ -20,7 +20,7 @@ Every planning row supports direct scheduling: Today, Tomorrow, a chosen date, n
 
 Prayer retains Rosary, intentions, Mass readings, confession and the journal. Logged duration replaces the prominent goal comparison; goal/reminder preferences remain available. Finish pauses and persists the timer before a review sheet. Save preserves exact measured seconds and local-midnight splits; Adjust records only the explicitly supplied minutes/date as a manual session. Closing keeps the session paused. Long/clock-changed sessions still require an explicit duration. Empty manual logs no longer prefill fifteen minutes.
 
-All 136 automated tests, catalog validation and TypeScript/Vite build pass. Real Chromium checks cover capture, Inbox, moving to Home, immediate scheduling, adjusted prayer time after reload, 320/390/1200px overflow and no automatic external requests. Mobile and desktop screenshots were inspected. Native iPhone interaction still requires an updated device build.
+All 136 automated tests, catalog validation and TypeScript/Vite build pass. Real Chromium checks cover capture, Inbox, moving to Home, immediate scheduling, adjusted prayer time after reload, 320/390/1200px overflow and no automatic external requests. Mobile and desktop screenshots were inspected. Portable checks and unsigned iOS simulator compilation passed for `1e7af0e3effefffe824d94ce8598e407f53a4ed0`: https://github.com/bsarlo44/sarlo-apps/actions/runs/44558748760. Native iPhone interaction still requires an updated device build.
 
 ## To Do planning views — 2026-11-18
 
