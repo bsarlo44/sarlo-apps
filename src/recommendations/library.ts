@@ -57,7 +57,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'vet',
-    title: 'Plan your pet’s preventive care',
+    title: 'Plan preventive pet care',
     category: 'Pets',
     description:
       'Ask your veterinarian about examinations, vaccination and parasite prevention for your pet.',
@@ -72,7 +72,7 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'family-walk',
-    title: 'Make room for a family walk',
+    title: 'Schedule a family walk',
     category: 'Family',
     description:
       'Choose a familiar route, leave the phone in your pocket and enjoy a little unhurried time together.',
@@ -86,16 +86,46 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'date-night',
-    title: 'Plan something just for the two of you',
+    title: 'Plan a date',
     category: 'Marriage',
     description:
       'Ask your spouse what would feel restful or enjoyable. Make any needed childcare arrangements.',
     frequency: 'Choose together',
     reason: 'A little preparation makes intentional time easier to keep.',
     source: 'For Your Marriage · an initiative of the USCCB',
-    url: 'https://www.foryourmarriage.org/',
+    url: 'https://www.foryourmarriage.org/blogs/why-date-nights-matter/',
     conditions: 'Choose a rhythm that suits both of you; spending money is optional.',
-    reviewedAt: '2026-11-14',
+    reviewedAt: '2026-11-15',
+    days: null,
+  },
+  {
+    id: 'family-time',
+    title: 'Plan uninterrupted family time',
+    category: 'Family',
+    description:
+      'Choose an activity together and put away distractions. Set a time that fits your family.',
+    frequency: 'Choose your own rhythm',
+    reason: 'A planning prompt for the family time you asked Steward to help protect.',
+    source: 'User-requested family planning prompt',
+    url: '',
+    conditions:
+      'No prescribed frequency or duration. You choose the activity, timing and repeat interval.',
+    reviewedAt: '2026-11-15',
+    days: null,
+  },
+  {
+    id: 'child-time',
+    title: 'Spend 20 uninterrupted minutes with your child',
+    category: 'Family',
+    description:
+      'Let your child help choose an age-appropriate activity and give them your full attention.',
+    frequency: 'Choose your own rhythm',
+    reason: 'A personal planning prompt for one-on-one attention with each child.',
+    source: 'User-selected 20-minute prompt; CDC guidance on child-led attention',
+    url: 'https://www.cdc.gov/parenting-toddlers/communication/child-led-play.html',
+    conditions:
+      'The 20-minute target is your requested planning choice, not a CDC-prescribed duration. CDC child-led play guidance is aimed at young children; adapt the activity and time to your child.',
+    reviewedAt: '2026-11-15',
     days: null,
   },
   {
@@ -115,17 +145,17 @@ export const recommendations: Recommendation[] = [
   },
   {
     id: 'prayer',
-    title: 'Set aside a quiet quarter hour',
+    title: 'Choose a regular time for prayer',
     category: 'Prayer',
     description:
       'Choose a time and place for prayer. Start simply, with the day’s readings or an intention.',
-    frequency: 'Daily, if helpful',
+    frequency: 'One-time setup; repeat if you choose',
     reason: 'A small, dependable space helps make prayer part of daily life.',
     source: 'USCCB · Daily Mass readings',
     url: 'https://bible.usccb.org/daily-bible-reading',
     conditions:
       'A suggestion, not a spiritual obligation or measure of faithfulness. Adjust for your season of life.',
     reviewedAt: '2026-11-14',
-    days: 1,
+    days: null,
   },
 ];

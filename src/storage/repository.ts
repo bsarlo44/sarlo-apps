@@ -8,6 +8,9 @@ import {
 } from './models';
 import { migrate, type Database, type Statement } from './schema';
 export const tableNames: TableName[] = [
+  'prayer_events',
+  'confession_items',
+  'care_profiles',
   'categories',
   'vehicles',
   'people',
@@ -19,6 +22,7 @@ export const tableNames: TableName[] = [
   'mileage_readings',
   'prayer_sessions',
   'prayer_intentions',
+  'imported_records',
 ];
 export class Repository {
   constructor(readonly db: Database) {}
@@ -87,6 +91,7 @@ export class Repository {
     return {
       ...defaultSettings,
       ...saved,
+      suggestionCadence: { ...defaultSettings.suggestionCadence, ...saved.suggestionCadence },
       notificationCategories: {
         ...defaultSettings.notificationCategories,
         ...saved.notificationCategories,

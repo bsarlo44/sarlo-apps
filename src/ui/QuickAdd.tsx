@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ChevronDown, Lock } from 'lucide-react';
 import { Modal, Field } from './components';
@@ -175,9 +176,9 @@ export function QuickAdd({
     if (okay) onClose();
   };
   return (
-    <Modal title={isEdit ? 'Edit item' : 'Make a little room'} onClose={onClose}>
+    <Modal title={isEdit ? 'Edit item' : 'Add item'} onClose={onClose}>
       <form onSubmit={submit} className="stack">
-        <p className="muted">A thought, a responsibility, someone to remember.</p>
+        <p className="muted">Choose an item type and enter its details.</p>
         {!isEdit && (
           <div className="type-picker">
             {(['Task', 'Important Date', 'Recurring Routine', 'Idea'] as AddType[]).map((t) => (
@@ -198,7 +199,7 @@ export function QuickAdd({
               ? 'What would you like to remember?'
               : type === 'Idea'
                 ? 'What’s on your mind?'
-                : 'What needs a little care?'
+                : 'Task title'
           }
         >
           <input
@@ -269,7 +270,7 @@ export function QuickAdd({
                 />
               </Field>
             )}
-            <Field label="A little preparation">
+            <Field label="Preparation level">
               <select
                 value={preparation}
                 onChange={(e) => setPreparation(e.target.value as Occasion['preparation'])}
@@ -420,7 +421,14 @@ export function QuickAdd({
                     <option value="2">Most important</option>
                   </select>
                 </Field>
-                <Field label="Reminder (optional)">
+                <Field
+                  label="Reminder (optional)"
+                  hint={
+                    Capacitor.isNativePlatform()
+                      ? undefined
+                      : 'Saved for the native app; the web app cannot deliver scheduled notifications.'
+                  }
+                >
                   <input
                     type="datetime-local"
                     value={reminder}

@@ -11,11 +11,13 @@
     "build": "tsc -b && vite build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ios:sync": "npm run build && cap sync ios",
+    "ios:prepare": "bash scripts/ios-prepare.sh",
+    "ios:sync": "npm run build:native && cap sync ios",
     "ios:open": "cap open ios",
     "liturgy:validate": "node scripts/validate-liturgy.mjs",
-    "check": "npm test && npm run liturgy:validate && npm run build",
-    "format": "prettier --write src tests scripts docs *.ts *.json *.html .github/workflows/*"
+    "check": "npm test && npm run liturgy:validate && npm run build && node scripts/verify-web-build.mjs",
+    "format": "prettier --write src tests scripts docs *.ts *.json *.html .github/workflows/*",
+    "build:native": "tsc -b && vite build --mode native"
   },
   "dependencies": {
     "@capacitor/app": "^8.0.0",

@@ -1,6 +1,18 @@
 # Current delivery and release gates
 
-This is a substantial implemented development build, **not a production-ready MVP release**. No native iPhone install has been performed. All requested major modules have source implementations; platform behavior and some release requirements are still unverified.
+This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through forward-only migrations: schema 3 added profiles, and schema 4 adds the private prayer journal. Platform behavior and editorial release gates below remain open.
+
+## Canonical version — 2026-11-22
+
+The user approved consolidating the complete Fold interface, planning/prayer changes, native fixes and installable web target into `main`. `main` is the default and canonical branch for development, Codex environments, Xcode and Cloudflare production. PR #1 brings the existing development history into main. The obsolete development branches are retired after preserving their tips in Git history/archive tags; the original v1 snapshot is `archive/steward-v1` and the unused design study is `archive/steward-design-preview`. This changes the source of builds, not installed device data or signing. Existing Cloudflare projects should switch their production branch to `main` while retaining the same URL; hosting still needs the account connection described below.
+
+## Installable web app — 2026-11-22
+
+The user accepted a free Home Screen web app in place of weekly native signing, including the browser limits on calendar/reminders. The existing Fold interface is preserved. The web build includes a manifest, existing Fold Home Screen icon, versioned offline shell, explicit safe update handoff, storage-persistence request, platform-specific capability descriptions and an encrypted-backup restore entry point in onboarding. Browser access requires a single-writer Web Lock; existing same-origin IndexedDB records keep their original database name. Native builds omit the generated service worker/registration and web-install metadata; Xcode's current-source bundling still uses the native target.
+
+All 144 tests, catalog validation, TypeScript/Vite production build and offline-build verification pass locally. Worker/adapter tests cover offline files, interrupted downloads, explicit updates, cache isolation, multiple-writer exclusion, quota rollback/recovery and encrypted transfer into persistent independent browser storage. Portable checks, the web artifact upload, native iOS simulator compilation and packaged-asset verification passed for `1545ae7802cd3632a39289ccdb2d0df4980afd69`: https://github.com/bsarlo44/sarlo-apps/actions/runs/45019908216. Actual iPhone Safari installation/offline reopening, downloads, persistence and update behavior remain unverified. Managed browser QA is unavailable because the required Sites browser tooling is absent; no substitute preview was used for this change.
+
+**Not deployed yet:** Cloudflare Pages needs a one-time account/GitHub connection, unavailable to this task. The exact existing branch and build settings are in [WEB.md](WEB.md). No public repository, server, analytics or personal-data upload is introduced. Native Calendar, scheduled notifications and PDF/image OCR remain native-only. Keep encrypted backups and the native installation until the transfer is verified. Browser storage can be cleared/evicted; persistence is a request, not a backup guarantee.
 
 ## Verified in this environment
 
@@ -9,6 +21,46 @@ This is a substantial implemented development build, **not a production-ready MV
 - All 365 U.S. 2026 catalog dates pass structural/provenance and selected exception validation.
 - TypeScript and Vite production build succeed. SQL/WebAssembly is bundled locally.
 - The complete native app compiles unsigned for the iOS simulator on GitHub’s macOS runner with Xcode 26.6. Portable and native jobs both passed for commit `108c180920853c8cb1a95f700c0fb58ef965cba3`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43600700861. This proves compilation, not device behavior.
+
+- Fold update: portable and native simulator compilation jobs passed for `26f5077424db6535b0c7049306df4f10aa217864` in https://github.com/bsarlo44/sarlo-apps/actions/runs/43634890642. The redesigned build still requires an iPhone check.
+
+## Approved area tabs and page order — 2026-11-19
+
+The existing Fold colors, system typography, icons and navigation are preserved. The Prayer shortcut is a compact banner above the date. Schedule appears first below the page heading, followed by Things to do. Task accordions are replaced by wrapping area controls: All, Today, Inbox, populated life areas and a separate Suggestions view. All shows every personal open task, including earlier, future and undated items; Today narrows to due-today/actual-mileage work. Today tasks remain visible in their own area and Inbox includes unassigned tasks regardless of date. Counts update on completion and scheduling; an emptied selected area stays selected. Lists show up to 20 rows initially with a further-page action, not an accordion. Quick scheduling and completion/Undo remain available.
+
+No storage, native integration, Prayer-screen or global-theme changes are included. All 137 tests, catalog validation and TypeScript/Vite build pass locally. Real Chromium checks cover filtering, scheduling, today/future visibility, banner navigation to the unchanged Prayer screen, Fold branding, Prayer-before-date and Schedule-before-tasks order, no task accordions, 320/390/1200px at text scales 1 and 1.4, and no external requests. Mobile and desktop screenshots were inspected. Portable checks, native iOS simulator compilation and packaged-web-asset verification passed for `28e3ca149119588909ac0c4fe6daf10dcaf69fd5`: https://github.com/bsarlo44/sarlo-apps/actions/runs/44624937072. An updated iPhone build remains necessary for device interaction checks.
+
+## iOS stale-assets prevention — 2026-11-19
+
+At the time of this fix the Fold work was on a development branch. It is now consolidated into `main`, the source for all current builds. Generated iOS web assets are ignored by Git and previously could stay at v1 even when newer source was present. The Fold Xcode target now rebuilds and copies current web assets before packaging on Run/Archive, with clear missing-Node/dependency/build failures. GitHub hashes the actual app’s packaged public files against the new build and verifies its source revision. All 136 tests, portable build, native simulator compilation and the packaged-asset verification passed for `c7b8b42e2d3e6d6b7f45e3ddff2683e3307905f5`: https://github.com/bsarlo44/sarlo-apps/actions/runs/44599948186. See docs/IOS.md for a clean `main` checkout and preserving the installed app’s team/bundle identifier. The actual Mac folder/app identifier used for the reported v1 installation could not be inspected remotely.
+
+## Unified To Do and prayer review — 2026-11-19
+
+The primary tab is now To Do. It starts with up to five tasks due today (or at actual entered mileage), followed by a prominent Inbox and expandable area lists for all other user tasks, including earlier and undated work. Existing tasks in hidden areas remain accessible. Each group shows its count and earliest scheduled date; undated tasks say No date. Optional generated suggestions have their own collapsed group below personal commitments. Calendar and Prayer access remain on the page. No database migration or record regeneration is involved.
+
+Every planning row supports direct scheduling: Today, Tomorrow, a chosen date, no date, and area selection. Planning updates the current open task only; it does not reset a recurring anchor or silently move an independent reminder. Existing reminders are disclosed in the scheduling sheet and remain editable in full task details.
+
+Prayer retains Rosary, intentions, Mass readings, confession and the journal. Logged duration replaces the prominent goal comparison; goal/reminder preferences remain available. Finish pauses and persists the timer before a review sheet. Save preserves exact measured seconds and local-midnight splits; Adjust records only the explicitly supplied minutes/date as a manual session. Closing keeps the session paused. Long/clock-changed sessions still require an explicit duration. Empty manual logs no longer prefill fifteen minutes.
+
+All 136 automated tests, catalog validation and TypeScript/Vite build pass. Real Chromium checks cover capture, Inbox, moving to Home, immediate scheduling, adjusted prayer time after reload, 320/390/1200px overflow and no automatic external requests. Mobile and desktop screenshots were inspected. Portable checks and unsigned iOS simulator compilation passed for `1e7af0e3effefffe824d94ce8598e407f53a4ed0`: https://github.com/bsarlo44/sarlo-apps/actions/runs/44558748760. Native iPhone interaction still requires an updated device build.
+
+## To Do planning views — 2026-11-18
+
+Things to do now offers Today, Upcoming and All. Today stays focused on due work and keeps Earlier collapsed. Upcoming lists future-dated tasks and mileage maintenance before its actual entered threshold, without estimating mileage dates. All includes every open task, including undated Inbox and earlier work. Future/All lists sort by date with undated work last, show up to 20 rows initially and can expand. Tasks can be completed early through the existing completion/history/Undo flow; no additional recurrence occurrences are generated for browsing.
+
+All 128 tests, catalog validation and TypeScript/Vite build pass locally. New interaction tests cover scope changes, completed/deleted exclusions, early completion and future mileage thresholds. This change has not been checked visually or on an iPhone in this session.
+
+## Document import update — 2026-11-15
+
+Reviewed JSON import, CARFAX Car Care detail parsing, and native Files/PDFKit/Vision extraction are implemented, with a private source-attributed ledger and schema 5 forward migration. Home appraisal facts currently use reviewed JSON; unsupported document layouts are reference notes only. No manufacturer schedule inference, automatic routine resetting, remote AI, or user-data bundling is included. See [support boundaries and setup](DOCUMENT-IMPORT.md). All 125 tests, portable production/catalog checks, iOS sync and Chromium import flows pass. Portable checks and unsigned iOS simulator compilation passed for `131af8fdb5f95e97953a94f01b161adfb54c4c15`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43717446546. This proves compilation, not device runtime behavior. Actual iPhone PDF/image/picker/OCR behavior remains a device gate.
+
+## Task feedback update — 2026-11-15
+
+Search inputs now retain a minimum 16px font and offer Done. Task completion offers immediate Undo plus persistent completed-list controls; future work is separated under Upcoming. Marriage, Family and Spiritual Life suggestions are connected, with repeat controls and per-child attention prompts. All 110 tests and Chromium interaction checks pass. Portable checks and unsigned iOS simulator compilation passed for `eae3c37fcce23ed677c84405fd7eb9d1bd4c418f`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43712702444. This confirms compilation, not iPhone runtime behavior. Native iPhone focus/zoom behavior still needs device verification. That task-feedback build predates the document importer described below.
+
+## Prayer journal update
+
+Compact intentions, a daily Rosary checkbox, a unified prayer log, and the private confession list are implemented. Confirming confession physically deletes its list in the same transaction that records the date-only journal event. Confession-list contents are excluded from portable backups; strict private scope is enforced in SQLite. The liturgical panel is reduced to season, observance and a prominent readings link, and Prayer uses a monstrance symbol. All 100 automated tests and browser checks pass. Native simulator compilation and portable CI also pass for `ed3ded2a7b292f1454ce3f542424630f40ffde90`: https://github.com/bsarlo44/sarlo-apps/actions/runs/43637696518. The update still requires an iPhone check.
 
 ## Implemented, awaiting native verification
 
@@ -21,17 +73,17 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 3. Complete independent liturgical editorial review of the source-checked 2026 extraction, local/jurisdiction qualifications, and relevant publication rights. Future years deliberately remain unavailable until separately verified and bundled.
 4. Verify VoiceOver, larger Dynamic Type, keyboard/focus, contrast, small screens, dark mode, app background/lock, launch speed and hundreds-of-record scrolling on supported iPhones.
 5. Run fault-injection and independent native database backup/restore tests, including denied Files access, canceled picker, low storage and protection while locked. Automated independent-database restoration currently covers portable SQLite.
-6. Choose your bundle identifier, signing team, versioning/distribution and App Store privacy/encryption disclosures. The supplied leaf icon is app-specific source artwork; review its raster rendering before submission.
+6. Choose your bundle identifier, signing team, versioning/distribution and App Store privacy/encryption disclosures. The approved Fold icon is app-specific artwork; review its raster rendering before submission.
 
 ## Deliberate v1 boundaries and remaining product limits
 
 - No server/account/cloud sync/household invitations. Local member names are assignment labels, not authenticated users. Anyone using the unlocked app can see local records.
-- Browser preview data uses IndexedDB with no native protection guarantee and can be evicted. It is for development; real iPhone data uses the Swift SQLite adapter.
+- The installable web app uses IndexedDB without native file protection and can lose data through browser clearing/eviction. Use encrypted backups regularly. Native iPhone builds continue using the Swift SQLite adapter.
 - Calendar imports are selected one-time snapshots. Export creates one all-day Apple event, not an automatically recurring calendar series. It never modifies an existing Apple event. Exact duplicate imports are rejected; ambiguous matches require review.
 - A routine edit resets its anchor to the selected next due date. Deleted/canceled preparation milestones are not automatically resurrected after reverting an occasion edit. Completion history is preserved.
 - Notification reminders use up to 60 pending slots and a rolling horizon refreshed when Steward runs. Long periods without opening the app may exhaust that horizon. Evening prayer reminders can be refreshed only while the app runs; no background worker knows whether a goal changed on another device.
 - The imported catalog reports printed ranks where available; it is not a full precedence engine for diocesan/parish particular calendars. Only 2026 is bundled.
-- Recommendations are a small source-attributed offline library, with general guidance and manufacturer/veterinarian/local conditions. They require explicit acceptance and do not replace model-specific maintenance instructions.
+- Recommendations are a small source-attributed offline library, with general guidance and manufacturer/veterinarian/local conditions. They now feed the task list automatically from saved profiles, under the user-approved change to the original specification. Ignore persists per suggestion/profile. No model-specific service or veterinary interval is invented.
 - Restore merges new IDs, keeps existing IDs/tombstones/preferences, and has no destructive replacement mode. File/password recovery is impossible if the passphrase is lost.
 - Permanent deletion removes local app records and pending reminders, not Apple events, previously exported files or old system backups.
 

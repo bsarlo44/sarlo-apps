@@ -2,7 +2,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { QuickAdd } from '../src/ui/QuickAdd';
-import { Discover } from '../src/ui/Discover';
+import { Profiles } from '../src/ui/Profiles';
+import { reconcileSuggestions } from '../src/recommendations/service';
 import { testRepo } from './helpers';
 import { defaultSettings, type Snapshot } from '../src/storage/models';
 import type { Repository } from '../src/storage/repository';
@@ -15,6 +16,7 @@ vi.mock('../src/ui/context', () => ({
     busy: false,
     run: async (work: (r: Repository) => Promise<unknown>) => {
       await work(repo);
+      await reconcileSuggestions(repo);
       data = await repo.snapshot();
       return true;
     },
@@ -30,6 +32,9 @@ HTMLDialogElement.prototype.close = function () {
 afterEach(cleanup);
 async function setup() {
   repo = await testRepo();
+  for (const c of await repo.list('categories'))
+    if (['heart', 'cross', 'users'].includes(c.icon))
+      await repo.save('categories', { ...c, hidden: 1 });
   data = await repo.snapshot();
 }
 describe('core interaction flows', () => {
@@ -37,7 +42,7 @@ describe('core interaction flows', () => {
     await setup();
     const closed = vi.fn();
     render(<QuickAdd onClose={closed} />);
-    fireEvent.change(screen.getByLabelText('What needs a little care?'), {
+    fireEvent.change(screen.getByLabelText('Task title'), {
       target: { value: 'Fix backyard gate' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Save task' }));
@@ -50,14 +55,12 @@ describe('core interaction flows', () => {
   it('requires explicit acceptance of inferred dates', async () => {
     await setup();
     render(<QuickAdd onClose={() => {}} />);
-    fireEvent.change(screen.getByLabelText('What needs a little care?'), {
+    fireEvent.change(screen.getByLabelText('Task title'), {
       target: { value: 'Fix gate tomorrow' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Apply suggestion' }));
     expect((screen.getByLabelText('Due date') as HTMLInputElement).value).not.toBe('');
-    expect((screen.getByLabelText('What needs a little care?') as HTMLInputElement).value).toBe(
-      'Fix gate',
-    );
+    expect((screen.getByLabelText('Task title') as HTMLInputElement).value).toBe('Fix gate');
   });
   it('creates an idea without scheduling a task', async () => {
     await setup();
@@ -75,16 +78,18 @@ describe('core interaction flows', () => {
     await setup();
     render(<QuickAdd initialType="Important Date" onClose={() => {}} />);
     expect(screen.getByLabelText('Date').hasAttribute('required')).toBe(true);
-    expect((screen.getByLabelText('A little preparation') as HTMLSelectElement).value).toBe(
+    expect((screen.getByLabelText('Preparation level') as HTMLSelectElement).value).toBe(
       'thoughtful',
     );
   });
-  it('filters Discover without creating tasks', async () => {
+  it('adds a home profile and feeds a relevant task into the list', async () => {
     await setup();
-    render(<Discover />);
-    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'tire pressure' } });
-    expect(screen.getByText('Check tire pressure when cold')).toBeDefined();
-    expect(screen.queryByText('Test your smoke alarms')).toBeNull();
-    expect(await repo.list('tasks')).toHaveLength(0);
+    render(<Profiles onBack={() => {}} onVehicles={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add a home, pet or family profile' }));
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Fictional home' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save profile' }));
+    await waitFor(async () => expect(await repo.list('care_profiles')).toHaveLength(1));
+    await waitFor(async () => expect(await repo.list('tasks')).toHaveLength(1));
+    expect((await repo.list('tasks'))[0].title).toContain('Fictional home');
   });
 });

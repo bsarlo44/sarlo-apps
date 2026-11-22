@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type ComponentType } from 'react';
+import { Monstrance } from './Monstrance';
 import {
   X,
   ArrowUpRight,
@@ -8,8 +9,8 @@ import {
   Car,
   PawPrint,
   Sun,
-  Cross,
   Leaf,
+  Inbox,
 } from 'lucide-react';
 export function Modal({
   title,
@@ -73,7 +74,7 @@ export function Field({
   );
 }
 export function Empty({
-  icon = <Leaf size={28} />,
+  icon = <Inbox size={28} />,
   title,
   children,
   action,
@@ -111,14 +112,14 @@ export function Section({
     </section>
   );
 }
-export const lifeIcons: Record<string, typeof Heart> = {
+export const lifeIcons: Record<string, ComponentType<{ size?: number; strokeWidth?: number }>> = {
   heart: Heart,
   users: Users,
   home: House,
   car: Car,
   paw: PawPrint,
   sun: Sun,
-  cross: Cross,
+  cross: Monstrance,
 };
 export function LifeIcon({ name, size = 22 }: { name: string; size?: number }) {
   const Icon = lifeIcons[name] ?? Leaf;

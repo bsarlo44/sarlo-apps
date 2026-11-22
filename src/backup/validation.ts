@@ -26,6 +26,15 @@ export const preferenceSchema = z.object({
   onboarded: z.boolean(),
   prayerGoal: z.number().int().min(1).max(240),
   theme: z.enum(['system', 'light', 'dark']),
+  automaticSuggestions: z.boolean().optional(),
+  ignoredSuggestions: z.array(z.string().max(200)).max(5000).optional(),
+  suggestionCadence: z
+    .object({
+      marriage: z.number().int().min(1).max(3650).nullable(),
+      family: z.number().int().min(1).max(3650).nullable(),
+      spiritual: z.number().int().min(1).max(3650).nullable(),
+    })
+    .optional(),
   calendarIds: z.array(z.string()).max(100),
   calendarEnabled: z.boolean(),
   notificationCategories: z.object({
@@ -48,6 +57,44 @@ export const preferenceSchema = z.object({
   }),
 });
 export const backupRows: Record<string, z.ZodType> = {
+  imported_records: base
+    .extend({
+      visibility: z.literal('private'),
+      vehicleId: id.nullable(),
+      profileId: id.nullable(),
+      kind: z.enum(['service', 'registration', 'property', 'component', 'note']),
+      date: date.nullable(),
+      mileage: nonnegative.int().nullable(),
+      title: text,
+      details: text,
+      factKey: text,
+      factValue: text,
+      provider: text,
+      sourceName: text,
+      sourceRef: text,
+      importKey: text,
+    })
+    .strict()
+    .refine((r) => (r.vehicleId !== null) !== (r.profileId !== null)),
+  prayer_events: base
+    .extend({
+      visibility: z.literal('private'),
+      kind: z.enum(['rosary', 'confession']),
+      occurredAt: timestamp,
+      localDate: date,
+      timeZone: text,
+      generationKey: text,
+    })
+    .strict(),
+  care_profiles: base
+    .extend({
+      name: text,
+      kind: z.enum(['home', 'pet', 'family']),
+      detail: text,
+      nextDate: date.nullable(),
+      repeatDays: z.number().int().min(1).max(3650).nullable(),
+    })
+    .strict(),
   households: z.object({ id, name: text }).strict(),
   users: z.object({ id, name: text, householdId: id }).strict(),
   categories: base

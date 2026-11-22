@@ -15,6 +15,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Save installable web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: steward-web
+          path: dist/
+          retention-days: 14
   ios-compile:
     runs-on: macos-latest
     steps:
@@ -31,3 +37,5 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App
           -configuration Debug -destination 'generic/platform=iOS Simulator'
           -derivedDataPath /tmp/steward-derived CODE_SIGNING_ALLOWED=NO build
+      - name: Verify packaged web assets match current source
+        run: node scripts/verify-ios-bundle.mjs /tmp/steward-derived/Build/Products/Debug-iphonesimulator/App.app/public

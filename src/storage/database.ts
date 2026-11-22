@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import initSqlJs, { type Database as SQLDatabase } from 'sql.js';
+import { acquireBrowserOwnership } from '../web/ownership';
 import wasm from 'sql.js/dist/sql-wasm.wasm?url';
 import type { Database, Statement } from './schema';
 export interface NativeBridge {
@@ -9,6 +10,7 @@ export interface NativeBridge {
   }): Promise<{ rows: Record<string, unknown>[] }>;
   batch(options: { statements: Statement[] }): Promise<void>;
   accessibility(): Promise<{ scale: number }>;
+  appearance(options: { theme: 'dark' | 'light' | 'system' }): Promise<void>;
   addListener(
     event: 'textSizeChanged',
     listener: (data: { scale: number }) => void,
@@ -29,7 +31,8 @@ export class NativeDatabase implements Database {
     await StewardNative.close();
   }
 }
-// Development browser adapter. It runs the same SQLite migrations and queries, but is not iOS file protection.
+// Production web adapter: local SQLite snapshots in IndexedDB, without native file protection.
+// Keep the original database name to preserve existing browser records.
 export class BrowserDatabase implements Database {
   private db!: SQLDatabase;
   private idb!: IDBDatabase;
@@ -37,6 +40,7 @@ export class BrowserDatabase implements Database {
   constructor(
     private name = 'steward-development',
     private wasmPath = wasm,
+    private releaseOwnership?: () => void,
   ) {}
   async open() {
     const SQL = await initSqlJs({ locateFile: () => this.wasmPath });
@@ -60,7 +64,7 @@ export class BrowserDatabase implements Database {
       throw new Error('The local database is damaged. It has not been replaced.');
     }
     this.db = bytes ? new SQL.Database(bytes) : new SQL.Database();
-    this.db.run('PRAGMA foreign_keys=ON');
+    this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
     return this;
   }
   async query<T>(sql: string, values: Statement['values'] = []) {
@@ -78,7 +82,7 @@ export class BrowserDatabase implements Database {
   batch(statements: Statement[]) {
     const task = this.queue.then(async () => {
       const before = this.db.export();
-      this.db.run('PRAGMA foreign_keys=ON');
+      this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
       this.db.run('BEGIN IMMEDIATE');
       try {
         for (const s of statements) {
@@ -104,7 +108,7 @@ export class BrowserDatabase implements Database {
         this.db.close();
         const SQL = await initSqlJs({ locateFile: () => this.wasmPath });
         this.db = new SQL.Database(before);
-        this.db.run('PRAGMA foreign_keys=ON');
+        this.db.run('PRAGMA foreign_keys=ON; PRAGMA secure_delete=ON');
         throw error;
       }
     });
@@ -115,10 +119,17 @@ export class BrowserDatabase implements Database {
     await this.queue;
     this.db.close();
     this.idb.close();
+    this.releaseOwnership?.();
   }
 }
 export async function openDatabase(): Promise<Database> {
   if (Capacitor.getPlatform() === 'ios') return new NativeDatabase();
   if (Capacitor.isNativePlatform()) throw new Error('Steward currently supports iOS only.');
-  return new BrowserDatabase().open();
+  const release = await acquireBrowserOwnership(navigator.locks);
+  try {
+    return await new BrowserDatabase(undefined, undefined, release).open();
+  } catch (error) {
+    release();
+    throw error;
+  }
 }

@@ -3,6 +3,7 @@ import { openDatabase, StewardNative } from '../storage/database';
 import { Repository } from '../storage/repository';
 import type { Snapshot, Settings } from '../storage/models';
 import { reconcilePreparations } from '../occasions/service';
+import { reconcileSuggestions } from '../recommendations/service';
 import { reconcileNotifications } from '../notifications/service';
 import { CalendarService } from '../calendar/service';
 import { Capacitor } from '@capacitor/core';
@@ -13,19 +14,28 @@ function repository() {
     const repo = new Repository(await openDatabase());
     await repo.init();
     await reconcilePreparations(repo);
+    await reconcileSuggestions(repo);
     return repo;
   })());
 }
 interface Context {
   repo: Repository;
   data: Snapshot;
-  run: (work: (repo: Repository) => Promise<unknown>, message?: string) => Promise<boolean>;
+  run: (
+    work: (repo: Repository) => Promise<unknown>,
+    message?: string,
+    action?: MessageAction,
+  ) => Promise<boolean>;
   saveSettings: (s: Settings) => Promise<boolean>;
   busy: boolean;
   notify: (message: string) => void;
   calendar: CalendarService;
   refreshCalendar: () => Promise<void>;
   calendarRevision: number;
+}
+interface MessageAction {
+  label: string;
+  work: (repo: Repository) => Promise<unknown>;
 }
 const C = createContext<Context | null>(null);
 export function useSteward() {
@@ -38,6 +48,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Snapshot>();
   const [fatal, setFatal] = useState('');
   const [message, setMessage] = useState('');
+  const [messageAction, setMessageAction] = useState<MessageAction>();
   const [busy, setBusy] = useState(false);
   const [calendarRevision, setRevision] = useState(0);
   const queue = useRef(Promise.resolve());
@@ -70,10 +81,14 @@ export function Provider({ children }: { children: ReactNode }) {
           );
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (active)
           setFatal(
-            'Steward could not open your local database. Unlock your iPhone and reopen the app. Existing data has not been reset.',
+            Capacitor.isNativePlatform()
+              ? 'Steward could not open your local database. Unlock your iPhone and reopen the app. Existing data has not been reset.'
+              : error instanceof Error
+                ? error.message
+                : 'Steward could not open local storage. Existing data has not been reset.',
           );
       });
     return () => {
@@ -94,6 +109,7 @@ export function Provider({ children }: { children: ReactNode }) {
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
         void reconcilePreparations(repo)
+          .then(() => reconcileSuggestions(repo))
           .then(() => repo.snapshot())
           .then(async (d) => {
             setData(d);
@@ -122,12 +138,20 @@ export function Provider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!data) return;
     document.documentElement.dataset.theme = data.settings.theme;
+    if (Capacitor.getPlatform() === 'ios')
+      void StewardNative.appearance({ theme: data.settings.theme }).catch(() => {});
   }, [data?.settings.theme]);
   useEffect(() => {
     if (!message) return;
-    const t = setTimeout(() => setMessage(''), 6500);
+    const t = setTimeout(
+      () => {
+        setMessage('');
+        setMessageAction(undefined);
+      },
+      messageAction ? 10000 : 6500,
+    );
     return () => clearTimeout(t);
-  }, [message]);
+  }, [message, messageAction]);
   if (fatal)
     return (
       <main className="loading">
@@ -139,24 +163,34 @@ export function Provider({ children }: { children: ReactNode }) {
   if (!repo || !data)
     return (
       <main className="loading">
-        <div className="brand-mark">s</div>
+        <img src="/brand/fold.png" className="onboard-logo" alt="" />
         <h1>Steward</h1>
         <p>Opening your private space…</p>
       </main>
     );
-  const run = (work: (r: Repository) => Promise<unknown>, success?: string) => {
+  const run = (
+    work: (r: Repository) => Promise<unknown>,
+    success?: string,
+    action?: MessageAction,
+  ) => {
     let result = false;
     const next = queue.current.then(async () => {
       setBusy(true);
+      setMessageAction(undefined);
       try {
         await work(repo);
+        await reconcileSuggestions(repo);
         const d = await repo.snapshot();
         setData(d);
         result = true;
-        if (success) setMessage(success);
+        if (success) {
+          setMessage(success);
+          setMessageAction(action);
+        }
         try {
           await reconcileNotifications(repo, d);
         } catch {
+          setMessageAction(undefined);
           setMessage('Saved. Reminders could not refresh; check notification settings.');
         }
       } catch (error) {
@@ -180,7 +214,10 @@ export function Provider({ children }: { children: ReactNode }) {
         run,
         saveSettings: (s) => run((r) => r.setSettings(s)),
         busy,
-        notify: setMessage,
+        notify: (text) => {
+          setMessageAction(undefined);
+          setMessage(text);
+        },
         calendar,
         refreshCalendar: async () => {
           await calendar.refresh(latest.current?.settings.calendarIds ?? [], () =>
@@ -194,6 +231,15 @@ export function Provider({ children }: { children: ReactNode }) {
       {message && (
         <div className="toast" role="status">
           <span>{message}</span>
+          {messageAction && (
+            <button
+              className="toast-action"
+              disabled={busy}
+              onClick={() => void run(messageAction.work, 'Task reopened.')}
+            >
+              {messageAction.label}
+            </button>
+          )}
           <button aria-label="Dismiss message" onClick={() => setMessage('')}>
             ×
           </button>

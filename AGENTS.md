@@ -10,4 +10,5 @@ This private repository contains the Steward iPhone app at its root. Read README
 - Preserve date-only versus UTC timestamp semantics, private defaults, stable UUIDs, revisions, tombstones, and historical maintenance records.
 - Use fictional data in tests. Never commit device databases, backup files, signing certificates, credentials, or personal records. No personal data in logs.
 - Liturgical data needs authoritative year-specific provenance. Do not generate unverified future celebrations. Keep native/device/editorial release gates explicit in docs/STATUS.md.
+- Canonical branch: `main` contains the current Fold interface and both web/native targets. Use it for environments, builds and production hosting; do not revive archived design previews as a release source.
 - GitHub repository: https://github.com/bsarlo44/sarlo-apps. Preserve existing work and history. Report checks actually run and any unverified behavior.

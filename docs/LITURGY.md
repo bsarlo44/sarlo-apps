@@ -19,3 +19,5 @@ Validation checks all 365 unique dates, nonempty titles, printed-rank values and
 7. Run `npm run check` and complete editorial review before distributing the new data. Do not mark a draft source-checked or silently serve it as official.
 
 Catalog metadata lives outside the personal database and is excluded from user backups. If a later version uses the reserved SQLite catalog table, preserve provenance and do not mix personal notes into the public factual catalog.
+
+The approved compact Prayer panel shows only season, celebration/weekday title and a prominent Mass readings link. Source, jurisdiction, version and editorial qualifications remain in the bundled dataset and this documentation rather than a dropdown in that panel.

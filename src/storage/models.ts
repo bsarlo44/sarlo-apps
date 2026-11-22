@@ -87,6 +87,28 @@ export interface Vehicle extends RecordBase {
   mileage: number;
   lastMileageAt: string;
 }
+export interface CareProfile extends RecordBase {
+  name: string;
+  kind: 'home' | 'pet' | 'family';
+  detail: string;
+  nextDate: string | null;
+  repeatDays: number | null;
+}
+export interface ImportedRecord extends RecordBase {
+  vehicleId: string | null;
+  profileId: string | null;
+  kind: 'service' | 'registration' | 'property' | 'component' | 'note';
+  date: string | null;
+  mileage: number | null;
+  title: string;
+  details: string;
+  factKey: string;
+  factValue: string;
+  provider: string;
+  sourceName: string;
+  sourceRef: string;
+  importKey: string;
+}
 export interface MileageReading extends RecordBase {
   vehicleId: string;
   mileage: number;
@@ -107,6 +129,18 @@ export interface Intention extends RecordBase {
   status: 'active' | 'archived';
   answeredAt: string | null;
 }
+export interface PrayerEvent extends RecordBase {
+  visibility: 'private';
+  kind: 'rosary' | 'confession';
+  occurredAt: string;
+  localDate: string;
+  timeZone: string;
+  generationKey: string;
+}
+export interface ConfessionItem extends RecordBase {
+  visibility: 'private';
+  title: string;
+}
 export interface TimerState {
   startedAt: number | null;
   accumulatedMs: number;
@@ -118,6 +152,9 @@ export interface Settings {
   onboarded: boolean;
   prayerGoal: number;
   theme: 'system' | 'light' | 'dark';
+  automaticSuggestions: boolean;
+  ignoredSuggestions: string[];
+  suggestionCadence: Record<'marriage' | 'family' | 'spiritual', number | null>;
   calendarIds: string[];
   calendarEnabled: boolean;
   notificationCategories: {
@@ -138,7 +175,10 @@ export interface Settings {
 export const defaultSettings: Settings = {
   onboarded: false,
   prayerGoal: 15,
-  theme: 'system',
+  theme: 'dark',
+  automaticSuggestions: true,
+  ignoredSuggestions: [],
+  suggestionCadence: { marriage: null, family: null, spiritual: null },
   calendarIds: [],
   calendarEnabled: false,
   notificationCategories: { prayer: false, occasions: false, maintenance: false, tasks: false },
@@ -152,6 +192,10 @@ export const defaultSettings: Settings = {
   prepTemplates: { simple: [1, 0], thoughtful: [14, 3, 0], major: [42, 21, 10, 2, 0] },
 };
 export interface Tables {
+  imported_records: ImportedRecord;
+  prayer_events: PrayerEvent;
+  confession_items: ConfessionItem;
+  care_profiles: CareProfile;
   categories: Category;
   tasks: Task;
   recurrence_rules: Routine;
