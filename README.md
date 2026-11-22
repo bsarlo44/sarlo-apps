@@ -4,6 +4,8 @@ A private, local-first iPhone and installable web app for the people and respons
 
 **Status: implemented development build, with the Fold update ready for iPhone testing.** All 144 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
+**Current version: Fold on `main`.** Use `main` for new checkouts, Codex environments, iPhone builds and Cloudflare production. Earlier versions remain in Git history and archive tags.
+
 ## Start developing
 
 Requires Node 22+ (tested with Node 24) and npm.
@@ -18,7 +20,7 @@ Open the local Vite address for development. The production web build is install
 
 ## Free Home Screen installation
 
-Build with `npm run build`; deploy `dist` on HTTPS using Cloudflare Pages' free Git integration with this private repository. **Use production branch `codex/steward-fold-redesign`; `main` still has v1.** Open the resulting production address in Safari and choose Share → Add to Home Screen. Future pushes update the same address; Steward offers an Update and reopen button after downloading a complete new version. No Apple developer membership or weekly signing is required.
+Build with `npm run build`; deploy `dist` on HTTPS using Cloudflare Pages' free Git integration with this private repository. **Use production branch `main`, which contains the current Fold interface and web app.** Open the resulting production address in Safari and choose Share → Add to Home Screen. Future pushes update the same address; Steward offers an Update and reopen button after downloading a complete new version. No Apple developer membership or weekly signing is required.
 
 Full [hosting, installation and backup-transfer instructions](docs/WEB.md). Hosting has not yet been connected in the user's account. Keep the native app until its encrypted backup has been restored and checked inside the new Home Screen app.
 

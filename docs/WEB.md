@@ -12,7 +12,7 @@ Configure:
 
 | Setting                | Value                                          |
 | ---------------------- | ---------------------------------------------- |
-| Production branch      | `codex/steward-fold-redesign`                  |
+| Production branch      | `main`                                         |
 | Framework preset       | Vite (or None with the explicit command below) |
 | Build command          | `npm run check`                                |
 | Build output directory | `dist`                                         |
@@ -21,7 +21,7 @@ Configure:
 
 Deploy, then use the **production** `https://<chosen-project-name>.pages.dev` address. The name is chosen in your account, not predetermined in source. Do not use a commit/branch preview URL for real records. Preview origins have separate storage. No domain purchase is needed. Free service limits/terms are controlled by Cloudflare.
 
-Future pushes to the configured branch rebuild the same address automatically. Keep that production branch until deliberately merging the Fold work into `main`, then change Pages' production branch in the same release. `main` currently contains v1: selecting it would publish the wrong UI. GitHub Actions also validates and attaches a `steward-web` artifact containing only the static build. Cloudflare's Git integration runs `npm run check` itself, so a failed test or build prevents publication. For a stricter release process later, use a dedicated release branch updated after checks pass.
+Future pushes to `main` rebuild the same address automatically. `main` contains the current Fold interface and is the production source. If Pages was previously configured with the retired Fold development branch, change its production branch to `main` in the existing Pages project, preserving the same production URL and browser storage. GitHub Actions also validates and attaches a `steward-web` artifact containing only the static build. Cloudflare's Git integration runs `npm run check` itself, so a failed test or build prevents publication. For a stricter release process later, use a dedicated release branch updated after checks pass.
 
 ## Install on iPhone and move existing records
 
