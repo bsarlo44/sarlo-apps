@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+import { BackupDialog } from './Settings';
 import { useState } from 'react';
 import { ArrowRight, ShieldCheck, Heart, CalendarDays, Leaf, Check } from 'lucide-react';
 import { useSteward } from './context';
@@ -7,8 +9,10 @@ import { newOccasion, reconcilePreparations } from '../occasions/service';
 export function Onboarding({ onClose }: { onClose: () => void }) {
   const { data, run, calendar, busy, saveSettings } = useSteward();
   const [step, setStep] = useState(0);
+  const [restoring, setRestoring] = useState(false);
   const [title, setTitle] = useState('');
   const [date, setDate] = useState('');
+  if (restoring) return <BackupDialog mode="restore" onClose={() => setRestoring(false)} />;
   const titles = [
     'Welcome to Steward',
     'Choose your areas',
@@ -40,6 +44,17 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
               Tasks, maintenance, important dates and prayer in one place. Your records stay on this
               device.
             </p>
+            {!Capacitor.isNativePlatform() && (
+              <>
+                <p className="small">
+                  Install on your Home Screen first, then restore your encrypted backup from the
+                  iPhone app. Keep backups regularly; browser data can be cleared.
+                </p>
+                <button className="secondary" onClick={() => setRestoring(true)}>
+                  Restore existing backup
+                </button>
+              </>
+            )}
             <div className="privacy-callout">
               <ShieldCheck size={23} />
               <p>
@@ -136,8 +151,8 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
               </button>
             ) : (
               <p className="small muted">
-                Calendar access is available in the iPhone app. No permission is requested in this
-                browser preview.
+                Calendar access requires the native iPhone app. Use Apple Calendar separately with
+                the web version.
               </p>
             )}
           </>
@@ -159,7 +174,9 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
               />
             </Field>
             <p className="small muted">
-              Reminders are optional and can be enabled in Settings later.
+              {Capacitor.isNativePlatform()
+                ? 'Reminders are optional and can be enabled in Settings later.'
+                : 'Scheduled notifications are unavailable in the web app.'}
             </p>
           </>
         )}

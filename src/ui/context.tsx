@@ -81,10 +81,14 @@ export function Provider({ children }: { children: ReactNode }) {
           );
         }
       })
-      .catch(() => {
+      .catch((error: unknown) => {
         if (active)
           setFatal(
-            'Steward could not open your local database. Unlock your iPhone and reopen the app. Existing data has not been reset.',
+            Capacitor.isNativePlatform()
+              ? 'Steward could not open your local database. Unlock your iPhone and reopen the app. Existing data has not been reset.'
+              : error instanceof Error
+                ? error.message
+                : 'Steward could not open local storage. Existing data has not been reset.',
           );
       });
     return () => {

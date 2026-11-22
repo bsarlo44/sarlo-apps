@@ -1,5 +1,6 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import initSqlJs, { type Database as SQLDatabase } from 'sql.js';
+import { acquireBrowserOwnership } from '../web/ownership';
 import wasm from 'sql.js/dist/sql-wasm.wasm?url';
 import type { Database, Statement } from './schema';
 export interface NativeBridge {
@@ -30,7 +31,8 @@ export class NativeDatabase implements Database {
     await StewardNative.close();
   }
 }
-// Development browser adapter. It runs the same SQLite migrations and queries, but is not iOS file protection.
+// Production web adapter: local SQLite snapshots in IndexedDB, without native file protection.
+// Keep the original database name to preserve existing browser records.
 export class BrowserDatabase implements Database {
   private db!: SQLDatabase;
   private idb!: IDBDatabase;
@@ -38,6 +40,7 @@ export class BrowserDatabase implements Database {
   constructor(
     private name = 'steward-development',
     private wasmPath = wasm,
+    private releaseOwnership?: () => void,
   ) {}
   async open() {
     const SQL = await initSqlJs({ locateFile: () => this.wasmPath });
@@ -116,10 +119,17 @@ export class BrowserDatabase implements Database {
     await this.queue;
     this.db.close();
     this.idb.close();
+    this.releaseOwnership?.();
   }
 }
 export async function openDatabase(): Promise<Database> {
   if (Capacitor.getPlatform() === 'ios') return new NativeDatabase();
   if (Capacitor.isNativePlatform()) throw new Error('Steward currently supports iOS only.');
-  return new BrowserDatabase().open();
+  const release = await acquireBrowserOwnership(navigator.locks);
+  try {
+    return await new BrowserDatabase(undefined, undefined, release).open();
+  } catch (error) {
+    release();
+    throw error;
+  }
 }

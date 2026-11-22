@@ -865,3 +865,15 @@ input::-webkit-date-and-time-value {
 .todo-list-note {
   margin-bottom: 12px;
 }
+
+/* Web installation/update notices use the existing Fold palette. */
+.web-update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .65rem max(1rem, env(safe-area-inset-right)) .65rem max(1rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  font-size: .9rem;
+}

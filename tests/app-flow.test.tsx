@@ -21,6 +21,10 @@ describe('application workflow with real SQLite', () => {
     repository = await testRepo();
     render(<App />);
     await screen.findByRole('button', { name: 'Set up later' }, { timeout: 5000 });
+    fireEvent.click(screen.getByRole('button', { name: 'Restore existing backup' }));
+    expect(screen.getByRole('dialog', { name: 'Restore your Steward records' })).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(screen.getByRole('dialog', { name: 'Welcome to Steward' })).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Set up later' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     const main = screen.getByRole('main');

@@ -27,6 +27,7 @@ import { StewardNative } from '../storage/database';
 import { importEvent, type CalendarEvent } from '../calendar/service';
 import { displayDate, localDate } from '../tasks/dates';
 import { reconcilePreparations } from '../occasions/service';
+import { WebSettings } from './WebApp';
 import { Areas } from './Life';
 import { LOCAL_HOME } from '../storage/models';
 const Files = registerPlugin<{ saveBackup(o: { data: string }): Promise<{ canceled: boolean }> }>(
@@ -66,6 +67,7 @@ export function SettingsView({
         </div>
         <ShieldCheck size={29} strokeWidth={1} />
       </div>
+      <WebSettings />
       <div className="settings-grid">
         <div>
           <Section title="General">
@@ -77,7 +79,7 @@ export function SettingsView({
                     void saveSettings({ ...s, theme: e.target.value as typeof s.theme })
                   }
                 >
-                  <option value="system">Match my iPhone</option>
+                  <option value="system">Match my device</option>
                   <option value="light">Light</option>
                   <option value="dark">Dark</option>
                 </select>
@@ -112,9 +114,17 @@ export function SettingsView({
                   }}
                 />
               </Field>
-              <Field label="Daily reminder">
+              <Field
+                label="Daily reminder"
+                hint={
+                  Capacitor.isNativePlatform()
+                    ? undefined
+                    : 'Scheduled notifications require the native iPhone app.'
+                }
+              >
                 <input
                   type="time"
+                  disabled={!Capacitor.isNativePlatform()}
                   value={s.prayerReminder}
                   onChange={(e) => void saveSettings({ ...s, prayerReminder: e.target.value })}
                 />
@@ -126,6 +136,7 @@ export function SettingsView({
                 </span>
                 <input
                   type="checkbox"
+                  disabled={!Capacitor.isNativePlatform()}
                   checked={s.eveningReminder}
                   onChange={(e) => void saveSettings({ ...s, eveningReminder: e.target.checked })}
                 />
@@ -155,7 +166,7 @@ export function SettingsView({
                 {permission === 'granted'
                   ? 'Local notifications are allowed.'
                   : permission === 'unavailable'
-                    ? 'Native reminders are available in the iPhone app.'
+                    ? 'Scheduled notifications are unavailable in the web app. Due dates still appear in To Do.'
                     : 'Notifications are currently off or not yet authorized.'}
               </p>
               {permission !== 'granted' && permission !== 'unavailable' && (
@@ -178,6 +189,7 @@ export function SettingsView({
                   </span>
                   <input
                     type="checkbox"
+                    disabled={!Capacitor.isNativePlatform()}
                     checked={s.notificationCategories[category]}
                     onChange={(e) =>
                       void saveSettings({
@@ -195,6 +207,7 @@ export function SettingsView({
                 <Field label="Quiet from">
                   <input
                     type="time"
+                    disabled={!Capacitor.isNativePlatform()}
                     value={s.quietStart}
                     onChange={(e) => void saveSettings({ ...s, quietStart: e.target.value })}
                   />
@@ -202,6 +215,7 @@ export function SettingsView({
                 <Field label="Until">
                   <input
                     type="time"
+                    disabled={!Capacitor.isNativePlatform()}
                     value={s.quietEnd}
                     onChange={(e) => void saveSettings({ ...s, quietEnd: e.target.value })}
                   />
@@ -213,16 +227,19 @@ export function SettingsView({
                 </span>
                 <input
                   type="checkbox"
+                  disabled={!Capacitor.isNativePlatform()}
                   checked={s.genericNotifications}
                   onChange={(e) =>
                     void saveSettings({ ...s, genericNotifications: e.target.checked })
                   }
                 />
               </label>
-              <p className="tiny muted">
-                Steward schedules up to 60 upcoming reminders. iOS delivery depends on system
-                settings. Open the app periodically to refresh the horizon.
-              </p>
+              {Capacitor.isNativePlatform() && (
+                <p className="tiny muted">
+                  Steward schedules up to 60 upcoming reminders. iOS delivery depends on system
+                  settings. Open the app periodically to refresh the horizon.
+                </p>
+              )}
             </div>
           </Section>
           <Section title="Only on your device">
@@ -274,7 +291,8 @@ export function SettingsView({
                 Permanently delete local Steward data
               </button>
               <p className="tiny muted">
-                Version 0.1.0 · iOS 17+ · No multi-device synchronization
+                Version 0.1.0 · {Capacitor.isNativePlatform() ? 'iOS 17+' : 'Web app'} · No
+                multi-device synchronization
               </p>
             </div>
           </Section>
@@ -369,7 +387,13 @@ export function SettingsView({
     </>
   );
 }
-function BackupDialog({ mode, onClose }: { mode: 'export' | 'restore'; onClose: () => void }) {
+export function BackupDialog({
+  mode,
+  onClose,
+}: {
+  mode: 'export' | 'restore';
+  onClose: () => void;
+}) {
   const { run, repo, busy, notify } = useSteward();
   const [pass, setPass] = useState('');
   const [repeat, setRepeat] = useState('');
@@ -566,8 +590,9 @@ export function CalendarView({ onBack }: { onBack: () => void }) {
         <CalendarDays size={28} strokeWidth={1} />
       </div>
       {!calendar.supported ? (
-        <Empty icon={<CalendarDays size={29} />} title="Available on your iPhone">
-          This development preview cannot access Apple Calendar. No example events are substituted.
+        <Empty icon={<CalendarDays size={29} />} title="Native iPhone app only">
+          The web app cannot read Apple Calendar. Use Apple Calendar separately; your Steward tasks
+          and important dates remain available here.
         </Empty>
       ) : (
         <>

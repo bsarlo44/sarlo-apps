@@ -15,3 +15,7 @@ Schema 1–3 restore into schema 4. Older payloads receive empty care_profiles a
 If storage fails an integrity check, Steward does not replace it. Preserve the device/container for a developer to investigate, then restore a known backup into a clean verified installation. Never put an actual database or backup into a public issue.
 
 Permanent local deletion also deletes pending local notifications. It cannot erase files already exported to Files, older system backups or external Apple Calendar events.
+
+## Native to web transfer
+
+Keep the existing native installation, renew its free signing once if necessary, finish an active timer and export an encrypted backup. Install the hosted web address on the Home Screen first, then restore inside that app and verify the records. Browsers/Home Screen apps can have separate storage, and there is no synchronization. Confession-list text remains excluded. Do not send the backup/passphrase to chat, GitHub or the hosting provider. See [WEB.md](WEB.md) for the complete procedure and storage limitations.

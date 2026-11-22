@@ -11,7 +11,7 @@ if [[ ! -f node_modules/.package-lock.json ]]; then
   echo "error: Steward dependencies are missing. Run npm ci in this checkout, then build again." >&2
   exit 1
 fi
-npm run build
+npm run build:native
 node <<'JS'
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');

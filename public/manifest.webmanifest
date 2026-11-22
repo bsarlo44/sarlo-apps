@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Steward",
+  "short_name": "Steward",
+  "description": "Tasks, important dates and prayer. Stored on your device.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1c231f",
+  "theme_color": "#1c231f",
+  "icons": [
+    { "src": "/brand/home-screen.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

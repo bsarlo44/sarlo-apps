@@ -1,8 +1,8 @@
 # Steward
 
-A private, local-first iPhone app for the people and responsibilities entrusted to you.
+A private, local-first iPhone and installable web app for the people and responsibilities entrusted to you.
 
-**Status: implemented development build, with the Fold update ready for iPhone testing.** All 137 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
+**Status: implemented development build, with the Fold update ready for iPhone testing.** All 144 automated tests, liturgical validation, production build and native simulator compilation pass. The latest task-feedback update still needs an iPhone check. The user confirmed installation and startup of the earlier build; the redesigned build still needs physical-device verification. See the [release gates](docs/STATUS.md).
 
 ## Start developing
 
@@ -14,7 +14,13 @@ npm run check
 npm run dev
 ```
 
-Open the local Vite address. The browser is an explicitly labeled development preview: real SQLite through WebAssembly, persisted to IndexedDB. It does not simulate Apple Calendar or native notifications. Browser storage can be cleared by the browser; it is not iOS file protection. Use fictional data for development.
+Open the local Vite address for development. The production web build is installable on an iPhone Home Screen, with SQLite/WebAssembly in IndexedDB and an offline application shell. It keeps the current Fold interface. It cannot access Apple Calendar or deliver scheduled native notifications. Browser storage needs regular encrypted backups and does not have native iOS file protection. Use fictional data in development.
+
+## Free Home Screen installation
+
+Build with `npm run build`; deploy `dist` on HTTPS using Cloudflare Pages' free Git integration with this private repository. **Use production branch `codex/steward-fold-redesign`; `main` still has v1.** Open the resulting production address in Safari and choose Share → Add to Home Screen. Future pushes update the same address; Steward offers an Update and reopen button after downloading a complete new version. No Apple developer membership or weekly signing is required.
+
+Full [hosting, installation and backup-transfer instructions](docs/WEB.md). Hosting has not yet been connected in the user's account. Keep the native app until its encrypted backup has been restored and checked inside the new Home Screen app.
 
 ## Build for iPhone
 
@@ -66,12 +72,13 @@ After installing Xcode 26+, run `npm run ios:sync` and `npm run ios:open` to beg
 
 For Codex Cloud, select this repository and the `main` branch in the environment/repository settings. Use `bash scripts/cloud-setup.sh` as the setup command. The cloud machine supports portable development and tests; iPhone installation/signing still uses Xcode on your Mac. See [Cloud setup](docs/CLOUD.md).
 
-GitHub Actions runs portable checks and an unsigned iOS simulator compilation. Keep personal data, backups, signing files, and credentials out of Git. No app hosting service is required.
+GitHub Actions runs portable checks and an unsigned iOS simulator compilation. Keep personal data, backups, signing files, and credentials out of Git. The native app needs no host; the web app uses static HTTPS hosting only.
 
 ## Project guide
 
 - [Original product specification](docs/SPECIFICATION.md)
 
+- [Free installable web app](docs/WEB.md)
 - [Cloud setup](docs/CLOUD.md)
 - [Architecture and schema](docs/ARCHITECTURE.md)
 - [iOS build and device checklist](docs/IOS.md)

@@ -107,7 +107,7 @@ export function DocumentImport({ onClose }: { onClose: () => void }) {
         )}
         <Field
           label="Reviewed setup file (.json)"
-          hint="Use the cleaned setup file provided for these reports. Browser previews support JSON; PDF/image extraction uses Apple APIs on iPhone."
+          hint="Use the cleaned setup file provided for these reports. The web app supports JSON; PDF/image extraction requires the native iPhone app."
         >
           <input
             type="file"

@@ -2,6 +2,14 @@
 
 This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through forward-only migrations: schema 3 added profiles, and schema 4 adds the private prayer journal. Platform behavior and editorial release gates below remain open.
 
+## Installable web app — 2026-11-22
+
+The user accepted a free Home Screen web app in place of weekly native signing, including the browser limits on calendar/reminders. The existing Fold interface is preserved. The web build includes a manifest, existing Fold Home Screen icon, versioned offline shell, explicit safe update handoff, storage-persistence request, platform-specific capability descriptions and an encrypted-backup restore entry point in onboarding. Browser access requires a single-writer Web Lock; existing same-origin IndexedDB records keep their original database name. Native builds omit the generated service worker/registration and web-install metadata; Xcode's current-source bundling still uses the native target.
+
+All 144 tests, catalog validation, TypeScript/Vite production build and offline-build verification pass locally. Worker/adapter tests cover offline files, interrupted downloads, explicit updates, cache isolation, multiple-writer exclusion, quota rollback/recovery and encrypted transfer into persistent independent browser storage. Actual iPhone Safari installation/offline reopening, downloads, persistence and update behavior remain unverified. Managed browser QA is unavailable because the required Sites browser tooling is absent; no substitute preview was used for this change.
+
+**Not deployed yet:** Cloudflare Pages needs a one-time account/GitHub connection, unavailable to this task. The exact existing branch and build settings are in [WEB.md](WEB.md). No public repository, server, analytics or personal-data upload is introduced. Native Calendar, scheduled notifications and PDF/image OCR remain native-only. Keep encrypted backups and the native installation until the transfer is verified. Browser storage can be cleared/evicted; persistence is a request, not a backup guarantee.
+
 ## Verified in this environment
 
 - Linux x86_64, Node 24, compatible Capacitor major-8 dependencies installed with a lockfile.
@@ -66,7 +74,7 @@ SQLite file protection/backup exclusion/lock behavior, EventKit permissions/even
 ## Deliberate v1 boundaries and remaining product limits
 
 - No server/account/cloud sync/household invitations. Local member names are assignment labels, not authenticated users. Anyone using the unlocked app can see local records.
-- Browser preview data uses IndexedDB with no native protection guarantee and can be evicted. It is for development; real iPhone data uses the Swift SQLite adapter.
+- The installable web app uses IndexedDB without native file protection and can lose data through browser clearing/eviction. Use encrypted backups regularly. Native iPhone builds continue using the Swift SQLite adapter.
 - Calendar imports are selected one-time snapshots. Export creates one all-day Apple event, not an automatically recurring calendar series. It never modifies an existing Apple event. Exact duplicate imports are rejected; ambiguous matches require review.
 - A routine edit resets its anchor to the selected next due date. Deleted/canceled preparation milestones are not automatically resurrected after reverting an occasion edit. Completion history is preserved.
 - Notification reminders use up to 60 pending slots and a rolling horizon refreshed when Steward runs. Long periods without opening the app may exhaust that horizon. Evening prayer reminders can be refreshed only while the app runs; no background worker knows whether a goal changed on another device.

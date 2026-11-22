@@ -21,6 +21,7 @@ import { Prayer } from './Prayer';
 import { Monstrance } from './Monstrance';
 import { SettingsView, CalendarView } from './Settings';
 import { Profiles } from './Profiles';
+import { WebUpdate } from './WebApp';
 import { Onboarding } from './Onboarding';
 import { localDate, displayDate, daysBetween } from '../tasks/dates';
 import { eventsForDate } from '../calendar/service';
@@ -113,14 +114,15 @@ function Shell() {
             {view === 'Profiles' ? 'Profiles & suggestions' : view === 'Today' ? 'To Do' : view}
           </span>
           <div className="topbar-right">
-            {Capacitor.getPlatform() !== 'ios' && (
-              <span className="preview-badge">Browser development preview</span>
+            {Capacitor.getPlatform() !== 'ios' && import.meta.env.DEV && (
+              <span className="preview-badge">Development</span>
             )}
             <button className="icon-button" onClick={() => nav('Settings')} aria-label="Settings">
               <Settings size={21} />
             </button>
           </div>
         </header>
+        <WebUpdate />
         <main className="main-content" id="main">
           <div key={view === 'My Life' ? view + lifeKey : view} className="page-content">
             {view === 'Today' && (
@@ -249,11 +251,13 @@ function Today({
                 <button className="calendar-connect" onClick={() => navigate('Calendar')}>
                   <CalendarDays size={23} />
                   <span>
-                    <strong>Connect Apple Calendar</strong>
+                    <strong>
+                      {calendar.supported ? 'Connect Apple Calendar' : 'Apple Calendar'}
+                    </strong>
                     <small>
                       {calendar.supported
                         ? 'Choose which calendars to display.'
-                        : 'Available in the iPhone app.'}
+                        : 'Use Apple Calendar separately; web access is unavailable.'}
                     </small>
                   </span>
                   <ChevronRight size={18} />

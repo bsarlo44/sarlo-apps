@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ChevronDown, Lock } from 'lucide-react';
 import { Modal, Field } from './components';
@@ -420,7 +421,14 @@ export function QuickAdd({
                     <option value="2">Most important</option>
                   </select>
                 </Field>
-                <Field label="Reminder (optional)">
+                <Field
+                  label="Reminder (optional)"
+                  hint={
+                    Capacitor.isNativePlatform()
+                      ? undefined
+                      : 'Saved for the native app; the web app cannot deliver scheduled notifications.'
+                  }
+                >
                   <input
                     type="datetime-local"
                     value={reminder}
