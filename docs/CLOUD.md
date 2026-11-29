@@ -1,6 +1,6 @@
 # Codex Cloud project environment
 
-Repository: https://github.com/bsarlo44/sarlo-apps (private). Branch: `main`. Steward is at the repository root, not a nested subdirectory. Use this repository and `main` for subsequent project development. `main` contains the current Fold interface and installable web target; no separate Fold branch is needed.
+Repository: https://github.com/bsarlo44/sarlo-apps (private). Branch: `main`. Steward is at the repository root, not a nested subdirectory. Use this repository and `main` for subsequent project development. `main` contains the current online prayer app, Fold interface and preserved native target; no separate Fold branch or user-managed Cloudflare setup is needed.
 
 ## Select the reusable environment
 

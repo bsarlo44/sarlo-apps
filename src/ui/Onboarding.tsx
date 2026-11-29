@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { BackupDialog } from './Settings';
+import { BackupDialog } from './BackupDialog';
 import { useState } from 'react';
 import { ArrowRight, ShieldCheck, Heart, CalendarDays, Leaf, Check } from 'lucide-react';
 import { useSteward } from './context';

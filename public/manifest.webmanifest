@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Steward",
+  "name": "Steward Prayer",
   "short_name": "Steward",
-  "description": "Tasks, important dates and prayer. Stored on your device.",
+  "description": "Prayer time, Rosary, intentions and Mass readings.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

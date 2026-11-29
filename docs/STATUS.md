@@ -1,5 +1,15 @@
 # Current delivery and release gates
 
+## Prayer-only online app — 2026-11-29
+
+The user requested Prayer only, hosted as a Home Screen link like BSLifts, without user-managed Cloudflare setup. `main` now defaults to that online prayer app using the existing Fold design. It opens directly to Prayer; settings contains only appearance, goal, installation/storage guidance and encrypted prayer backups. The native/full app and all schema/history are preserved. Prayer mode skips task/preparation generation, Calendar refresh and native reminders. Existing local non-prayer records are preserved, not exposed or exported. Older full backups import only prayer/identity tables, detach intention-person links and sanitize preferences. Confession-list text and active timers do not transfer.
+
+The Site identity is tracked in `.openai/hosting.json`, with address https://steward-prayer.jauntycapybara8.chatgpt.site. Publication status is verified through Sites at delivery. No new offline shell is registered; an old-worker retirement path leaves IndexedDB intact. Reopen online for current code; an open session can still save locally during a connection loss. Browser clearing/eviction still requires regular encrypted backups.
+
+All 147 tests across 19 files, verified 2026 catalog validation, TypeScript/Vite web build and online-prayer entry verification pass. New tests cover prayer-only navigation and writes, no task generation, preservation of existing tasks, selective old-backup transfer, detached person references and encrypted prayer export. Real browser/Safari Home Screen installation, file downloads and persistence remain device checks; the required managed browser tool was not available in this chat.
+
+## Historical full-app delivery notes (superseded as the primary product)
+
 This is an implemented development build, **not a production-ready release**. The user confirmed installation, setup and launch on an iPhone after the SceneDelegate bridge-registration fix. The approved Fold redesign and profile-based suggestion update now require a fresh device check. Existing records are preserved through forward-only migrations: schema 3 added profiles, and schema 4 adds the private prayer journal. Platform behavior and editorial release gates below remain open.
 
 ## Canonical version — 2026-11-22
@@ -12,7 +22,7 @@ The user accepted a free Home Screen web app in place of weekly native signing, 
 
 All 144 tests, catalog validation, TypeScript/Vite production build and offline-build verification pass locally. Worker/adapter tests cover offline files, interrupted downloads, explicit updates, cache isolation, multiple-writer exclusion, quota rollback/recovery and encrypted transfer into persistent independent browser storage. Portable checks, the web artifact upload, native iOS simulator compilation and packaged-asset verification passed for `1545ae7802cd3632a39289ccdb2d0df4980afd69`: https://github.com/bsarlo44/sarlo-apps/actions/runs/45019908216. Actual iPhone Safari installation/offline reopening, downloads, persistence and update behavior remain unverified. Managed browser QA is unavailable because the required Sites browser tooling is absent; no substitute preview was used for this change.
 
-**Not deployed yet:** Cloudflare Pages needs a one-time account/GitHub connection, unavailable to this task. The exact existing branch and build settings are in [WEB.md](WEB.md). No public repository, server, analytics or personal-data upload is introduced. Native Calendar, scheduled notifications and PDF/image OCR remain native-only. Keep encrypted backups and the native installation until the transfer is verified. Browser storage can be cleared/evicted; persistence is a request, not a backup guarantee.
+**Historical hosting proposal, superseded on November 29:** the former full web app proposed a Cloudflare Pages connection. The prayer app uses Sites instead. The exact existing branch and build settings are in [WEB.md](WEB.md). No public repository, server, analytics or personal-data upload is introduced. Native Calendar, scheduled notifications and PDF/image OCR remain native-only. Keep encrypted backups and the native installation until the transfer is verified. Browser storage can be cleared/evicted; persistence is a request, not a backup guarantee.
 
 ## Verified in this environment
 

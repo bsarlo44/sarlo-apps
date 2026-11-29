@@ -17,7 +17,7 @@ import { Monstrance } from './Monstrance';
 import { Confession } from './Confession';
 import { PrayerFinish } from './PrayerFinish';
 import { setRosaryPrayed } from '../prayer/journal';
-export function Prayer({ onBack }: { onBack: () => void }) {
+export function Prayer({ onBack }: { onBack?: () => void }) {
   const { data, run, busy } = useSteward();
   const [now, setNow] = useState(Date.now());
   const [logging, setLogging] = useState(false);
@@ -60,9 +60,11 @@ export function Prayer({ onBack }: { onBack: () => void }) {
   };
   return (
     <>
-      <button className="back-link" onClick={onBack}>
-        <ArrowLeft size={16} /> To Do
-      </button>
+      {onBack && (
+        <button className="back-link" onClick={onBack}>
+          <ArrowLeft size={16} /> To Do
+        </button>
+      )}
       <div className="page-title">
         <div>
           <h1>Prayer</h1>
@@ -301,7 +303,7 @@ function IntentionForm({
   intention: Intention | null;
   onClose: () => void;
 }) {
-  const { data, run, busy } = useSteward();
+  const { data, run, busy, prayerOnly } = useSteward();
   const [title, setTitle] = useState(
     intention ? [intention.title, intention.notes].filter(Boolean).join(' — ') : '',
   );
@@ -338,16 +340,18 @@ function IntentionForm({
             placeholder="For my family"
           />
         </Field>
-        <Field label="For someone">
-          <select value={person} onChange={(e) => setPerson(e.target.value)}>
-            <option value="">No person linked</option>
-            {data.people.map((p) => (
-              <option value={p.id} key={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </Field>
+        {!prayerOnly && (
+          <Field label="For someone">
+            <select value={person} onChange={(e) => setPerson(e.target.value)}>
+              <option value="">No person linked</option>
+              {data.people.map((p) => (
+                <option value={p.id} key={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
         <p className="privacy-note">Only on this device. Always private.</p>
         <button className="primary" disabled={busy || !title.trim()}>
           Save intention

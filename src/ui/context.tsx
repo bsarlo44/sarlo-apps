@@ -9,16 +9,19 @@ import { CalendarService } from '../calendar/service';
 import { Capacitor } from '@capacitor/core';
 import { App as NativeApp } from '@capacitor/app';
 let databasePromise: Promise<Repository> | undefined;
-function repository() {
+function repository(prayerOnly: boolean) {
   return (databasePromise ??= (async () => {
     const repo = new Repository(await openDatabase());
     await repo.init();
-    await reconcilePreparations(repo);
-    await reconcileSuggestions(repo);
+    if (!prayerOnly) {
+      await reconcilePreparations(repo);
+      await reconcileSuggestions(repo);
+    }
     return repo;
   })());
 }
 interface Context {
+  prayerOnly?: boolean;
   repo: Repository;
   data: Snapshot;
   run: (
@@ -43,7 +46,13 @@ export function useSteward() {
   if (!c) throw new Error('Steward is not ready.');
   return c;
 }
-export function Provider({ children }: { children: ReactNode }) {
+export function Provider({
+  children,
+  prayerOnly = false,
+}: {
+  children: ReactNode;
+  prayerOnly?: boolean;
+}) {
   const [repo, setRepo] = useState<Repository>();
   const [data, setData] = useState<Snapshot>();
   const [fatal, setFatal] = useState('');
@@ -70,15 +79,16 @@ export function Provider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     let active = true;
-    void repository()
+    void repository(prayerOnly)
       .then(async (r) => {
         const d = await r.snapshot();
         if (active) {
           setRepo(r);
           setData(d);
-          void reconcileNotifications(r, d).catch(() =>
-            setMessage('Reminders could not refresh. Your records are saved.'),
-          );
+          if (!prayerOnly)
+            void reconcileNotifications(r, d).catch(() =>
+              setMessage('Reminders could not refresh. Your records are saved.'),
+            );
         }
       })
       .catch((error: unknown) => {
@@ -97,6 +107,17 @@ export function Provider({ children }: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     if (!repo) return;
+    if (prayerOnly) {
+      const refreshPrayer = () => {
+        if (document.visibilityState === 'visible')
+          void repo
+            .snapshot()
+            .then(setData)
+            .catch(() => setMessage('Prayer records could not refresh.'));
+      };
+      document.addEventListener('visibilitychange', refreshPrayer);
+      return () => document.removeEventListener('visibilitychange', refreshPrayer);
+    }
     const refresh = () => {
       if (latest.current?.settings.calendarEnabled)
         void calendar.refresh(latest.current.settings.calendarIds, () => setRevision((n) => n + 1));
@@ -113,7 +134,7 @@ export function Provider({ children }: { children: ReactNode }) {
           .then(() => repo.snapshot())
           .then(async (d) => {
             setData(d);
-            await reconcileNotifications(repo, d);
+            if (!prayerOnly) await reconcileNotifications(repo, d);
           })
           .catch(() => setMessage('Local schedules could not refresh.'));
         refresh();
@@ -179,7 +200,7 @@ export function Provider({ children }: { children: ReactNode }) {
       setMessageAction(undefined);
       try {
         await work(repo);
-        await reconcileSuggestions(repo);
+        if (!prayerOnly) await reconcileSuggestions(repo);
         const d = await repo.snapshot();
         setData(d);
         result = true;
@@ -188,7 +209,7 @@ export function Provider({ children }: { children: ReactNode }) {
           setMessageAction(action);
         }
         try {
-          await reconcileNotifications(repo, d);
+          if (!prayerOnly) await reconcileNotifications(repo, d);
         } catch {
           setMessageAction(undefined);
           setMessage('Saved. Reminders could not refresh; check notification settings.');
@@ -210,6 +231,7 @@ export function Provider({ children }: { children: ReactNode }) {
     <C.Provider
       value={{
         repo,
+        prayerOnly,
         data,
         run,
         saveSettings: (s) => run((r) => r.setSettings(s)),

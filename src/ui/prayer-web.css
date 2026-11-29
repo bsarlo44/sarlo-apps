@@ -1,0 +1,42 @@
+.prayer-web .workspace {
+  margin-left: 0;
+  width: 100%;
+}
+.prayer-web .topbar {
+  justify-content: space-between;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+.prayer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.prayer-web .main-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+.prayer-web .page-content {
+  padding-bottom: 0;
+}
+.prayer-footer {
+  padding: 12px 20px max(24px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.prayer-connection {
+  max-width: 1000px;
+  margin: 12px auto;
+  padding: 0 20px;
+  font-size: 0.875rem;
+}
+@media (max-width: 600px) {
+  .prayer-web .topbar {
+    min-height: 70px;
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+}

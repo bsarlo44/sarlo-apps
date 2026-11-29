@@ -1,3 +1,7 @@
+# Current prayer-only backups
+
+The online app's Prayer settings exports/imports only prayer sessions, intentions, Rosary and confession dates, necessary local identities and sanitized appearance/goal preferences. Full Steward backups are accepted and filtered before preview/merge. People links are detached and no tasks/other life areas are imported. Confession-list text and active timers do not transfer. Existing unrelated local records and the original backup remain untouched. The encrypted envelope and merge rules below are retained. See [WEB.md](WEB.md).
+
 # Backup and recovery
 
 Settings → Export encrypted backup. Use a long, unique passphrase (minimum 12 characters), confirm it, and choose a destination. Keep the passphrase separately: it is not saved and cannot be recovered. Choosing a cloud provider in Files transfers the encrypted file to that provider.

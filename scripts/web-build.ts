@@ -2,7 +2,8 @@ import type { Plugin } from 'vite';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
-export function webBuild(native: boolean): Plugin {
+export function webBuild(mode: string): Plugin {
+  const native = mode === 'native';
   let directory = '';
   return {
     name: 'steward-offline-shell',
@@ -15,6 +16,13 @@ export function webBuild(native: boolean): Plugin {
     },
     async closeBundle() {
       if (native) return;
+      if (mode !== 'full') {
+        await writeFile(
+          join(directory, 'sw.js'),
+          await readFile(new URL('./retire-worker.js', import.meta.url), 'utf8'),
+        );
+        return;
+      }
       const files: string[] = [];
       const walk = async (folder: string) => {
         for (const item of await readdir(folder, { withFileTypes: true })) {

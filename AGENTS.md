@@ -1,6 +1,6 @@
 # Steward development instructions
 
-This private repository contains the Steward iPhone app at its root. Read README.md, docs/SPECIFICATION.md and docs/STATUS.md before significant work. Preserve the local-first privacy model: no backend, analytics, cloud database, remote AI, or personal-data uploads. Household labels do not enable synchronization.
+This private repository contains the Steward Prayer online app and the preserved legacy native project at its root. Read README.md, docs/SPECIFICATION.md and docs/STATUS.md before significant work. Preserve the local-first privacy model: no backend, analytics, cloud database, remote AI, or personal-data uploads. Household labels do not enable synchronization.
 
 - React + TypeScript + Vite + Capacitor 8; minimum iOS 17. Node 22+ (24 recommended).
 - Set up with `npm ci` or `bash scripts/cloud-setup.sh`.
@@ -10,5 +10,5 @@ This private repository contains the Steward iPhone app at its root. Read README
 - Preserve date-only versus UTC timestamp semantics, private defaults, stable UUIDs, revisions, tombstones, and historical maintenance records.
 - Use fictional data in tests. Never commit device databases, backup files, signing certificates, credentials, or personal records. No personal data in logs.
 - Liturgical data needs authoritative year-specific provenance. Do not generate unverified future celebrations. Keep native/device/editorial release gates explicit in docs/STATUS.md.
-- Canonical branch: `main` contains the current Fold interface and both web/native targets. Use it for environments, builds and production hosting; do not revive archived design previews as a release source.
+- Canonical branch: `main`. Default `npm run build` is the prayer-only online app hosted through Sites; preserve its Fold interface and existing `.openai/hosting.json` identity. No user Cloudflare setup or offline startup promise. `build:native` retains the earlier full native app. Prayer mode must not generate tasks, query Calendar or schedule native notifications; backups import/export prayer only. Preserve existing local records and schema history.
 - GitHub repository: https://github.com/bsarlo44/sarlo-apps. Preserve existing work and history. Report checks actually run and any unverified behavior.
