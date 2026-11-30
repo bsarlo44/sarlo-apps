@@ -60,7 +60,7 @@ function PrayerShell() {
         <main className="main-content">
           <div className="page-content">
             {settings ? (
-              <PrayerSettings onBack={() => setSettings(false)} />
+              <PrayerSettings onBack={() => navigate('Prayer')} />
             ) : (
               <>
                 {tab === 'Prayer' && <Prayer focused />}
