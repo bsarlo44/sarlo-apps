@@ -1,5 +1,11 @@
 # Current delivery and release gates
 
+## Rhythm dashboard — 2026-11-30
+
+The approved Rhythm design replaces separate analytics cards with a streak panel, rolling daily-dot grid, and unified prayer-minute/Rosary totals. Logs defaults to 30 days on opening; the 7-day switch updates every period-based value. Streaks remain all-time/current and both prayer sessions and Rosaries contribute to consistency. Removed the two requested explanatory paragraphs. Existing history, earlier-date logging, storage/schema, public audience and Site URL are preserved. Rosary counts remain counts, without inventing minutes for a checked Rosary.
+
+All 159 tests across 22 files, verified liturgical catalog validation and production/entry checks pass locally. Checks cover default/reset-to-30 behavior, the period switch and dot count, shared saved records, aligned 7/30-day totals and removed copy. Managed browser control is unavailable; actual iPhone layout remains unverified.
+
 ## Confession heading and Rosary analytics — 2026-11-30
 
 The standalone Confession tab uses one page heading. Logs includes checked Rosary days in the last 7 days, last 30 days and all time, deduplicated by saved local date. Deleted, invalid, future and confession-only records are excluded; unchecking updates totals. Existing prayer streaks and minutes remain available. No schema or record changes. The existing Site is public at the user’s request; public access does not confirm hosting entitlement after a Free downgrade.

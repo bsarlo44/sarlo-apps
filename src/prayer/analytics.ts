@@ -8,6 +8,7 @@ export function prayerAnalytics(
   const days = new Set<string>();
   const rosaryDays = new Set<string>();
   let seconds30 = 0;
+  let seconds7 = 0;
   const start30 = addDays(today, -29);
   for (const session of sessions) {
     if (
@@ -18,6 +19,7 @@ export function prayerAnalytics(
     )
       continue;
     days.add(session.localDate);
+    if (session.localDate >= addDays(today, -6)) seconds7 += session.durationSeconds;
     if (session.localDate >= start30) seconds30 += session.durationSeconds;
   }
   for (const event of events) {
@@ -50,6 +52,9 @@ export function prayerAnalytics(
     rosaries7: [...rosaryDays].filter((date) => date >= addDays(today, -6)).length,
     rosaries30: [...rosaryDays].filter((date) => date >= start30).length,
     rosariesTotal: rosaryDays.size,
+    dates,
+    rosaryDates: [...rosaryDays].sort(),
+    minutes7: Math.floor(seconds7 / 60),
     current,
     longest,
     prayedToday: days.has(today),

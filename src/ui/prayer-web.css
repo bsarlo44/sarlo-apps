@@ -75,44 +75,6 @@
   color: var(--text);
   font-weight: 600;
 }
-.prayer-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.prayer-stats > div {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 16px;
-  background: var(--surface);
-}
-.prayer-stats span {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.prayer-stats strong {
-  display: block;
-  font-size: 1.8rem;
-  font-weight: 600;
-  margin-top: 8px;
-}
-.prayer-stats small {
-  font-size: 0.875rem;
-  font-weight: 400;
-}
-.prayer-stats-note {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 14px 0 6px;
-}
-@media (min-width: 760px) {
-  .prayer-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* Approved Quick log screen; shared native styles remain untouched. */
 .prayer-home {
   max-width: 520px;
@@ -308,8 +270,162 @@
   }
 }
 
-@media (min-width: 420px) {
-  .rosary-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Rhythm: one view of all saved prayer, defaulting to thirty days. */
+.prayer-rhythm {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.rhythm-period {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--sidebar);
+  border-radius: 10px;
+}
+.rhythm-period button {
+  border: 0;
+  border-radius: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.rhythm-period button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px #00000010;
+}
+.prayer-web .prayer-rhythm .page-title {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.rhythm-streak {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--sidebar);
+  padding: 20px;
+  border-radius: 16px;
+}
+.rhythm-streak > strong {
+  font-size: calc(52px * var(--text-scale));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.rhythm-streak h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.rhythm-streak p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.rhythm-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 16px;
+}
+.rhythm-heading h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.rhythm-heading p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.rhythm-heading strong {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.rhythm-days {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rhythm-days.rhythm-week {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.rhythm-days li {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.rhythm-days time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.rhythm-days li.prayed {
+  background: var(--green);
+  color: var(--bg);
+}
+.rhythm-days li.today {
+  outline: 1px solid var(--text);
+  outline-offset: 3px;
+}
+.rhythm-range {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.rhythm-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin: 24px 0 0;
+}
+.rhythm-totals > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: start;
+}
+.rhythm-totals dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.rhythm-totals dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.rhythm-totals small {
+  font-size: 1rem;
+  font-weight: 400;
+}
+.rhythm-log-action {
+  display: flex;
+  justify-content: flex-end;
+  margin: 16px 0 8px;
+}
+.prayer-web .rhythm-log-action .text-button {
+  font-size: 0.875rem;
+}
+@media (max-width: 360px) {
+  .rhythm-days {
+    gap: 6px;
+  }
+  .rhythm-streak {
+    padding: 16px;
   }
 }

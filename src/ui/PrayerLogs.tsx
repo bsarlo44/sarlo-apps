@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { ManualPrayerLog } from './ManualPrayerLog';
 import { useSteward } from './context';
 import { Section } from './components';
-import { displayDate, localDate } from '../tasks/dates';
+import { addDays, displayDate, localDate } from '../tasks/dates';
 import { prayerAnalytics } from '../prayer/analytics';
 export function PrayerLogs() {
   const { data } = useSteward();
   const [today, setToday] = useState(localDate());
   const [logging, setLogging] = useState(false);
+  const [period, setPeriod] = useState<7 | 30>(30);
   useEffect(() => {
     const refresh = () => setToday(localDate());
     const timer = setInterval(refresh, 1000);
@@ -18,71 +19,84 @@ export function PrayerLogs() {
     };
   }, []);
   const stats = prayerAnalytics(data.prayer_sessions, data.prayer_events, today);
+  const dates = Array.from({ length: period }, (_, index) => addDays(today, index - period + 1));
+  const prayed = new Set(stats.dates);
+  const rosaries = new Set(stats.rosaryDates);
+  const dayCount = period === 30 ? stats.days30 : stats.days7;
   return (
-    <>
+    <div className="prayer-rhythm">
       <div className="page-title">
         <h1>Logs</h1>
+        <div className="rhythm-period" role="group" aria-label="Analytics period">
+          {([7, 30] as const).map((days) => (
+            <button key={days} aria-pressed={period === days} onClick={() => setPeriod(days)}>
+              {days} days
+            </button>
+          ))}
+        </div>
+      </div>
+      <section aria-label="Prayer consistency" className="rhythm-dashboard">
+        <div
+          className="rhythm-streak"
+          aria-label={`Current streak ${stats.current} ${stats.current === 1 ? 'day' : 'days'}`}
+        >
+          <strong>{stats.current}</strong>
+          <div>
+            <h2>Day prayer streak</h2>
+            <p>
+              Longest streak · {stats.longest} {stats.longest === 1 ? 'day' : 'days'}
+            </p>
+          </div>
+        </div>
+        <div className="rhythm-heading">
+          <h2>Your rhythm</h2>
+          <p aria-live="polite">
+            <strong>{dayCount}</strong> {dayCount === 1 ? 'day prayed' : 'days prayed'}
+          </p>
+        </div>
+        <ol
+          className={`rhythm-days ${period === 7 ? 'rhythm-week' : ''}`}
+          aria-label={`Prayer days in the last ${period} days`}
+        >
+          {dates.map((date) => {
+            const label = `${displayDate(date, { month: 'long', day: 'numeric', year: 'numeric' })}: ${rosaries.has(date) ? 'Rosary logged' : prayed.has(date) ? 'Prayer logged' : 'No prayer logged'}${date === today ? ', today' : ''}`;
+            return (
+              <li
+                key={date}
+                className={`${prayed.has(date) ? 'prayed' : ''} ${date === today ? 'today' : ''}`}
+              >
+                <time dateTime={date} aria-label={label} title={label}>
+                  {Number(date.slice(-2))}
+                </time>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="rhythm-range">
+          <span>{displayDate(dates[0], { month: 'short', day: 'numeric' })}</span>
+          <span>{displayDate(today, { month: 'short', day: 'numeric' })}</span>
+        </div>
+        <dl className="rhythm-totals" aria-live="polite">
+          <div>
+            <dt>Prayer time</dt>
+            <dd>
+              {period === 30 ? stats.minutes30 : stats.minutes7} <small>min</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Rosaries</dt>
+            <dd>{period === 30 ? stats.rosaries30 : stats.rosaries7}</dd>
+          </div>
+        </dl>
+      </section>
+      <div className="rhythm-log-action">
         <button className="text-button" onClick={() => setLogging(true)}>
           Log prayer time
         </button>
       </div>
-      <section aria-label="Prayer consistency" className="prayer-stats">
-        <div>
-          <span>Current streak</span>
-          <strong>
-            {stats.current} <small>{stats.current === 1 ? 'day' : 'days'}</small>
-          </strong>
-        </div>
-        <div>
-          <span>Longest streak</span>
-          <strong>
-            {stats.longest} <small>{stats.longest === 1 ? 'day' : 'days'}</small>
-          </strong>
-        </div>
-        <div>
-          <span>Last 7 days</span>
-          <strong>
-            {stats.days7}
-            <small> / 7 days</small>
-          </strong>
-        </div>
-        <div>
-          <span>Last 30 days</span>
-          <strong>
-            {stats.days30}
-            <small> / 30 days</small>
-          </strong>
-        </div>
-      </section>
-      <p className="prayer-stats-note">
-        A day counts when you log prayer time or a Rosary.{' '}
-        {stats.current > 0 && !stats.prayedToday
-          ? 'Your current streak runs through yesterday; today is still open.'
-          : 'Today is still open until midnight.'}
-      </p>
-      <p className="small muted">{stats.minutes30} minutes logged in the last 30 days.</p>
-      <Section title="Rosaries">
-        <section aria-label="Rosary consistency" className="prayer-stats rosary-stats">
-          <div>
-            <span>Last 7 days</span>
-            <strong>{stats.rosaries7}</strong>
-          </div>
-          <div>
-            <span>Last 30 days</span>
-            <strong>{stats.rosaries30}</strong>
-          </div>
-          <div>
-            <span>All time</span>
-            <strong>{stats.rosariesTotal}</strong>
-          </div>
-        </section>
-        <p className="prayer-stats-note">
-          Each checked Rosary day counts once. Unchecking a day removes it from these totals.
-        </p>
-      </Section>
       <PrayerLog />
       {logging && <ManualPrayerLog onClose={() => setLogging(false)} />}
-    </>
+    </div>
   );
 }
 export function PrayerLog() {

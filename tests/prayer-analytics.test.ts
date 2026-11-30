@@ -135,4 +135,26 @@ describe('prayer consistency from persisted local dates', () => {
       rosariesTotal: 0,
     });
   });
+  it('keeps Rhythm dates, minutes and Rosaries aligned across both period windows', () => {
+    const stats = prayerAnalytics(
+      [
+        session('2026-11-01', 600),
+        session('2026-11-24', 120),
+        session('2026-11-30', 60),
+        session('2026-12-01', 600),
+      ],
+      [event('2026-11-10'), event('2026-11-30'), event('2026-11-30')],
+      '2026-11-30',
+    );
+    expect(stats).toMatchObject({
+      minutes7: 3,
+      minutes30: 13,
+      days7: 2,
+      days30: 4,
+      rosaries7: 1,
+      rosaries30: 2,
+    });
+    expect(stats.dates).toEqual(['2026-11-01', '2026-11-10', '2026-11-24', '2026-11-30']);
+    expect(stats.rosaryDates).toEqual(['2026-11-10', '2026-11-30']);
+  });
 });

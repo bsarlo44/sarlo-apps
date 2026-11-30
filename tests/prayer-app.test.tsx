@@ -75,12 +75,26 @@ describe('online prayer app', () => {
     expect(screen.getByRole('heading', { name: 'Logs' })).toBeDefined();
     expect(screen.getByRole('heading', { name: 'Prayer log' })).toBeDefined();
     const stats = screen.getByRole('region', { name: 'Prayer consistency' });
-    expect(stats.textContent).toContain('Current streak1 day');
-    const rosaryStats = screen.getByRole('region', { name: 'Rosary consistency' });
-    expect(rosaryStats.textContent).toContain('Last 7 days1');
-    expect(rosaryStats.textContent).toContain('Last 30 days1');
-    expect(rosaryStats.textContent).toContain('All time1');
-    expect(screen.getByText('8 min')).toBeDefined();
+    expect(within(stats).getByLabelText('Current streak 1 day')).toBeDefined();
+    expect(screen.getByRole('button', { name: '30 days' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    expect(
+      screen.getByRole('list', { name: 'Prayer days in the last 30 days' }).children,
+    ).toHaveLength(30);
+    expect(stats.textContent).toContain('1 day prayed');
+    expect(within(stats).getByText('Rosaries').nextElementSibling?.textContent).toBe('1');
+    expect(within(stats).getByText('Prayer time').nextElementSibling?.textContent).toBe('8 min');
+    expect(screen.queryByText(/A day counts/)).toBeNull();
+    expect(screen.queryByText(/Each checked/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '7 days' }));
+    expect(
+      screen.getByRole('list', { name: 'Prayer days in the last 7 days' }).children,
+    ).toHaveLength(7);
+    expect(screen.getByRole('button', { name: '7 days' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    expect(document.querySelector('.prayer-journal')?.textContent).toContain('8 min');
     expect(screen.getByText('Rosary prayed')).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Log prayer time' }));
     fireEvent.change(screen.getByLabelText('Minutes'), { target: { value: '5' } });
@@ -95,6 +109,11 @@ describe('online prayer app', () => {
     expect(screen.queryByText('Fictional private item')).toBeNull();
     fireEvent.click(within(navigation).getByRole('button', { name: 'Prayer' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined();
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Logs' }));
+    expect(screen.getByRole('button', { name: '30 days' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Prayer' }));
     expect((await repository.getSettings()).timer).toEqual(running);
     expect(
       (screen.getByRole('checkbox', { name: 'Prayed a Rosary today' }) as HTMLInputElement).checked,
