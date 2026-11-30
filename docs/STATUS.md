@@ -1,5 +1,11 @@
 # Current delivery and release gates
 
+## Trends and event markers — 2026-11-30
+
+Renamed the web Logs tab and page to Trends. Prayer days retain green fill; Rosaries add a 2.5px yellow ring, with brighter #f4d35e in dark/system-dark mode. Confession dates add a muted red ring; dates with both events display both rings. Confession-only dates remain unfilled and do not inflate prayer streaks. Tappable, keyboard-accessible dates reveal a single detail line; the grid reflows to preserve touch spacing. Thirty days remains the default. Existing records, schema, history, manual entry, Site URL and public audience are retained.
+
+All 162 tests across 23 files, catalog validation and production/entry verification pass locally. New checks cover combined markers, confession-only fill/streak behavior, invalid/deleted/future events, deduplication and day selection. Managed browser control is unavailable; actual iPhone appearance and interaction remain device checks.
+
 ## Rhythm dashboard — 2026-11-30
 
 The approved Rhythm design replaces separate analytics cards with a streak panel, rolling daily-dot grid, and unified prayer-minute/Rosary totals. Logs defaults to 30 days on opening; the 7-day switch updates every period-based value. Streaks remain all-time/current and both prayer sessions and Rosaries contribute to consistency. Removed the two requested explanatory paragraphs. Existing history, earlier-date logging, storage/schema, public audience and Site URL are preserved. Rosary counts remain counts, without inventing minutes for a checked Rosary.

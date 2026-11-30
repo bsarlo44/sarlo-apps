@@ -33,7 +33,7 @@ describe('online prayer app', () => {
       within(navigation)
         .getAllByRole('button')
         .map((b) => b.textContent),
-    ).toEqual(['Prayer', 'Confession', 'Logs']);
+    ).toEqual(['Prayer', 'Confession', 'Trends']);
     const daily = screen.getByRole('region', { name: 'Daily Prayer' });
     expect(within(daily).getByRole('button', { name: 'Start timer' })).toBeDefined();
     expect(within(daily).getByRole('button', { name: 'Log prayer' })).toBeDefined();
@@ -71,8 +71,8 @@ describe('online prayer app', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Add confession item' }));
     await waitFor(async () => expect(await repository.list('confession_items')).toHaveLength(1));
-    fireEvent.click(within(navigation).getByRole('button', { name: 'Logs' }));
-    expect(screen.getByRole('heading', { name: 'Logs' })).toBeDefined();
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Trends' }));
+    expect(screen.getByRole('heading', { name: 'Trends' })).toBeDefined();
     expect(screen.getByRole('heading', { name: 'Prayer log' })).toBeDefined();
     const stats = screen.getByRole('region', { name: 'Prayer consistency' });
     expect(within(stats).getByLabelText('Current streak 1 day')).toBeDefined();
@@ -109,7 +109,7 @@ describe('online prayer app', () => {
     expect(screen.queryByText('Fictional private item')).toBeNull();
     fireEvent.click(within(navigation).getByRole('button', { name: 'Prayer' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined();
-    fireEvent.click(within(navigation).getByRole('button', { name: 'Logs' }));
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Trends' }));
     expect(screen.getByRole('button', { name: '30 days' }).getAttribute('aria-pressed')).toBe(
       'true',
     );

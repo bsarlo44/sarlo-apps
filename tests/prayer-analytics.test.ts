@@ -157,4 +157,22 @@ describe('prayer consistency from persisted local dates', () => {
     expect(stats.dates).toEqual(['2026-11-01', '2026-11-10', '2026-11-24', '2026-11-30']);
     expect(stats.rosaryDates).toEqual(['2026-11-10', '2026-11-30']);
   });
+  it('provides confession dates without turning confession-only events into prayer days', () => {
+    const stats = prayerAnalytics(
+      [],
+      [
+        event('2026-11-29', 'confession'),
+        event('2026-11-30', 'confession'),
+        event('2026-11-30'),
+        event('2026-11-30', 'confession'),
+        event('2026-12-01', 'confession'),
+        event('invalid', 'confession'),
+        { ...event('2026-11-28', 'confession'), deletedAt: '2026-11-30T13:00:00Z' },
+      ],
+      '2026-11-30',
+    );
+    expect(stats.confessionDates).toEqual(['2026-11-29', '2026-11-30']);
+    expect(stats.dates).toEqual(['2026-11-30']);
+    expect(stats).toMatchObject({ current: 1, days7: 1, minutes7: 0 });
+  });
 });

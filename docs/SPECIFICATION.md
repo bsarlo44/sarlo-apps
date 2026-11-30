@@ -1,3 +1,5 @@
+> Approved Trends update (2026-11-30): rename Logs to Trends. Indicate Rosary with a yellow outline, brighter in dark mode, and confession with a red outline. Stack rings for both on a day, retain green prayer fill, and reveal details when a date is tapped. Confession alone does not add prayer time or change prayer consistency. Preserve the 30-day default.
+
 > Approved Rhythm dashboard (2026-11-30): default Logs to 30 days, with a 7-day switch, prominent current/longest streak, daily prayer dots and unified prayer-minute/Rosary totals. Both saved prayer time and Rosaries count toward daily consistency. Remove the explanatory “A day counts” and “Each checked Rosary” copy and the separate type-based analytics cards. Retain the saved history and prior-date entry.
 
 > Approved follow-up (2026-11-30): use a single heading on the Confession tab and expand Logs analytics with Rosary totals. Count each checked Rosary date once using saved local dates, with last-7-day, last-30-day and all-time windows.

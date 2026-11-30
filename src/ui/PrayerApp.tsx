@@ -15,7 +15,7 @@ export function PrayerApp() {
 }
 function PrayerShell() {
   const [settings, setSettings] = useState(false);
-  const [tab, setTab] = useState<'Prayer' | 'Confession' | 'Logs'>('Prayer');
+  const [tab, setTab] = useState<'Prayer' | 'Confession' | 'Trends'>('Prayer');
   const navigate = (next: typeof tab) => {
     setTab(next);
     setSettings(false);
@@ -65,13 +65,13 @@ function PrayerShell() {
               <>
                 {tab === 'Prayer' && <Prayer focused />}
                 {tab === 'Confession' && <Confession standalone />}
-                {tab === 'Logs' && <PrayerLogs />}
+                {tab === 'Trends' && <PrayerLogs />}
               </>
             )}
           </div>
         </main>
         <nav className="prayer-tabs" aria-label="Prayer navigation">
-          {(['Prayer', 'Confession', 'Logs'] as const).map((name) => (
+          {(['Prayer', 'Confession', 'Trends'] as const).map((name) => (
             <button
               key={name}
               aria-current={!settings && tab === name ? 'page' : undefined}

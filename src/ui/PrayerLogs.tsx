@@ -8,6 +8,7 @@ export function PrayerLogs() {
   const { data } = useSteward();
   const [today, setToday] = useState(localDate());
   const [logging, setLogging] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(localDate());
   const [period, setPeriod] = useState<7 | 30>(30);
   useEffect(() => {
     const refresh = () => setToday(localDate());
@@ -22,11 +23,24 @@ export function PrayerLogs() {
   const dates = Array.from({ length: period }, (_, index) => addDays(today, index - period + 1));
   const prayed = new Set(stats.dates);
   const rosaries = new Set(stats.rosaryDates);
+  const confessions = new Set(stats.confessionDates);
+  const dayDescription = (date: string) =>
+    [
+      displayDate(date, { month: 'short', day: 'numeric' }),
+      prayed.has(date) ? 'Prayer logged' : null,
+      rosaries.has(date) ? 'Rosary' : null,
+      confessions.has(date) ? 'Confession' : null,
+      !prayed.has(date) && !confessions.has(date) ? 'No entries' : null,
+      date === today ? 'Today' : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  const selected = dates.includes(selectedDate) ? selectedDate : today;
   const dayCount = period === 30 ? stats.days30 : stats.days7;
   return (
     <div className="prayer-rhythm">
       <div className="page-title">
-        <h1>Logs</h1>
+        <h1>Trends</h1>
         <div className="rhythm-period" role="group" aria-label="Analytics period">
           {([7, 30] as const).map((days) => (
             <button key={days} aria-pressed={period === days} onClick={() => setPeriod(days)}>
@@ -54,28 +68,47 @@ export function PrayerLogs() {
             <strong>{dayCount}</strong> {dayCount === 1 ? 'day prayed' : 'days prayed'}
           </p>
         </div>
-        <ol
-          className={`rhythm-days ${period === 7 ? 'rhythm-week' : ''}`}
-          aria-label={`Prayer days in the last ${period} days`}
-        >
-          {dates.map((date) => {
-            const label = `${displayDate(date, { month: 'long', day: 'numeric', year: 'numeric' })}: ${rosaries.has(date) ? 'Rosary logged' : prayed.has(date) ? 'Prayer logged' : 'No prayer logged'}${date === today ? ', today' : ''}`;
-            return (
-              <li
-                key={date}
-                className={`${prayed.has(date) ? 'prayed' : ''} ${date === today ? 'today' : ''}`}
+        <div className="rhythm-legend" aria-label="Day markers">
+          <span>
+            <i className="rhythm-key prayer" aria-hidden="true" />
+            Prayer
+          </span>
+          <span>
+            <i className="rhythm-key rosary" aria-hidden="true" />
+            Rosary
+          </span>
+          <span>
+            <i className="rhythm-key confession" aria-hidden="true" />
+            Confession
+          </span>
+        </div>
+        <ol className="rhythm-days" aria-label={`Prayer days in the last ${period} days`}>
+          {dates.map((date) => (
+            <li key={date}>
+              <button
+                className="rhythm-day"
+                aria-label={dayDescription(date)}
+                aria-pressed={selected === date}
+                onClick={() => setSelectedDate(date)}
               >
-                <time dateTime={date} aria-label={label} title={label}>
+                <time
+                  dateTime={date}
+                  aria-hidden="true"
+                  className={`rhythm-dot ${prayed.has(date) ? 'prayed' : ''} ${rosaries.has(date) ? 'rosary' : ''} ${confessions.has(date) ? 'confession' : ''}`}
+                >
                   {Number(date.slice(-2))}
                 </time>
-              </li>
-            );
-          })}
+              </button>
+            </li>
+          ))}
         </ol>
         <div className="rhythm-range">
           <span>{displayDate(dates[0], { month: 'short', day: 'numeric' })}</span>
           <span>{displayDate(today, { month: 'short', day: 'numeric' })}</span>
         </div>
+        <p className="rhythm-day-detail" role="status">
+          {dayDescription(selected)}
+        </p>
         <dl className="rhythm-totals" aria-live="polite">
           <div>
             <dt>Prayer time</dt>

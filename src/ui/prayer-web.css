@@ -345,39 +345,108 @@
   font-weight: 500;
   color: var(--text);
 }
+
+.prayer-rhythm {
+  --rosary-ring: #967025;
+  --confession-ring: #ac5350;
+}
+:root[data-theme='dark'] .prayer-rhythm {
+  --rosary-ring: #f4d35e;
+  --confession-ring: #d88c83;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .prayer-rhythm {
+    --rosary-ring: #f4d35e;
+    --confession-ring: #d88c83;
+  }
+}
+.rhythm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin-bottom: 14px;
+}
+.rhythm-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.rhythm-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.rhythm-key.prayer {
+  background: var(--green);
+}
+.rhythm-key.rosary {
+  border: 2px solid var(--rosary-ring);
+}
+.rhythm-key.confession {
+  border: 2px solid var(--confession-ring);
+}
 .rhythm-days {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.rhythm-days.rhythm-week {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+.rhythm-day {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  width: 100%;
+  padding: 6px 0;
 }
-.rhythm-days li {
-  aspect-ratio: 1;
+.rhythm-dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--line);
   color: var(--muted);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
-.rhythm-days time {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-.rhythm-days li.prayed {
+.rhythm-dot.prayed {
   background: var(--green);
   color: var(--bg);
 }
-.rhythm-days li.today {
-  outline: 1px solid var(--text);
-  outline-offset: 3px;
+.rhythm-dot.rosary::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2.5px solid var(--rosary-ring);
+  border-radius: 50%;
+}
+.rhythm-dot.confession::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2.5px solid var(--confession-ring);
+  border-radius: 50%;
+}
+.rhythm-dot.rosary.confession::after {
+  inset: -6px;
+}
+.rhythm-day-detail {
+  min-height: 48px;
+  padding: 14px 0 8px;
+  margin: 0;
+  font-size: 0.875rem;
+}
+@media (max-width: 360px) {
+  .rhythm-days {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 .rhythm-range {
   display: flex;
