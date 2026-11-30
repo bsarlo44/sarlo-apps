@@ -1,5 +1,7 @@
 # Privacy and local security
 
+Prayer consistency analytics and streaks are computed locally from saved prayer sessions/Rosary dates. They are not telemetry and are not sent to a host or analytics service. Confession-list text is not used in statistics or rendered in Logs.
+
 Current primary product (2026-11-29): the prayer-only online website serves public code/assets, with prayer records kept locally. It does not register an offline shell or upload records. Prayer backups filter out tasks, people and other life-area tables, detach intention-person links, and retain only necessary local identities and appearance/goal preferences. Existing records and legacy native protection behavior are preserved. Sites access controls restrict the website when configured; they do not encrypt local records or provide synchronization. See WEB.md for the current hosting/transfer process. The native/full-app details below remain relevant to the preserved native target.
 
 Steward has no backend, accounts, authentication server, analytics, ads, crash-upload SDK or AI calls. All user-created records are local. No data is sent to OpenAI/ChatGPT by the application. Developing this source in a cloud workspace does not make that workspace a runtime backend. Do not put real family data in development fixtures.

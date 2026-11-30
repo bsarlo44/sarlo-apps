@@ -15,7 +15,7 @@ If the original native app's free signing expired and you do not already have a 
 
 ## Online behavior
 
-The website opens directly to the existing Prayer interface. It has no service-worker registration or offline application cache. Reopening online loads the current deployed version; external Mass readings also require internet. An already-open session can continue to save locally when the connection drops, and timer state uses persisted timestamps. An offline first launch/relaunch is not promised.
+The website opens directly to the compact Prayer interface. Prayer / Confession / Logs navigation separates daily controls from confession and history. Daily Prayer groups the timer, manual log and Rosary above liturgy and intentions. Logs derives streaks and rolling 7/30 day activity from existing records, counting positive saved prayer time or a Rosary once per local day, without a minimum goal. A streak may end yesterday while today is still open. These statistics stay on the device. It has no service-worker registration or offline application cache. Reopening online loads the current deployed version; external Mass readings also require internet. An already-open session can continue to save locally when the connection drops, and timer state uses persisted timestamps. An offline first launch/relaunch is not promised.
 
 A migration-only `sw.js` retires an earlier full Steward offline shell, if that code was previously deployed at the same origin. It does not intercept navigation or cache responses; existing update controls can activate it safely. New prayer sessions do not register it. Cleanup removes only Steward shell caches, never IndexedDB, records or another origin's data.
 
@@ -31,6 +31,6 @@ Hosting serves only app code and public imagery, with normal HTTP request metada
 
 `main` in private GitHub repository `bsarlo44/sarlo-apps` is the canonical source. `.openai/hosting.json` holds the existing Site identity and static output directory. Reuse that ID for every edit, save and deployment. Source must also be pushed to the Site's configured source repository before saving/deploying the matching build archive. No credentials belong in source, Git config, docs, browser code or deployment assets.
 
-Run `npm run check`: 147 tests, liturgical validation, TypeScript/Vite build, and verification of the prayer-only online entry and Home Screen manifest. `npm run build:native` retains the prior full native app and omits web-install metadata. Browser-agent QA was unavailable for this change; jsdom/real-SQLite interaction and service tests do not prove Safari installation or file handling. Test those on the actual phone.
+Run `npm run check`: 152 tests, liturgical validation, TypeScript/Vite build, and verification of the prayer-only online entry and Home Screen manifest. `npm run build:native` retains the prior full native app and omits web-install metadata. Browser-agent QA was unavailable for this change; jsdom/real-SQLite interaction and service tests do not prove Safari installation or file handling. Test those on the actual phone.
 
 A new deployment keeps this same URL and local records. Do not delete/re-add the icon or change the URL as an update method. Avoid rolling older code over a newer schema without compatibility review. Prefer a forward fix and keep a backup.

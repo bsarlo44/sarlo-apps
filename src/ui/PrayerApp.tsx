@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Settings, Download, Upload, ShieldCheck } from 'lucide-react';
 import { Provider, useSteward } from './context';
+import { Confession } from './Confession';
+import { PrayerLogs } from './PrayerLogs';
 import { Prayer } from './Prayer';
 import { BackupDialog } from './BackupDialog';
 import { Section, Field } from './components';
@@ -13,6 +15,12 @@ export function PrayerApp() {
 }
 function PrayerShell() {
   const [settings, setSettings] = useState(false);
+  const [tab, setTab] = useState<'Prayer' | 'Confession' | 'Logs'>('Prayer');
+  const navigate = (next: typeof tab) => {
+    setTab(next);
+    setSettings(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
   const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => {
     const changed = () => setOnline(navigator.onLine);
@@ -30,7 +38,7 @@ function PrayerShell() {
           <button
             className="prayer-brand"
             aria-label="Steward prayer home"
-            onClick={() => setSettings(false)}
+            onClick={() => navigate('Prayer')}
           >
             <img src="/brand/fold.png" className="fold-logo" alt="" />
             <span>Steward</span>
@@ -51,9 +59,35 @@ function PrayerShell() {
         )}
         <main className="main-content">
           <div className="page-content">
-            {settings ? <PrayerSettings onBack={() => setSettings(false)} /> : <Prayer />}
+            {settings ? (
+              <PrayerSettings onBack={() => setSettings(false)} />
+            ) : (
+              <>
+                {tab === 'Prayer' && <Prayer focused />}
+                {tab === 'Confession' && (
+                  <>
+                    <div className="page-title">
+                      <h1>Confession</h1>
+                    </div>
+                    <Confession />
+                  </>
+                )}
+                {tab === 'Logs' && <PrayerLogs />}
+              </>
+            )}
           </div>
         </main>
+        <nav className="prayer-tabs" aria-label="Prayer navigation">
+          {(['Prayer', 'Confession', 'Logs'] as const).map((name) => (
+            <button
+              key={name}
+              aria-current={!settings && tab === name ? 'page' : undefined}
+              onClick={() => navigate(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
         <footer className="prayer-footer">Prayer records stay on this device.</footer>
       </div>
     </div>
@@ -99,7 +133,7 @@ function PrayerSettings({ onBack }: { onBack: () => void }) {
           </Field>
           <Field
             label="Daily prayer goal (minutes)"
-            hint="A personal preference, without a score or streak."
+            hint="A personal preference. Streaks count days with logged prayer or a Rosary, regardless of minutes."
           >
             <input
               type="number"

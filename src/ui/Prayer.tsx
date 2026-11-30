@@ -12,19 +12,19 @@ import {
   secondsForDate,
 } from '../prayer/timer';
 import { observance, readingsUrl } from '../liturgy/service';
-import { localDate, displayDate } from '../tasks/dates';
+import { localDate } from '../tasks/dates';
 import { Monstrance } from './Monstrance';
+import { PrayerLog } from './PrayerLogs';
 import { Confession } from './Confession';
 import { PrayerFinish } from './PrayerFinish';
 import { setRosaryPrayed } from '../prayer/journal';
-export function Prayer({ onBack }: { onBack?: () => void }) {
+export function Prayer({ onBack, focused = false }: { onBack?: () => void; focused?: boolean }) {
   const { data, run, busy } = useSteward();
   const [now, setNow] = useState(Date.now());
   const [logging, setLogging] = useState(false);
   const [review, setReview] = useState<TimerState>();
   const [intention, setIntention] = useState<Intention | null | undefined>();
   const [archive, setArchive] = useState(false);
-  const [allHistory, setAllHistory] = useState(false);
   const [rosaryPending, setRosaryPending] = useState<boolean | null>(null);
   const timer = data.settings.timer;
   const elapsed = timer ? Math.floor(elapsedMs(timer, now) / 1000) : 0;
@@ -32,22 +32,6 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
   const today = localDate();
   const day = observance(today);
   const rosaryPrayed = data.prayer_events.some((e) => e.kind === 'rosary' && e.localDate === today);
-  const history = [
-    ...data.prayer_sessions.map((s) => ({
-      id: s.id,
-      date: s.localDate,
-      at: s.startedAt,
-      title: `${Math.round(s.durationSeconds / 60)} min`,
-      detail: s.manual ? 'Manually logged' : 'Prayer session',
-    })),
-    ...data.prayer_events.map((e) => ({
-      id: e.id,
-      date: e.localDate,
-      at: e.occurredAt,
-      title: e.kind === 'rosary' ? 'Rosary prayed' : 'Confession received',
-      detail: '',
-    })),
-  ].sort((a, b) => b.at.localeCompare(a.at));
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -58,6 +42,28 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
     const paused = pauseTimer(timer);
     if (await update({ ...data.settings, timer: paused })) setReview(paused);
   };
+  const rosaryControl = (
+    <label className="rosary-check">
+      <input
+        type="checkbox"
+        checked={rosaryPending ?? rosaryPrayed}
+        disabled={busy || rosaryPending !== null}
+        onChange={async (e) => {
+          const checked = e.currentTarget.checked;
+          setRosaryPending(checked);
+          try {
+            await run(
+              (r) => setRosaryPrayed(r, checked, today),
+              checked ? 'Rosary added to your log.' : 'Rosary removed from your log.',
+            );
+          } finally {
+            setRosaryPending(null);
+          }
+        }}
+      />
+      <span>Prayed a Rosary today</span>
+    </label>
+  );
   return (
     <>
       {onBack && (
@@ -72,7 +78,7 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
         <Monstrance size={29} />
       </div>
       <div className="prayer-layout">
-        <section className="timer-panel">
+        <section className="timer-panel" aria-label="Daily Prayer">
           <div className="timer-ring">
             <span className="eyebrow">DAILY PRAYER</span>
             <div
@@ -129,6 +135,7 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
           >
             Log prayer time
           </button>
+          {focused && rosaryControl}
           {timer && (
             <button
               className="text-button center small"
@@ -154,26 +161,7 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
           </Section>
         </div>
       </div>
-      <label className="rosary-check">
-        <input
-          type="checkbox"
-          checked={rosaryPending ?? rosaryPrayed}
-          disabled={busy || rosaryPending !== null}
-          onChange={async (e) => {
-            const checked = e.currentTarget.checked;
-            setRosaryPending(checked);
-            try {
-              await run(
-                (r) => setRosaryPrayed(r, checked, today),
-                checked ? 'Rosary added to your log.' : 'Rosary removed from your log.',
-              );
-            } finally {
-              setRosaryPending(null);
-            }
-          }}
-        />
-        <span>Prayed a Rosary today</span>
-      </label>
+      {!focused && rosaryControl}
       <Section
         title={archive ? 'Archived intentions' : 'Intentions'}
         aside={
@@ -224,24 +212,12 @@ export function Prayer({ onBack }: { onBack?: () => void }) {
           </p>
         )}
       </Section>
-      <Confession />
-      <Section title="Prayer log">
-        <div className="session-list prayer-journal">
-          {(allHistory ? history : history.slice(0, 10)).map((item) => (
-            <div key={item.id}>
-              <span>{displayDate(item.date)}</span>
-              <strong>{item.title}</strong>
-              {item.detail && <small>{item.detail}</small>}
-            </div>
-          ))}
-          {!history.length && <p className="muted">No prayer entries logged.</p>}
-        </div>
-        {history.length > 10 && (
-          <button className="text-button" onClick={() => setAllHistory(!allHistory)}>
-            {allHistory ? 'Show recent entries' : 'Show full log'}
-          </button>
-        )}
-      </Section>
+      {!focused && (
+        <>
+          <Confession />
+          <PrayerLog />
+        </>
+      )}
       {logging && <ManualLog onClose={() => setLogging(false)} />}
       {review && <PrayerFinish timer={review} onClose={() => setReview(undefined)} />}
       {intention !== undefined && (

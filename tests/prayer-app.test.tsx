@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-library/react';
 import { PrayerApp } from '../src/ui/PrayerApp';
 import { testRepo } from './helpers';
 import type { Repository } from '../src/storage/repository';
@@ -25,7 +25,20 @@ describe('online prayer app', () => {
     render(<PrayerApp />);
     await screen.findByRole('heading', { name: 'Prayer' }, { timeout: 5000 });
     expect(screen.queryByRole('button', { name: 'To Do' })).toBeNull();
-    expect(screen.queryByRole('navigation')).toBeNull();
+    const navigation = screen.getByRole('navigation', { name: 'Prayer navigation' });
+    expect(
+      within(navigation)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['Prayer', 'Confession', 'Logs']);
+    const daily = screen.getByRole('region', { name: 'Daily Prayer' });
+    expect(within(daily).getByRole('button', { name: 'Start prayer' })).toBeDefined();
+    expect(within(daily).getByRole('button', { name: 'Log prayer time' })).toBeDefined();
+    expect(within(daily).getByRole('checkbox', { name: 'Prayed a Rosary today' })).toBeDefined();
+    expect(screen.queryByRole('heading', { name: 'Confession' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Prayer log' })).toBeNull();
+    const liturgy = screen.getByRole('heading', { name: 'Today’s liturgy' });
+    expect(daily.compareDocumentPosition(liturgy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.queryByText('Preserved outside prayer')).toBeNull();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Prayed a Rosary today' }));
@@ -40,6 +53,31 @@ describe('online prayer app', () => {
     fireEvent.change(screen.getByLabelText('Intention'), { target: { value: 'For a friend' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save intention' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'Start prayer' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined());
+    const running = (await repository.getSettings()).timer;
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Confession' }));
+    expect(screen.getByRole('button', { name: /^View confession list/ })).toBeDefined();
+    expect(screen.queryByRole('checkbox', { name: 'Prayed a Rosary today' })).toBeNull();
+    fireEvent.change(screen.getByLabelText('Add to confession list'), {
+      target: { value: 'Fictional private item' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Add confession item' }));
+    await waitFor(async () => expect(await repository.list('confession_items')).toHaveLength(1));
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Logs' }));
+    expect(screen.getByRole('heading', { name: 'Logs' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'Prayer log' })).toBeDefined();
+    const stats = screen.getByRole('region', { name: 'Prayer consistency' });
+    expect(stats.textContent).toContain('Current streak1 day');
+    expect(screen.getByText('8 min')).toBeDefined();
+    expect(screen.getByText('Rosary prayed')).toBeDefined();
+    expect(screen.queryByText('Fictional private item')).toBeNull();
+    fireEvent.click(within(navigation).getByRole('button', { name: 'Prayer' }));
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined();
+    expect((await repository.getSettings()).timer).toEqual(running);
+    expect(
+      (screen.getByRole('checkbox', { name: 'Prayed a Rosary today' }) as HTMLInputElement).checked,
+    ).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Prayer settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Restore prayer from backup' }));
     expect(screen.getByText(/Only prayer history, intentions, Rosary/)).toBeDefined();
