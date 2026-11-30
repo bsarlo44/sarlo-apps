@@ -1,5 +1,11 @@
 # Current delivery and release gates
 
+## Approved Quick log layout — 2026-11-30
+
+The web Prayer screen now opens with the actual local date and inline minute logging. Rosary and Start timer share the secondary row; active timers retain pause/resume, discard and finish review. Liturgy uses a separate subtle panel with the verified observance, season and optional rank, plus a plain readings link. Intentions retain editing/archive/restore with quieter header actions. Logs retains consistency analytics and adds date-capable manual entry. Native retains the full prayer layout. No storage/schema or Site identity changes are involved.
+
+All 157 tests across 22 files, catalog validation and production/entry verification pass locally. New checks cover inline real-repository saving, duplicate submissions, failed-save input retention, whole-minute validation, earlier-date logging, and feast/weekday/unavailable catalog states. Actual iPhone rendering, safe areas and Home Screen interaction remain device checks; managed browser control is unavailable.
+
 ## Compact prayer and separate tabs — 2026-11-30
 
 The web app now has Prayer / Confession / Logs navigation. Daily Prayer uses a compact timer, retains Start/Pause/Resume/Finish and manual logging, and includes the Rosary checkbox before liturgy/intentions. Confession retains its existing confirmation and private-list clearing behavior on its own screen. Logs shows current/longest streaks, unique prayer days in rolling 7/30 day windows, logged minutes, and the existing journal ordered by saved local date. A day counts with positive saved prayer time or a Rosary, without a goal threshold. Current streaks may end yesterday until today is complete; future/deleted/zero-duration records and confession-only events do not inflate prayer consistency. Stats derive from existing records; no new schema, record regeneration or data reset is involved. Timer state survives tab changes.

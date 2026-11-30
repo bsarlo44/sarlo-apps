@@ -48,60 +48,6 @@
 .prayer-web .page-title {
   margin-bottom: 14px;
 }
-.prayer-web .prayer-layout {
-  margin: 12px 0 24px;
-  gap: 24px;
-  align-items: start;
-}
-.prayer-web .timer-panel {
-  padding: 14px 16px;
-}
-.prayer-web .timer-ring {
-  min-height: 0;
-  width: 100%;
-  height: auto;
-  padding: 0;
-  margin: 0 0 12px;
-  gap: 4px;
-}
-.prayer-web .timer-ring .eyebrow {
-  font-size: 0.875rem;
-}
-.prayer-web .timer-digits {
-  font-size: calc(40px * var(--text-scale));
-  line-height: 1.1;
-}
-.prayer-web .timer-ring p {
-  max-width: none;
-  margin: 0;
-  font-size: 0.875rem;
-}
-.prayer-web .timer-actions {
-  flex-wrap: wrap;
-}
-.prayer-web .timer-actions button {
-  min-height: 44px;
-}
-.prayer-web .timer-panel > .text-button {
-  min-height: 44px;
-  margin: 0 auto;
-}
-.prayer-web .timer-panel .rosary-check {
-  margin: 0;
-  padding: 10px 0;
-  min-height: 44px;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  background: none;
-  font-size: 1rem;
-}
-.prayer-web .timer-footnote {
-  margin: 4px auto 0;
-  max-width: none;
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
 .prayer-web .workspace {
   padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
@@ -164,5 +110,200 @@
 @media (min-width: 760px) {
   .prayer-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Approved Quick log screen; shared native styles remain untouched. */
+.prayer-home {
+  max-width: 520px;
+  margin: 0 auto;
+}
+.prayer-web .prayer-date {
+  font-size: calc(18px * var(--text-scale));
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+.quick-prayer {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.quick-prayer-summary,
+.prayer-liturgy-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.quick-prayer-summary h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.quick-prayer-summary > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.quick-prayer-form,
+.quick-prayer-timer-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.quick-prayer-field {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding-right: 12px;
+  min-width: 0;
+}
+.quick-prayer-field:focus-within {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.prayer-web .quick-prayer-field input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  font-size: 1rem;
+  padding: 0 12px;
+  appearance: textfield;
+}
+.quick-prayer-field input::-webkit-inner-spin-button,
+.quick-prayer-field input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.quick-prayer-field > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.quick-prayer-form > button,
+.quick-prayer-timer-actions > button {
+  min-height: 48px;
+  border-radius: 10px;
+  font-size: 1rem;
+  padding: 8px;
+}
+.quick-prayer-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 4px;
+}
+.prayer-web .quick-prayer .rosary-check {
+  margin: 0;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  min-height: 48px;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.prayer-web .quick-start {
+  min-height: 48px;
+  font-size: 0.875rem;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.quick-prayer-error {
+  margin: 10px 0 0;
+}
+.quick-prayer-timer {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.quick-prayer-clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.quick-prayer-clock > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.quick-prayer-clock strong {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.prayer-web .quick-discard {
+  margin: 4px auto 0;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.prayer-liturgy {
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--sidebar);
+}
+.prayer-liturgy-heading {
+  color: var(--muted);
+}
+.prayer-liturgy-heading h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.prayer-liturgy-heading > span {
+  font-size: 0.875rem;
+  text-align: right;
+}
+.prayer-liturgy h3 {
+  margin: 12px 0 6px;
+  font-size: calc(19px * var(--text-scale));
+  line-height: 1.35;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.prayer-readings {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.prayer-intentions {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.prayer-web .prayer-intentions .section-head {
+  align-items: center;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.prayer-web .prayer-intentions .section-head h2 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.prayer-intentions .inline-actions {
+  display: flex;
+  gap: 16px;
+}
+.prayer-web .prayer-intentions .text-button {
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+@media (max-width: 360px) {
+  .quick-prayer {
+    padding: 12px;
+  }
+  .quick-prayer-secondary {
+    flex-wrap: wrap;
   }
 }

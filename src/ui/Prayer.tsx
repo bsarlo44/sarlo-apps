@@ -3,17 +3,13 @@ import { Play, Pause, Check, Plus, BookOpen, ArrowLeft, Archive } from 'lucide-r
 import { useSteward } from './context';
 import { Section, Modal, Field, External } from './components';
 import { base, type Intention, type Settings, type TimerState } from '../storage/models';
-import {
-  startTimer,
-  pauseTimer,
-  resumeTimer,
-  elapsedMs,
-  manualSession,
-  secondsForDate,
-} from '../prayer/timer';
+import { startTimer, pauseTimer, resumeTimer, elapsedMs, secondsForDate } from '../prayer/timer';
 import { observance, readingsUrl } from '../liturgy/service';
-import { localDate } from '../tasks/dates';
+import { localDate, displayDate } from '../tasks/dates';
 import { Monstrance } from './Monstrance';
+import { QuickPrayer } from './QuickPrayer';
+import { PrayerLiturgy } from './PrayerLiturgy';
+import { ManualPrayerLog } from './ManualPrayerLog';
 import { PrayerLog } from './PrayerLogs';
 import { Confession } from './Confession';
 import { PrayerFinish } from './PrayerFinish';
@@ -46,6 +42,7 @@ export function Prayer({ onBack, focused = false }: { onBack?: () => void; focus
     <label className="rosary-check">
       <input
         type="checkbox"
+        aria-label="Prayed a Rosary today"
         checked={rosaryPending ?? rosaryPrayed}
         disabled={busy || rosaryPending !== null}
         onChange={async (e) => {
@@ -61,215 +58,198 @@ export function Prayer({ onBack, focused = false }: { onBack?: () => void; focus
           }
         }}
       />
-      <span>Prayed a Rosary today</span>
+      <span>
+        {focused ? (rosaryPrayed ? 'Rosary prayed' : 'Rosary today') : 'Prayed a Rosary today'}
+      </span>
     </label>
   );
   return (
-    <>
+    <div className={focused ? 'prayer-home' : undefined}>
       {onBack && (
         <button className="back-link" onClick={onBack}>
           <ArrowLeft size={16} /> To Do
         </button>
       )}
-      <div className="page-title">
-        <div>
-          <h1>Prayer</h1>
-        </div>
-        <Monstrance size={29} />
-      </div>
-      <div className="prayer-layout">
-        <section className="timer-panel" aria-label="Daily Prayer">
-          <div className="timer-ring">
-            <span className="eyebrow">DAILY PRAYER</span>
-            <div
-              className="timer-digits"
-              aria-label={`${Math.floor(elapsed / 60)} minutes ${elapsed % 60} seconds`}
-            >
-              {String(Math.floor(elapsed / 60)).padStart(2, '0')}
-              <span>:</span>
-              {String(elapsed % 60).padStart(2, '0')}
+      {focused ? (
+        <>
+          <h1 className="prayer-date">
+            <time dateTime={today}>
+              {displayDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}
+            </time>
+          </h1>
+          <QuickPrayer
+            rosary={rosaryControl}
+            elapsed={elapsed}
+            minutesToday={Math.floor(seconds / 60)}
+            onFinish={finish}
+          />
+          <PrayerLiturgy date={today} />
+        </>
+      ) : (
+        <>
+          <div className="page-title">
+            <div>
+              <h1>Prayer</h1>
             </div>
-            <p>
-              {timer
-                ? timer.startedAt === null
-                  ? 'Paused'
-                  : 'Timer running'
-                : `${Math.floor(seconds / 60)} minutes logged today`}
-            </p>
+            <Monstrance size={29} />
           </div>
-          <div className="timer-actions">
-            {!timer ? (
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() => void update({ ...data.settings, timer: startTimer() })}
-              >
-                <Play size={17} /> Start prayer
-              </button>
-            ) : (
-              <>
-                <button
-                  className="primary"
-                  disabled={busy}
-                  onClick={() =>
-                    void update({
-                      ...data.settings,
-                      timer: timer.startedAt === null ? resumeTimer(timer) : pauseTimer(timer),
-                    })
-                  }
+          <div className="prayer-layout">
+            <section className="timer-panel" aria-label="Daily Prayer">
+              <div className="timer-ring">
+                <span className="eyebrow">DAILY PRAYER</span>
+                <div
+                  className="timer-digits"
+                  aria-label={`${Math.floor(elapsed / 60)} minutes ${elapsed % 60} seconds`}
                 >
-                  {timer.startedAt === null ? <Play size={17} /> : <Pause size={17} />}{' '}
-                  {timer.startedAt === null ? 'Resume' : 'Pause'}
-                </button>
-                <button className="secondary" disabled={busy} onClick={() => void finish()}>
-                  <Check size={17} /> Finish
-                </button>
-              </>
-            )}
-          </div>
-          <button
-            className="text-button center"
-            onClick={() => {
-              setLogging(true);
-            }}
-          >
-            Log prayer time
-          </button>
-          {focused && rosaryControl}
-          {timer && (
-            <button
-              className="text-button center small"
-              onClick={() => void update({ ...data.settings, timer: null })}
-            >
-              Discard this session
-            </button>
-          )}
-          <p className="timer-footnote">Timer progress is saved when you lock or leave the app.</p>
-        </section>
-        <div>
-          <Section title="Today’s liturgy">
-            <div className="liturgy-card liturgy-compact">
-              <span className="season">{day?.season ?? 'Calendar unavailable'}</span>
-              <h3>{day?.title ?? 'Observance unavailable'}</h3>
-              <div className="mass-readings">
-                <External href={readingsUrl}>
-                  <BookOpen size={23} />
-                  Today’s Mass readings
-                </External>
+                  {String(Math.floor(elapsed / 60)).padStart(2, '0')}
+                  <span>:</span>
+                  {String(elapsed % 60).padStart(2, '0')}
+                </div>
+                <p>
+                  {timer
+                    ? timer.startedAt === null
+                      ? 'Paused'
+                      : 'Timer running'
+                    : `${Math.floor(seconds / 60)} minutes logged today`}
+                </p>
               </div>
-            </div>
-          </Section>
-        </div>
-      </div>
-      {!focused && rosaryControl}
-      <Section
-        title={archive ? 'Archived intentions' : 'Intentions'}
-        aside={
-          <div className="inline-actions">
-            <button className="text-button" onClick={() => setArchive(!archive)}>
-              <Archive size={16} />
-              {archive ? 'Active' : 'Archive'}
-            </button>
-            <button className="text-button" onClick={() => setIntention(null)}>
-              <Plus size={17} />
-              Intention
-            </button>
-          </div>
-        }
-      >
-        <ul className="intention-list">
-          {data.prayer_intentions
-            .filter((i) => i.status === (archive ? 'archived' : 'active'))
-            .map((i) => (
-              <li key={i.id}>
-                <button className="intention-line" onClick={() => setIntention(i)}>
-                  {i.title}
-                  {i.notes ? ` — ${i.notes.replace(/\s+/g, ' ').trim()}` : ''}
-                </button>
+              <div className="timer-actions">
+                {!timer ? (
+                  <button
+                    className="primary"
+                    disabled={busy}
+                    onClick={() => void update({ ...data.settings, timer: startTimer() })}
+                  >
+                    <Play size={17} /> Start prayer
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      className="primary"
+                      disabled={busy}
+                      onClick={() =>
+                        void update({
+                          ...data.settings,
+                          timer: timer.startedAt === null ? resumeTimer(timer) : pauseTimer(timer),
+                        })
+                      }
+                    >
+                      {timer.startedAt === null ? <Play size={17} /> : <Pause size={17} />}{' '}
+                      {timer.startedAt === null ? 'Resume' : 'Pause'}
+                    </button>
+                    <button className="secondary" disabled={busy} onClick={() => void finish()}>
+                      <Check size={17} /> Finish
+                    </button>
+                  </>
+                )}
+              </div>
+              <button
+                className="text-button center"
+                onClick={() => {
+                  setLogging(true);
+                }}
+              >
+                Log prayer time
+              </button>
+              {focused && rosaryControl}
+              {timer && (
                 <button
-                  className="icon-button"
-                  disabled={busy}
-                  aria-label={`${archive ? 'Restore' : 'Archive'} intention ${i.title}`}
-                  onClick={() =>
-                    void run((r) =>
-                      r.save('prayer_intentions', {
-                        ...i,
-                        status: archive ? 'active' : 'archived',
-                        answeredAt: archive ? null : new Date().toISOString(),
-                        revision: i.revision + 1,
-                      }),
-                    )
-                  }
+                  className="text-button center small"
+                  onClick={() => void update({ ...data.settings, timer: null })}
                 >
-                  <Archive size={17} />
+                  Discard this session
                 </button>
-              </li>
-            ))}
-        </ul>
-        {!data.prayer_intentions.some((i) => i.status === (archive ? 'archived' : 'active')) && (
-          <p className="small muted">
-            {archive ? 'No archived intentions.' : 'No intentions added.'}
-          </p>
-        )}
-      </Section>
+              )}
+              <p className="timer-footnote">
+                Timer progress is saved when you lock or leave the app.
+              </p>
+            </section>
+            <div>
+              <Section title="Today’s liturgy">
+                <div className="liturgy-card liturgy-compact">
+                  <span className="season">{day?.season ?? 'Calendar unavailable'}</span>
+                  <h3>{day?.title ?? 'Observance unavailable'}</h3>
+                  <div className="mass-readings">
+                    <External href={readingsUrl}>
+                      <BookOpen size={23} />
+                      Today’s Mass readings
+                    </External>
+                  </div>
+                </div>
+              </Section>
+            </div>
+          </div>
+        </>
+      )}
+      {!focused && rosaryControl}
+      <section className={focused ? 'prayer-intentions' : undefined}>
+        <Section
+          title={archive ? 'Archived intentions' : 'Intentions'}
+          aside={
+            <div className="inline-actions">
+              <button className="text-button" onClick={() => setArchive(!archive)}>
+                {!focused && <Archive size={16} />}
+                {archive ? 'Active' : 'Archive'}
+              </button>
+              <button
+                className="text-button"
+                aria-label={focused ? 'Add intention' : undefined}
+                onClick={() => setIntention(null)}
+              >
+                <Plus size={17} />
+                {focused ? 'Add' : 'Intention'}
+              </button>
+            </div>
+          }
+        >
+          <ul className="intention-list">
+            {data.prayer_intentions
+              .filter((i) => i.status === (archive ? 'archived' : 'active'))
+              .map((i) => (
+                <li key={i.id}>
+                  <button className="intention-line" onClick={() => setIntention(i)}>
+                    {i.title}
+                    {i.notes ? ` — ${i.notes.replace(/\s+/g, ' ').trim()}` : ''}
+                  </button>
+                  <button
+                    className="icon-button"
+                    disabled={busy}
+                    aria-label={`${archive ? 'Restore' : 'Archive'} intention ${i.title}`}
+                    onClick={() =>
+                      void run((r) =>
+                        r.save('prayer_intentions', {
+                          ...i,
+                          status: archive ? 'active' : 'archived',
+                          answeredAt: archive ? null : new Date().toISOString(),
+                          revision: i.revision + 1,
+                        }),
+                      )
+                    }
+                  >
+                    <Archive size={17} />
+                  </button>
+                </li>
+              ))}
+          </ul>
+          {!data.prayer_intentions.some((i) => i.status === (archive ? 'archived' : 'active')) && (
+            <p className="small muted">
+              {archive ? 'No archived intentions.' : 'No intentions added.'}
+            </p>
+          )}
+        </Section>
+      </section>
       {!focused && (
         <>
           <Confession />
           <PrayerLog />
         </>
       )}
-      {logging && <ManualLog onClose={() => setLogging(false)} />}
+      {logging && <ManualPrayerLog onClose={() => setLogging(false)} />}
       {review && <PrayerFinish timer={review} onClose={() => setReview(undefined)} />}
       {intention !== undefined && (
         <IntentionForm intention={intention} onClose={() => setIntention(undefined)} />
       )}
-    </>
-  );
-}
-function ManualLog({ onClose }: { onClose: () => void }) {
-  const { run, busy } = useSteward();
-  const [minutes, setMinutes] = useState('');
-  const [date, setDate] = useState(localDate());
-  return (
-    <Modal title="Log prayer time" onClose={onClose}>
-      <form
-        className="stack"
-        onSubmit={async (e) => {
-          e.preventDefault();
-          if (
-            await run(async (r) => {
-              const s = manualSession(Number(minutes), date);
-              await r.db.batch([r.put('prayer_sessions', s)]);
-            }, 'Prayer time saved.')
-          )
-            onClose();
-        }}
-      >
-        <Field label="Minutes">
-          <input
-            autoFocus
-            type="number"
-            min="1"
-            max="720"
-            value={minutes}
-            onChange={(e) => setMinutes(e.target.value)}
-            required
-          />
-        </Field>
-        <Field label="Date">
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-            max={localDate()}
-            required
-          />
-        </Field>
-        <button className="primary" disabled={busy}>
-          Save prayer time
-        </button>
-      </form>
-    </Modal>
+    </div>
   );
 }
 function IntentionForm({

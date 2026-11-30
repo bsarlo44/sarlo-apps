@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ManualPrayerLog } from './ManualPrayerLog';
 import { useSteward } from './context';
 import { Section } from './components';
 import { displayDate, localDate } from '../tasks/dates';
@@ -6,6 +7,7 @@ import { prayerAnalytics } from '../prayer/analytics';
 export function PrayerLogs() {
   const { data } = useSteward();
   const [today, setToday] = useState(localDate());
+  const [logging, setLogging] = useState(false);
   useEffect(() => {
     const refresh = () => setToday(localDate());
     const timer = setInterval(refresh, 1000);
@@ -20,6 +22,9 @@ export function PrayerLogs() {
     <>
       <div className="page-title">
         <h1>Logs</h1>
+        <button className="text-button" onClick={() => setLogging(true)}>
+          Log prayer time
+        </button>
       </div>
       <section aria-label="Prayer consistency" className="prayer-stats">
         <div>
@@ -57,6 +62,7 @@ export function PrayerLogs() {
       </p>
       <p className="small muted">{stats.minutes30} minutes logged in the last 30 days.</p>
       <PrayerLog />
+      {logging && <ManualPrayerLog onClose={() => setLogging(false)} />}
     </>
   );
 }

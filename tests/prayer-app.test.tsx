@@ -4,6 +4,7 @@ import { render, screen, fireEvent, waitFor, cleanup, within } from '@testing-li
 import { PrayerApp } from '../src/ui/PrayerApp';
 import { testRepo } from './helpers';
 import type { Repository } from '../src/storage/repository';
+import { localDate } from '../src/tasks/dates';
 import { newTask } from '../src/tasks/service';
 let repository: Repository;
 vi.mock('../src/storage/database', () => ({
@@ -23,7 +24,9 @@ describe('online prayer app', () => {
     const task = newTask('Preserved outside prayer');
     await repository.save('tasks', task);
     render(<PrayerApp />);
-    await screen.findByRole('heading', { name: 'Prayer' }, { timeout: 5000 });
+    await screen.findByRole('region', { name: 'Daily Prayer' }, { timeout: 5000 });
+    expect(screen.queryByRole('heading', { name: 'Prayer' })).toBeNull();
+    expect(document.querySelector('time')?.getAttribute('datetime')).toBe(localDate());
     expect(screen.queryByRole('button', { name: 'To Do' })).toBeNull();
     const navigation = screen.getByRole('navigation', { name: 'Prayer navigation' });
     expect(
@@ -32,28 +35,30 @@ describe('online prayer app', () => {
         .map((b) => b.textContent),
     ).toEqual(['Prayer', 'Confession', 'Logs']);
     const daily = screen.getByRole('region', { name: 'Daily Prayer' });
-    expect(within(daily).getByRole('button', { name: 'Start prayer' })).toBeDefined();
-    expect(within(daily).getByRole('button', { name: 'Log prayer time' })).toBeDefined();
+    expect(within(daily).getByRole('button', { name: 'Start timer' })).toBeDefined();
+    expect(within(daily).getByRole('button', { name: 'Log prayer' })).toBeDefined();
     expect(within(daily).getByRole('checkbox', { name: 'Prayed a Rosary today' })).toBeDefined();
     expect(screen.queryByRole('heading', { name: 'Confession' })).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Prayer log' })).toBeNull();
-    const liturgy = screen.getByRole('heading', { name: 'Today’s liturgy' });
+    const liturgy = screen.getByRole('heading', { name: 'Liturgy' });
     expect(daily.compareDocumentPosition(liturgy) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.queryByText('Preserved outside prayer')).toBeNull();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Prayed a Rosary today' }));
     await waitFor(async () => expect(await repository.list('prayer_events')).toHaveLength(1));
-    fireEvent.click(screen.getByRole('button', { name: 'Log prayer time' }));
-    fireEvent.change(screen.getByLabelText('Minutes'), { target: { value: '8' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save prayer time' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    fireEvent.change(screen.getByLabelText('Minutes prayed'), { target: { value: '8' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Log prayer' }));
+    await waitFor(async () => expect(await repository.list('prayer_sessions')).toHaveLength(1));
+    await waitFor(() =>
+      expect((screen.getByLabelText('Minutes prayed') as HTMLInputElement).value).toBe(''),
+    );
     expect((await repository.list('prayer_sessions'))[0].durationSeconds).toBe(480);
-    fireEvent.click(screen.getByRole('button', { name: 'Intention' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add intention' }));
     expect(screen.queryByLabelText('For someone')).toBeNull();
     fireEvent.change(screen.getByLabelText('Intention'), { target: { value: 'For a friend' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save intention' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    fireEvent.click(screen.getByRole('button', { name: 'Start prayer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start timer' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined());
     const running = (await repository.getSettings()).timer;
     fireEvent.click(within(navigation).getByRole('button', { name: 'Confession' }));
@@ -71,6 +76,16 @@ describe('online prayer app', () => {
     expect(stats.textContent).toContain('Current streak1 day');
     expect(screen.getByText('8 min')).toBeDefined();
     expect(screen.getByText('Rosary prayed')).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Log prayer time' }));
+    fireEvent.change(screen.getByLabelText('Minutes'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-01-01' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save prayer time' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(
+      (await repository.list('prayer_sessions')).some(
+        (s) => s.localDate === '2026-01-01' && s.durationSeconds === 300,
+      ),
+    ).toBe(true);
     expect(screen.queryByText('Fictional private item')).toBeNull();
     fireEvent.click(within(navigation).getByRole('button', { name: 'Prayer' }));
     expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined();
