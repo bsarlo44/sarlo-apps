@@ -62,6 +62,8 @@ describe('online prayer app', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Pause' })).toBeDefined());
     const running = (await repository.getSettings()).timer;
     fireEvent.click(within(navigation).getByRole('button', { name: 'Confession' }));
+    expect(screen.getAllByRole('heading', { name: 'Confession' })).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'Confession', level: 1 })).toBeDefined();
     expect(screen.getByRole('button', { name: /^View confession list/ })).toBeDefined();
     expect(screen.queryByRole('checkbox', { name: 'Prayed a Rosary today' })).toBeNull();
     fireEvent.change(screen.getByLabelText('Add to confession list'), {
@@ -74,6 +76,10 @@ describe('online prayer app', () => {
     expect(screen.getByRole('heading', { name: 'Prayer log' })).toBeDefined();
     const stats = screen.getByRole('region', { name: 'Prayer consistency' });
     expect(stats.textContent).toContain('Current streak1 day');
+    const rosaryStats = screen.getByRole('region', { name: 'Rosary consistency' });
+    expect(rosaryStats.textContent).toContain('Last 7 days1');
+    expect(rosaryStats.textContent).toContain('Last 30 days1');
+    expect(rosaryStats.textContent).toContain('All time1');
     expect(screen.getByText('8 min')).toBeDefined();
     expect(screen.getByText('Rosary prayed')).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Log prayer time' }));

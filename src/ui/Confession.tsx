@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus, Trash2, ChevronRight } from 'lucide-react';
 import { useSteward } from './context';
-import { Section, Modal } from './components';
+import { Modal } from './components';
 import {
   addConfessionItem,
   removeConfessionItem,
@@ -11,7 +11,7 @@ import {
 } from '../prayer/journal';
 import { displayDate } from '../tasks/dates';
 
-export function Confession() {
+export function Confession({ standalone = false }: { standalone?: boolean }) {
   const { data, run, busy } = useSteward();
   const [entry, setEntry] = useState('');
   const [open, setOpen] = useState(false);
@@ -56,7 +56,10 @@ export function Confession() {
     </form>
   );
   return (
-    <Section title="Confession">
+    <section className="section">
+      <div className={standalone ? 'page-title' : 'section-head'}>
+        {standalone ? <h1>Confession</h1> : <h2>Confession</h2>}
+      </div>
       <div className="confession-panel">
         <p className="confession-elapsed">{summary}</p>
         {!open && form}
@@ -140,6 +143,6 @@ export function Confession() {
           )}
         </Modal>
       )}
-    </Section>
+    </section>
   );
 }

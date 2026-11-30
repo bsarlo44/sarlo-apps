@@ -105,4 +105,34 @@ describe('prayer consistency from persisted local dates', () => {
     events[3].deletedAt = '2026-11-30T13:00:00Z';
     expect(prayerAnalytics([], events, '2026-11-30')).toMatchObject({ current: 1, longest: 3 });
   });
+  it('counts unique Rosary dates in inclusive windows and removes unchecked dates', () => {
+    const events = [
+      event('2026-10-31'),
+      event('2026-11-01'),
+      event('2026-11-23'),
+      event('2026-11-24'),
+      event('2026-11-30'),
+      event('2026-11-30'),
+      event('2026-12-01'),
+      event('invalid'),
+      event('2026-11-29', 'confession'),
+      { ...event('2026-11-28'), deletedAt: '2026-11-30T13:00:00Z' },
+    ];
+    expect(prayerAnalytics([session('2026-11-29')], events, '2026-11-30')).toMatchObject({
+      rosaries7: 2,
+      rosaries30: 4,
+      rosariesTotal: 5,
+    });
+    events[3].deletedAt = '2026-11-30T13:00:00Z';
+    expect(prayerAnalytics([], events, '2026-11-30')).toMatchObject({
+      rosaries7: 1,
+      rosaries30: 3,
+      rosariesTotal: 4,
+    });
+    expect(prayerAnalytics([], [], '2026-11-30')).toMatchObject({
+      rosaries7: 0,
+      rosaries30: 0,
+      rosariesTotal: 0,
+    });
+  });
 });

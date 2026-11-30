@@ -1,5 +1,11 @@
 # Current delivery and release gates
 
+## Confession heading and Rosary analytics — 2026-11-30
+
+The standalone Confession tab uses one page heading. Logs includes checked Rosary days in the last 7 days, last 30 days and all time, deduplicated by saved local date. Deleted, invalid, future and confession-only records are excluded; unchecking updates totals. Existing prayer streaks and minutes remain available. No schema or record changes. The existing Site is public at the user’s request; public access does not confirm hosting entitlement after a Free downgrade.
+
+All 158 tests across 22 files, catalog validation and production/entry checks pass locally. Checks include one Confession heading, Rosary cards against saved records, inclusive date windows, duplicate exclusion, empty totals and unchecking. Actual iPhone layout remains unverified.
+
 ## Approved Quick log layout — 2026-11-30
 
 The web Prayer screen now opens with the actual local date and inline minute logging. Rosary and Start timer share the secondary row; active timers retain pause/resume, discard and finish review. Liturgy uses a separate subtle panel with the verified observance, season and optional rank, plus a plain readings link. Intentions retain editing/archive/restore with quieter header actions. Logs retains consistency analytics and adds date-capable manual entry. Native retains the full prayer layout. No storage/schema or Site identity changes are involved.

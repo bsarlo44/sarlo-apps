@@ -64,14 +64,7 @@ function PrayerShell() {
             ) : (
               <>
                 {tab === 'Prayer' && <Prayer focused />}
-                {tab === 'Confession' && (
-                  <>
-                    <div className="page-title">
-                      <h1>Confession</h1>
-                    </div>
-                    <Confession />
-                  </>
-                )}
+                {tab === 'Confession' && <Confession standalone />}
                 {tab === 'Logs' && <PrayerLogs />}
               </>
             )}

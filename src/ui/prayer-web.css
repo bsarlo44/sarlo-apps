@@ -307,3 +307,9 @@
     flex-wrap: wrap;
   }
 }
+
+@media (min-width: 420px) {
+  .rosary-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -61,6 +61,25 @@ export function PrayerLogs() {
           : 'Today is still open until midnight.'}
       </p>
       <p className="small muted">{stats.minutes30} minutes logged in the last 30 days.</p>
+      <Section title="Rosaries">
+        <section aria-label="Rosary consistency" className="prayer-stats rosary-stats">
+          <div>
+            <span>Last 7 days</span>
+            <strong>{stats.rosaries7}</strong>
+          </div>
+          <div>
+            <span>Last 30 days</span>
+            <strong>{stats.rosaries30}</strong>
+          </div>
+          <div>
+            <span>All time</span>
+            <strong>{stats.rosariesTotal}</strong>
+          </div>
+        </section>
+        <p className="prayer-stats-note">
+          Each checked Rosary day counts once. Unchecking a day removes it from these totals.
+        </p>
+      </Section>
       <PrayerLog />
       {logging && <ManualPrayerLog onClose={() => setLogging(false)} />}
     </>
