@@ -1,6 +1,6 @@
 # Steward development instructions
 
-This private repository contains the Steward Prayer online app and the preserved legacy native project at its root. Read README.md, docs/SPECIFICATION.md and docs/STATUS.md before significant work. Preserve the local-first privacy model: no backend, analytics, cloud database, remote AI, or personal-data uploads. Household labels do not enable synchronization.
+This public repository contains the Steward Prayer online app and the preserved legacy native project at its root. Read README.md, docs/SPECIFICATION.md and docs/STATUS.md before significant work. Preserve the local-first privacy model: no backend, analytics, cloud database, remote AI, or personal-data uploads. Household labels do not enable synchronization.
 
 - React + TypeScript + Vite + Capacitor 8; minimum iOS 17. Node 22+ (24 recommended).
 - Set up with `npm ci` or `bash scripts/cloud-setup.sh`.

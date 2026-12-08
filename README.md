@@ -21,7 +21,7 @@ Keep the original Steward app installed until you have exported an encrypted `.s
 
 ## Development
 
-The canonical source is the private [bsarlo44/sarlo-apps](https://github.com/bsarlo44/sarlo-apps) repository, branch `main`.
+The canonical source is the public [bsarlo44/sarlo-apps](https://github.com/bsarlo44/sarlo-apps) repository, branch `main`.
 
 ```sh
 npm ci --cache .npm-cache
@@ -37,4 +37,4 @@ Merging to `main` publishes both apps through `.github/workflows/pages.yml`; no 
 
 The prior full stewardship app remains in source and Git history for recovery and future reference; no records or migrations were deleted. `npm run build:native`, `npm run ios:sync` and `npm run ios:open` retain the full native target, including Apple Calendar/notifications/document extraction. Those commands are unnecessary for the new prayer website. Existing device data is not changed by publishing a website.
 
-See [iOS recovery](docs/IOS.md), [privacy](docs/PRIVACY.md), [backups](docs/BACKUP.md), [liturgical provenance](docs/LITURGY.md) and [status/limits](docs/STATUS.md). Only verified U.S. 2026 liturgical data is bundled; later years honestly show unavailable until separately verified. Original source is private; no open-source license has been selected.
+See [iOS recovery](docs/IOS.md), [privacy](docs/PRIVACY.md), [backups](docs/BACKUP.md), [liturgical provenance](docs/LITURGY.md) and [status/limits](docs/STATUS.md). Only verified U.S. 2026 liturgical data is bundled; later years honestly show unavailable until separately verified. No open-source license has been selected, so all rights are reserved.

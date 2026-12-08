@@ -20,7 +20,7 @@ Do not run `npm install` from the repository root for BSLifts, and never publish
 
 The app uses relative paths and a service worker scoped to its own folder, so it runs from any sub-path or domain root, installs to the Home Screen and starts offline.
 
-GitHub Pages sites are reachable by anyone with the link, even when the repository is private, and Pages for a private repository needs a paid GitHub plan. Training data is never in the repository or the site. It stays in each browser's storage.
+The repository and the published sites are public. Training data is never in the repository or the site; it stays in each browser's storage. Never commit backups, exports or personal records.
 
 ## Moving your data (browser storage does not cross origins)
 

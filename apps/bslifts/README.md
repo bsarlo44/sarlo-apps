@@ -1,6 +1,6 @@
 # BSLifts
 
-BSLifts is the local-first 5/3/1 training web app. Its complete source now lives at `apps/bslifts` in the private `bsarlo44/sarlo-apps` repository, alongside Steward. Workout records stay in browser storage; do not commit JSON backups, CSV exports, device databases, or credentials.
+BSLifts is the local-first 5/3/1 training web app. Its complete source now lives at `apps/bslifts` in the public `bsarlo44/sarlo-apps` repository, alongside Steward. Workout records stay in browser storage; do not commit JSON backups, CSV exports, device databases, or credentials.
 
 ## Development
 
