@@ -1,0 +1,1 @@
+import{readFileSync,writeFileSync}from'node:fs';import{createHash}from'node:crypto';const hash=createHash('sha256').update(readFileSync('dist/index.html')).digest('hex').slice(0,12);const sw=readFileSync('dist/sw.js','utf8').replace('bslifts-v1',`bslifts-${hash}`);writeFileSync('dist/sw.js',sw);

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BSLifts · Icon options</title><style>
+:root{color-scheme:dark;--foreground:#eaf0e4}*{box-sizing:border-box}body{margin:0;background:#0b100d;color:#eaf0e4;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:32px 20px}main{max-width:1080px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}h1{font-size:26px;font-weight:500;margin:0 0 8px}header p{margin:0;color:#aab8a4}header button{font:inherit;padding:12px 18px;border:1px solid #546b45;border-radius:9px;background:#c4e69a;color:#182311;min-height:46px;cursor:pointer}.text-small{font-size:12px}.viz-carousel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.viz-carousel>section{min-width:0}#bslifts-icon-options .concept-head{padding-right:0}#bslifts-icon-options .art-row{gap:25px}#bslifts-icon-options .hero{width:170px}#bslifts-icon-options .size-stack{min-width:100px}#bslifts-icon-options .size-row{gap:10px}#bslifts-icon-options .concept-footer>span{font-size:12px}#bslifts-icon-options .choose{cursor:pointer}#bslifts-icon-options .icon-stage.selected{outline:2px solid #c4e69a;outline-offset:3px}#bslifts-icon-options .selection{margin-top:22px;min-height:24px}.choose:focus-visible,header button:focus-visible{outline:3px solid #c4e69a;outline-offset:4px}@media(max-width:850px){.viz-carousel{grid-template-columns:1fr}#bslifts-icon-options .hero{width:190px}#bslifts-icon-options .art-row{gap:38px}}@media(max-width:520px){body{padding:22px 14px}#bslifts-icon-options .hero{width:165px}#bslifts-icon-options .art-row{gap:20px}header button{width:100%}}</style></head><body><main><header><div><h1>BSLifts · Icon options</h1><p>Six designs, with Home Screen size previews.</p></div><button type="button" id="download-html">Download HTML</button></header><style>
+#bslifts-icon-options .icon-stage{--brand-accent:#c4e69a;--corner:25%;background:#151916;color:#edf0e8;border-radius:18px;padding:26px;min-height:380px;display:flex;flex-direction:column;gap:22px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-sizing:border-box}
+#bslifts-icon-options .concept-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-right:70px}
+#bslifts-icon-options .concept-head h3{font-weight:500;color:#edf0e8;margin:0}
+#bslifts-icon-options .concept-head span{color:#a8b2a5}
+#bslifts-icon-options .art-row{display:flex;align-items:center;justify-content:center;gap:48px;flex:1;padding:6px 0}
+#bslifts-icon-options .hero{width:190px;flex-shrink:0}
+#bslifts-icon-options .icon{width:100%;aspect-ratio:1;position:relative;isolation:isolate;border-radius:var(--corner);overflow:hidden;box-sizing:border-box;container-type:inline-size}
+#bslifts-icon-options .carbon{background:linear-gradient(145deg,#3b423d 0%,#1c221e 46%,#101410 100%);box-shadow:inset 0 0 0 1px #ffffff1c,inset 0 2px 2px #ffffff16,0 18px 35px #0005}
+#bslifts-icon-options .carbon:after{content:'';position:absolute;inset:4%;border-radius:calc(var(--corner) - 3%);border:1px solid #ffffff07;pointer-events:none}
+#bslifts-icon-options .dumbbell{position:absolute;inset:25% 18%;transform:rotate(-32deg)}
+#bslifts-icon-options .shaft{position:absolute;left:10%;right:10%;top:44%;height:12%;background:linear-gradient(#fffef4,#c9d0c1 48%,#9ca792);border-radius:3cqw}
+#bslifts-icon-options .plate{position:absolute;top:10%;height:80%;width:15%;border-radius:3cqw;background:linear-gradient(110deg,#f2f4e9,#b1bca7);box-shadow:inset 1px 1px 0 #ffffff80,1px 2px 2px #0004}
+#bslifts-icon-options .plate.left{left:20%}#bslifts-icon-options .plate.right{right:20%}
+#bslifts-icon-options .plate.outer{top:25%;height:50%;width:11%;border-radius:2.2cqw}#bslifts-icon-options .plate.left.outer{left:6%}#bslifts-icon-options .plate.right.outer{right:6%}
+#bslifts-icon-options .collar{position:absolute;top:38%;height:24%;width:7%;border-radius:1.2cqw;background:#939f87}#bslifts-icon-options .collar.left{left:0}#bslifts-icon-options .collar.right{right:0}
+#bslifts-icon-options .accent-dot{position:absolute;bottom:15%;right:16%;width:5%;aspect-ratio:1;background:var(--brand-accent);border-radius:50%;box-shadow:0 0 12px #c4e69a20}
+#bslifts-icon-options .lime{background:linear-gradient(145deg,#e4f4c9 0%,var(--brand-accent) 58%,#a7c57e 100%);box-shadow:inset 0 1px 1px #fff9,0 15px 28px #0004}
+#bslifts-icon-options .lime .dumbbell{inset:23% 16%;transform:rotate(0)}
+#bslifts-icon-options .lime .plate,#bslifts-icon-options .lime .shaft,#bslifts-icon-options .lime .collar{background:#192418;box-shadow:none}
+#bslifts-icon-options .lime .shaft{height:11%;top:44.5%}#bslifts-icon-options .lime .plate{width:13%;border-radius:2cqw}#bslifts-icon-options .lime .plate.left{left:22%}#bslifts-icon-options .lime .plate.right{right:22%}#bslifts-icon-options .lime .plate.outer{width:10%;border-radius:1.7cqw}#bslifts-icon-options .lime .plate.left.outer{left:9%}#bslifts-icon-options .lime .plate.right.outer{right:9%}#bslifts-icon-options .lime .collar{width:6%}
+#bslifts-icon-options .alloy{background:linear-gradient(135deg,#303a35,#121916 70%);box-shadow:inset 0 0 0 1px #ffffff17,0 18px 32px #0005}
+#bslifts-icon-options .weight-disc{position:absolute;inset:18%;border-radius:50%;background:conic-gradient(from 35deg,#738174,#d3d9cc 7%,#515e53 20%,#a6b1a0 43%,#e0e5d8 48%,#526052 61%,#c5cdbb 78%,#738174);box-shadow:0 5px 10px #0005,inset 0 0 0 1px #d5dfc655}
+#bslifts-icon-options .weight-disc:before{content:'';position:absolute;inset:8%;border-radius:50%;background:linear-gradient(130deg,#364539,#1b281f);box-shadow:inset 0 1px 3px #0009,0 0 0 1px #cdd8be60}
+#bslifts-icon-options .weight-disc:after{content:'';position:absolute;inset:37%;border-radius:50%;background:#111811;box-shadow:0 0 0 1.6cqw var(--brand-accent),inset 0 3px 4px #0009}
+#bslifts-icon-options .disc-line{position:absolute;inset:30%;border:1px solid #d0ddc92b;border-radius:50%}
+#bslifts-icon-options .monogram{background:linear-gradient(140deg,#f1f1e7,#d8dfcd);color:#1c271e;box-shadow:inset 0 0 0 1px #fff7,0 18px 30px #0005}
+#bslifts-icon-options .letters{position:absolute;inset:15% 10% 23%;display:flex;align-items:center;justify-content:center;font-size:51cqw;font-weight:500;letter-spacing:-5.5cqw;transform:scaleX(.92);padding-right:3cqw;font-family:'Arial Black',Arial,sans-serif}
+#bslifts-icon-options .monogram .underbar{position:absolute;left:23%;right:23%;height:4%;bottom:24%;background:#1c271e;border-radius:2cqw}
+#bslifts-icon-options .monogram .underbar:before,#bslifts-icon-options .monogram .underbar:after{content:'';position:absolute;bottom:-70%;height:240%;width:8%;background:inherit;border-radius:1cqw}
+#bslifts-icon-options .monogram .underbar:before{left:0}#bslifts-icon-options .monogram .underbar:after{right:0}
+#bslifts-icon-options .liftmark{background:linear-gradient(140deg,#233123,#101810);box-shadow:inset 0 0 0 1px #c4e69a28,0 18px 30px #0005}
+#bslifts-icon-options .liftmark .letters{inset:20% 11% 26%;color:var(--brand-accent);font-size:43cqw;letter-spacing:-4.5cqw;transform:skew(-9deg) scaleX(.94)}
+#bslifts-icon-options .liftline{position:absolute;left:24%;bottom:23%;width:52%;height:3.5%;background:var(--brand-accent);border-radius:1cqw;transform:skew(-9deg)}
+#bslifts-icon-options .liftline:after{content:'';position:absolute;right:-1%;bottom:-12%;width:26%;height:500%;background:var(--brand-accent);clip-path:polygon(0 75%,58% 75%,58% 0,100% 0,100% 100%,0 100%)}
+#bslifts-icon-options .bell{background:linear-gradient(145deg,#d9ded2,#b0bda6);box-shadow:inset 0 1px 1px #fff8,0 18px 28px #0005}
+#bslifts-icon-options .handle{position:absolute;left:33%;top:20%;width:34%;height:33%;border:5cqw solid #233023;border-radius:40%;box-sizing:border-box}
+#bslifts-icon-options .bellbody{position:absolute;left:27%;right:27%;top:42%;bottom:22%;background:linear-gradient(120deg,#364536,#162318);border-radius:35% 35% 36% 36%;box-shadow:inset 1px 1px 0 #5a6c5140}
+#bslifts-icon-options .bellbody:after{content:'';position:absolute;left:45%;top:25%;height:42%;width:10%;background:#c4d2b2;border-radius:2cqw;transform:rotate(20deg)}
+#bslifts-icon-options .size-stack{display:flex;flex-direction:column;gap:23px;min-width:130px}
+#bslifts-icon-options .size-row{display:flex;align-items:center;gap:17px;color:#bdc6b7}
+#bslifts-icon-options .size64{width:64px;flex-shrink:0}#bslifts-icon-options .size40{width:40px;flex-shrink:0}
+#bslifts-icon-options .size-row .icon{box-shadow:0 5px 10px #0003}
+#bslifts-icon-options .size-label{display:flex;flex-direction:column;gap:5px}
+#bslifts-icon-options .size-label span{color:#a3ae9d}
+#bslifts-icon-options .concept-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#aeb9a6}
+#bslifts-icon-options .choose{background:#dce8ce;color:#1d2919;border:0;border-radius:9px;padding:11px 18px;font:inherit;font-weight:500;min-height:44px}
+#bslifts-icon-options .selection{margin-top:14px;min-height:1em;color:var(--foreground)}
+@media(max-width:520px){#bslifts-icon-options .art-row{flex-direction:column;gap:20px}#bslifts-icon-options .hero{width:165px}#bslifts-icon-options .size-stack{flex-direction:row;flex-wrap:wrap;justify-content:center;min-width:0;gap:18px}#bslifts-icon-options .size-row{gap:9px}#bslifts-icon-options .icon-stage{min-height:440px}#bslifts-icon-options .icon-stage{padding:20px 16px;min-height:440px}#bslifts-icon-options .art-row{gap:25px;flex-direction:column}#bslifts-icon-options .hero{width:174px}#bslifts-icon-options .size-stack{flex-direction:row;gap:24px;min-width:0}#bslifts-icon-options .size-row{gap:8px}#bslifts-icon-options .size-label{gap:3px}#bslifts-icon-options .concept-head{padding-right:75px}#bslifts-icon-options .concept-footer{gap:12px}}
+</style>
+<div id="bslifts-icon-options">
+<div class="viz-carousel viz-dotted-background" aria-label="BSLifts icon options">
+<section data-variant="Carbon" aria-label="Carbon icon concept">
+<div class="icon-stage" data-concept="Carbon"><div class="concept-head"><h3>Carbon</h3><span class="text-small">Sculpted dumbbell</span></div><div class="art-row"><div class="hero"><div class="icon carbon" role="img" aria-label="Graphite app icon with a diagonal satin-metal dumbbell and a small lime accent"><div class="dumbbell"><span class="shaft"></span><span class="plate left"></span><span class="plate right"></span><span class="plate left outer"></span><span class="plate right outer"></span><span class="collar left"></span><span class="collar right"></span></div><span class="accent-dot"></span></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Graphite · satin silver · lime</span><button class="choose" type="button">Choose Carbon</button></div></div>
+</section>
+<section data-variant="Signal" aria-label="Signal icon concept">
+<div class="icon-stage" data-concept="Signal"><div class="concept-head"><h3>Signal</h3><span class="text-small">Bold dumbbell</span></div><div class="art-row"><div class="hero"><div class="icon lime" role="img" aria-label="Soft lime app icon with a precise black horizontal dumbbell"><div class="dumbbell"><span class="shaft"></span><span class="plate left"></span><span class="plate right"></span><span class="plate left outer"></span><span class="plate right outer"></span><span class="collar left"></span><span class="collar right"></span></div></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Lime · ink · flat geometry</span><button class="choose" type="button">Choose Signal</button></div></div>
+</section>
+<section data-variant="Alloy" aria-label="Alloy icon concept">
+<div class="icon-stage" data-concept="Alloy"><div class="concept-head"><h3>Alloy</h3><span class="text-small">Machined weight plate</span></div><div class="art-row"><div class="hero"><div class="icon alloy" role="img" aria-label="Dark app icon with a brushed-metal circular weight plate and a lime center ring"><span class="weight-disc"></span><span class="disc-line"></span></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Brushed metal · forest · lime</span><button class="choose" type="button">Choose Alloy</button></div></div>
+</section>
+<section data-variant="Monogram" aria-label="Monogram icon concept">
+<div class="icon-stage" data-concept="Monogram"><div class="concept-head"><h3>Monogram</h3><span class="text-small">BS + barbell</span></div><div class="art-row"><div class="hero"><div class="icon monogram" role="img" aria-label="Warm ivory app icon with a tightly set BS monogram and a minimal barbell underline"><span class="letters">BS</span><span class="underbar"></span></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Bone · deep green · typographic</span><button class="choose" type="button">Choose Monogram</button></div></div>
+</section>
+<section data-variant="Liftmark" aria-label="Liftmark icon concept">
+<div class="icon-stage" data-concept="Liftmark"><div class="concept-head"><h3>Liftmark</h3><span class="text-small">BS + rising mark</span></div><div class="art-row"><div class="hero"><div class="icon liftmark" role="img" aria-label="Deep green app icon with a forward-leaning lime BS monogram and a rising corner beneath it"><span class="letters">BS</span><span class="liftline"></span></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Forest · lime · forward angle</span><button class="choose" type="button">Choose Liftmark</button></div></div>
+</section>
+<section data-variant="Bell" aria-label="Bell icon concept">
+<div class="icon-stage" data-concept="Bell"><div class="concept-head"><h3>Bell</h3><span class="text-small">Minimal kettlebell</span></div><div class="art-row"><div class="hero"><div class="icon bell" role="img" aria-label="Muted sage app icon with a dark minimal kettlebell and a small silver highlight"><span class="handle"></span><span class="bellbody"></span></div></div><div class="size-stack"></div></div><div class="concept-footer"><span>Sage · dark green · quiet contrast</span><button class="choose" type="button">Choose Bell</button></div></div>
+</section>
+</div>
+<div class="selection" role="status" aria-live="polite"></div>
+</div>
+
+
+<script>
+(function(){
+const original='<!doctype html>\n'+document.documentElement.outerHTML;
+const root=document.getElementById('bslifts-icon-options');const status=root.querySelector('.selection');
+for(const stage of root.querySelectorAll('.icon-stage')){
+ const hero=stage.querySelector('.hero .icon');const stack=stage.querySelector('.size-stack');
+ for(const size of [64,40]){const row=document.createElement('div');row.className='size-row';const wrapper=document.createElement('div');wrapper.className='size'+size;const copy=hero.cloneNode(true);copy.removeAttribute('role');copy.setAttribute('aria-hidden','true');wrapper.append(copy);const label=document.createElement('div');label.className='size-label';const name=document.createElement('span');name.textContent='BSLifts';const pixels=document.createElement('span');pixels.className='text-small';pixels.textContent=size+' px';label.append(name,pixels);row.append(wrapper,label);stack.append(row);}
+ stage.querySelector('.choose').addEventListener('click',()=>{for(const item of root.querySelectorAll('.icon-stage')){item.classList.remove('selected');item.querySelector('.choose').setAttribute('aria-pressed','false');}stage.classList.add('selected');stage.querySelector('.choose').setAttribute('aria-pressed','true');status.textContent='Selected: '+stage.dataset.concept+'. Reply with this name to choose it. Your app icon has not been changed.';});
+}
+document.getElementById('download-html').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([original],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='BSLifts-icon-options.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+})();
+</script></main></body></html>

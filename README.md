@@ -1,4 +1,11 @@
-# Steward Prayer
+# Steward Prayer and BSLifts
+
+This repository contains two local-first web apps:
+
+- **Steward Prayer** is the root app and existing prayer web target.
+- **BSLifts** is the isolated 5/3/1 workout app in [`apps/bslifts`](apps/bslifts/).
+
+BSLifts development checks run from its own directory. See [`docs/BSLIFTS.md`](docs/BSLIFTS.md) for the migration and release boundary.
 
 Steward is now an online prayer app, with the existing Fold colors, icon and Prayer interface. Open its hosted link in Safari and choose **Share → Add to Home Screen**. No Cloudflare account, Xcode or Apple developer membership is needed for the web app.
 

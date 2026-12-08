@@ -1,0 +1,19 @@
+import{sessionDate}from'./dates';
+import{names,e1rm,type State,type Session,type SetRecord}from'./engine';
+export function reportDate(value:string):string {if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleDateString('en-CA'):value;}
+function timestamp(w:Session){const t=Date.parse(sessionDate(w)+'T12:00:00');return Number.isFinite(t)?t:0;}
+export function previousCompletedSession(s:State,w:Session):Session|undefined {const cutoff=w.workoutDate||w.finished||w.status==='complete'||w.status==='skipped'?timestamp(w):Infinity;return s.sessions.filter(p=>p.id!==w.id&&p.lift===w.lift&&p.status==='complete'&&timestamp(p)<=cutoff).sort((a,b)=>timestamp(b)-timestamp(a))[0];}
+export function workoutReport(s:State,w:Session,question=''):string {
+ const kg=s.settings.units==='kg';const unit=kg?'kg':'lb';const weight=(n:number)=>`${Number((kg?n*.45359237:n).toFixed(kg?1:2))} ${unit}`;
+ const prescription=(x:SetRecord)=>`${weight(x.weight)} × ${x.reps}${x.plus?'+':''}`;
+ const performance=(x:SetRecord)=>x.done?`${weight(x.actualWeight??x.weight)} × ${x.actualReps??x.reps} [done${x.effort?`; difficulty ${x.effort}/10`:''}]`:x.skipped?'[skipped]':'[not logged]';
+ function summary(p:Session):string[]{const lines=[`${names[p.lift]} · Cycle ${p.cycle}, Week ${p.week}${p.repeat?' · repeat workout':''}`,`Workout date: ${sessionDate(p)}${p.workoutDate?'':' (not explicitly recorded; derived from saved timestamp)'}`,`Recorded on phone: ${p.recordedAt??'not separately recorded (older workout)'}`,`Created: ${p.created}${p.finished?` · Finished/logged: ${p.finished}`:''}`,`Status: ${p.status} · Training max: ${weight(p.tm)}`];
+  for(const[kind,label]of[['warmup','Warm-up'],['main','Main 5/3/1'],['fsl','First Set Last']]as const){const sets=p.sets.filter(x=>x.kind===kind&&(kind!=='warmup'||x.done));if(sets.length){lines.push('',label);sets.forEach((x,i)=>lines.push(`  ${i+1}. Prescribed ${prescription(x)} → ${performance(x)}${x.plus?' · PR set':''}${x.added?' · added set':''}`));}}
+  const top=p.sets.find(x=>x.kind==='main'&&x.plus&&x.done&&(x.actualReps??x.reps)>0);if(top)lines.push(`PR-set estimated 1RM (Epley): ${weight(e1rm(top.actualWeight??top.weight,top.actualReps??top.reps))} (estimate, not a tested max)`);
+  const accessories=p.sets.filter(x=>x.kind==='accessory');if(accessories.length){lines.push('','Assistance');for(const id of new Set(accessories.map(x=>x.exercise))){const e=p.exercises.find(x=>x.id===id);lines.push(`  ${e?.name??id}${e?` · target ${e.sets} × ${e.min}–${e.max}${e.optional?' · optional':''} · ${kg?e.unit.replace(/\blb\b/g,'kg'):e.unit}`:''}`);accessories.filter(x=>x.exercise===id).forEach((x,i)=>lines.push(`    ${i+1}. Prescribed ${prescription(x)} → ${performance(x)}${x.added?' · added set':''}`));}}
+  lines.push('','Recovery: '+(p.recovery||'not recorded'));if(p.notes)lines.push('Session notes:',p.notes);const extras=(s.extraExercises??[]).filter(x=>x.sessionId===p.id);if(extras.length){lines.push('Extra exercises:');extras.forEach(x=>lines.push(`  ${x.date}: ${x.description}`));}return lines;}
+ const lines=['BSLifts · Workout report','','Question:',question.trim()||'Please give brief feedback on this workout, including load selection, performance, and recovery.','','CURRENT WORKOUT',...summary(w),'','PREVIOUS COMPLETED SESSION FOR THIS LIFT'];
+ const previous=previousCompletedSession(s,w);if(previous)lines.push(...summary(previous));else lines.push('No previous completed session for this lift is recorded.');
+ lines.push('','Analysis context: Only [done] rows are logged performance. [not logged] is unknown, not zero reps. Completion status alone does not mean every set was logged. Different weeks use different percentages. Keep TM progression conservative (+10 lb squat/deadlift, +5 lb bench/press per successful cycle). One workout is insufficient to establish a plateau.');
+ return lines.join('\n');
+}
