@@ -12,6 +12,6 @@ npm test
 npm run build
 ```
 
-The app can be served locally with `npm run dev`. The existing public Sites deployment remains the production reference until a separate GitHub Pages deployment is configured. When moving to a new hostname, export a BSLifts JSON backup on the old installation and restore it on the new one; browser storage does not transfer between origins.
+The app can be served locally with `npm run dev`. Hosting is GitHub Pages, built by `.github/workflows/bslifts-pages.yml` (see `docs/BSLIFTS.md`). When moving to a new hostname, export a BSLifts JSON backup on the old installation and restore it on the new one; browser storage does not transfer between origins.
 
 The source includes week navigation, date attribution separate from phone recording timestamps, JSON/CSV/report exports, accessory progression, TM refresh/reset, and the mobile activity form fixes from the current BSLifts release.

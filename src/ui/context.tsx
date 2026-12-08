@@ -184,7 +184,7 @@ export function Provider({
   if (!repo || !data)
     return (
       <main className="loading">
-        <img src="/brand/fold.png" className="onboard-logo" alt="" />
+        <img src={`${import.meta.env.BASE_URL}brand/fold.png`} className="onboard-logo" alt="" />
         <h1>Steward</h1>
         <p>Opening your private space…</p>
       </main>

@@ -4,7 +4,7 @@ export async function startOnlineApp() {
   if (!import.meta.env.PROD || Capacitor.isNativePlatform() || !('serviceWorker' in navigator))
     return;
   try {
-    const expected = new URL('/sw.js', location.origin).href;
+    const expected = new URL('sw.js', document.baseURI).href;
     for (const registration of await navigator.serviceWorker.getRegistrations()) {
       const worker = registration.active ?? registration.waiting ?? registration.installing;
       if (worker?.scriptURL === expected) await registration.unregister();

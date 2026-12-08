@@ -40,7 +40,7 @@ function PrayerShell() {
             aria-label="Steward prayer home"
             onClick={() => navigate('Prayer')}
           >
-            <img src="/brand/fold.png" className="fold-logo" alt="" />
+            <img src={`${import.meta.env.BASE_URL}brand/fold.png`} className="fold-logo" alt="" />
             <span>Steward</span>
           </button>
           <button

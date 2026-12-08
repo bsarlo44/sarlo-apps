@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => ({
   base: './',
   test: {
     environment: 'node',
-    exclude: ['node_modules/**', 'ios/**'],
+    exclude: ['node_modules/**', 'ios/**', 'apps/**'],
     pool: 'forks',
     maxWorkers: 2,
   },

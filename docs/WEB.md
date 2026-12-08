@@ -2,7 +2,9 @@
 
 Current product direction (2026-11-29): a prayer-only website hosted through Sites, like BSLifts. No user-managed Cloudflare account, domain purchase, Xcode or weekly signing is needed. The former Cloudflare Pages instructions are superseded.
 
-Address: https://steward-prayer.jauntycapybara8.chatgpt.site
+Address: https://bsarlo44.github.io/sarlo-apps/steward/ (GitHub Pages, published by `.github/workflows/pages.yml` from `main`). The earlier Sites address, https://steward-prayer.jauntycapybara8.chatgpt.site, is retired; Home Screen installs and browser data do not carry over.
+
+Moving from Sites: in the old app export an encrypted `.steward` backup, open the new address, add it to the Home Screen, then use Prayer settings → Restore prayer from backup. GitHub Pages cannot send the headers in `public/_headers`; the in-page Content-Security-Policy still applies.
 
 ## Install and transfer
 

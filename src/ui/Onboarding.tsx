@@ -31,7 +31,7 @@ export function Onboarding({ onClose }: { onClose: () => void }) {
       <div className="onboarding">
         <div className="onboard-art">
           {step === 0 ? (
-            <img src="/brand/fold.png" className="onboard-logo" alt="" />
+            <img src={`${import.meta.env.BASE_URL}brand/fold.png`} className="onboard-logo" alt="" />
           ) : (
             <Icon size={34} strokeWidth={1.6} />
           )}
