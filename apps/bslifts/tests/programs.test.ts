@@ -102,3 +102,10 @@ test('conflicts are reported without changes, an active workout blocks, and an o
 });
 
 test('plan constant covers exactly the nine specified training days',()=>{assert.equal(bridgePlan.length,9);});
+
+test('a backup restores into a fresh installation on a new origin, bridge and programs included',()=>{
+ const old=legacyState();applyEOYBridge(old);old.revision=70;
+ const fresh=initial();fresh.sessions.push(makeSession(fresh,'squat')); // the auto-created planned session on first launch
+ const restored=mergeBackup(fresh,JSON.parse(JSON.stringify(old)));validate(restored);
+ const j=(v:unknown)=>JSON.parse(JSON.stringify(v));assert.deepEqual(j(restored.sessions),j(old.sessions));assert.deepEqual(j(restored.programs),j(old.programs));assert.deepEqual(j(restored.cycles),j(old.cycles));assert.equal(restored.current,old.current);assert.deepEqual(j(restored.runs),j(old.runs));assert.deepEqual(j(restored.weights),j(old.weights));
+});
