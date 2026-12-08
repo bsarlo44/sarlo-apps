@@ -1,14 +1,14 @@
 {
-  "id": "/",
+  "id": "./",
   "name": "Steward Prayer",
   "short_name": "Steward",
   "description": "Prayer time, Rosary, intentions and Mass readings.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1c231f",
   "theme_color": "#1c231f",
   "icons": [
-    { "src": "/brand/home-screen.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+    { "src": "./brand/home-screen.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
   ]
 }

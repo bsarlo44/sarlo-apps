@@ -1,0 +1,82 @@
+name: Pages (BSLifts + Steward)
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  bslifts:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/bslifts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/bslifts/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bslifts-dist
+          path: apps/bslifts/dist
+          retention-days: 3
+  steward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: steward-dist
+          path: dist
+          retention-days: 3
+  assemble:
+    needs: [bslifts, steward]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bslifts-dist
+          path: _site/bslifts
+      - uses: actions/download-artifact@v4
+        with:
+          name: steward-dist
+          path: _site/steward
+      - name: Landing page
+        run: |
+          cat > _site/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apps</title>
+          <style>body{font:18px system-ui;margin:3rem auto;max-width:28rem;padding:0 1rem}a{display:block;padding:1rem 0}</style>
+          <a href="bslifts/">BSLifts</a><a href="steward/">Steward Prayer</a>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

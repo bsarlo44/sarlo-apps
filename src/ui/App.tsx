@@ -58,7 +58,7 @@ function Shell() {
     <div className="app-shell refined">
       <aside className="sidebar">
         <button className="brand" aria-label="Steward home" onClick={() => nav('Today')}>
-          <img src="/brand/fold.png" alt="" className="fold-logo" />
+          <img src={`${import.meta.env.BASE_URL}brand/fold.png`} alt="" className="fold-logo" />
           <span>Steward</span>
         </button>
         <nav aria-label="Main navigation">
@@ -107,7 +107,7 @@ function Shell() {
       <div className="workspace">
         <header className="topbar">
           <button className="mobile-brand" aria-label="Steward home" onClick={() => nav('Today')}>
-            <img src="/brand/fold.png" className="fold-logo" alt="" />
+            <img src={`${import.meta.env.BASE_URL}brand/fold.png`} className="fold-logo" alt="" />
             <span>Steward</span>
           </button>
           <span className="desktop-page-label">

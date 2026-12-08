@@ -16,7 +16,7 @@ Do not run `npm install` from the repository root for BSLifts, and never publish
 
 ## Hosting (no Sites)
 
-`.github/workflows/bslifts-pages.yml` tests and builds BSLifts on every pull request, and on a push to `main` it also publishes to GitHub Pages at `https://bsarlo44.github.io/sarlo-apps/bslifts/`. Only `apps/bslifts/dist` is published, under `/bslifts/`. One-time setup: Settings → Pages → Source: **GitHub Actions**.
+`.github/workflows/pages.yml` tests and builds both apps on every pull request, and on a push to `main` it publishes them to GitHub Pages: BSLifts at `https://bsarlo44.github.io/sarlo-apps/bslifts/` (only `apps/bslifts/dist`) and Steward at `https://bsarlo44.github.io/sarlo-apps/steward/` (only the root `dist`). Each app keeps its own folder, scope, service worker and database. One-time setup: Settings → Pages → Source: **GitHub Actions**.
 
 The app uses relative paths and a service worker scoped to its own folder, so it runs from any sub-path or domain root, installs to the Home Screen and starts offline.
 

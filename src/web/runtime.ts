@@ -40,7 +40,9 @@ export async function startWebApp() {
     if (applying) location.reload();
   });
   try {
-    registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' });
+    registration = await navigator.serviceWorker.register(new URL('sw.js', document.baseURI).href, {
+      updateViaCache: 'none',
+    });
     const sync = () =>
       change({
         offlineReady: !!registration?.active,
