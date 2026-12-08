@@ -99,9 +99,10 @@ export type NextLoadInput={weight:number;reps:number;effort?:number;minReps:numb
 /**
  * Autoregulated: raise only after hitting the top of the rep range; otherwise hold. Never drops load automatically.
  * Lower body +5 lb, or +10 lb when the top set was about 2+ reps in reserve (effort <= 8); upper body +5 lb.
+ * A grinder (effort 10) is not target effort, so the load holds.
  */
 export function nextTopLoad(i:NextLoadInput):number{
- if(i.reps<i.maxReps)return i.weight;
+ if(i.reps<i.maxReps||(i.effort!==undefined&&i.effort>=10))return i.weight;
  if(i.lowerBody)return i.weight+(i.effort!==undefined&&i.effort<=8?10:5);
  return i.weight+5;
 }
