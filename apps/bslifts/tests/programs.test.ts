@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {initial,makeSession,validate,mergeBackup,completeSession,refreshUpcomingLifts,resetUnfinishedSession,type State}from'../src/engine.ts';
-import {applyEOYBridge,previewEOYBridge,adjustBridgeFinale,bridgePlan,backoffLoad,nextTopLoad,liftsOnDay,sessionWeekday,nextFixedLift,EOY_PROGRAM_ID,LEGACY_PROGRAM_ID}from'../src/programs.ts';
+import {applyBridgeAccessories,previewBridgeAccessories,applyEOYBridge,previewEOYBridge,adjustBridgeFinale,bridgePlan,backoffLoad,nextTopLoad,liftsOnDay,sessionWeekday,nextFixedLift,EOY_PROGRAM_ID,LEGACY_PROGRAM_ID}from'../src/programs.ts';
 
 // Fictional 5/3/1 history: one finished bench and one planned squat, plus a run and a weigh-in.
 function legacyState():State{const s=initial();s.cycles[0].started='2026-11-17';const bench=makeSession(s,'bench');bench.status='complete';bench.workoutDate='2026-11-17';bench.finished='2026-11-17T18:00:00.000Z';bench.sets.forEach(x=>{x.done=true;x.actualWeight=x.weight;x.actualReps=x.reps;});s.sessions.push(bench);s.sessions.push(makeSession(s,'squat'));s.runs.push({cycle:1,week:1,programDay:'Thursday',id:'run-1',date:'2026-11-19',kind:'run',distance:4,minutes:37,notes:''});s.weights.push({id:'w-1',date:'2026-11-18',weight:195.5});s.week=3;s.day=2;return s;}
@@ -108,4 +108,38 @@ test('a backup restores into a fresh installation on a new origin, bridge and pr
  const fresh=initial();fresh.sessions.push(makeSession(fresh,'squat')); // the auto-created planned session on first launch
  const restored=mergeBackup(fresh,JSON.parse(JSON.stringify(old)));validate(restored);
  const j=(v:unknown)=>JSON.parse(JSON.stringify(v));assert.deepEqual(j(restored.sessions),j(old.sessions));assert.deepEqual(j(restored.programs),j(old.programs));assert.deepEqual(j(restored.cycles),j(old.cycles));assert.equal(restored.current,old.current);assert.deepEqual(j(restored.runs),j(old.runs));assert.deepEqual(j(restored.weights),j(old.weights));
+});
+
+test('a fresh bridge gives every workout the user’s own accessories; Dec 8 and Dec 21 keep their specified lists',()=>{
+ const s=legacyState();applyEOYBridge(s);
+ for(const w of bridge(s))assert(w.exercises.length>0&&w.sets.some(x=>x.kind==='accessory'),w.scheduled);
+ assert.deepEqual(at(s,'2026-12-09').exercises.map(e=>e.id),['iso','lat','rear','curl']);
+ assert.deepEqual(at(s,'2026-12-08').exercises.map(e=>e.name),['Dip machine','Incline dumbbell bench','Incline dumbbell curl','Cable triceps pushdown','Cable lateral raise']);
+ assert.equal(previewBridgeAccessories(s).sessions.length,0);
+});
+
+test('bridge workouts created without accessories are topped up from the user’s history, additively and only once',()=>{
+ const s=legacyState();applyEOYBridge(s);
+ // simulate the earlier release: no accessories on Dec 9–18
+ for(const w of bridge(s))if(!['2026-12-08','2026-12-21'].includes(w.scheduled!)){w.exercises=[];w.sets=w.sets.filter(x=>x.kind!=='accessory');}
+ // yesterday's real work: deadlift day finished with a top set, backoff and accessories done earlier in history
+ const hist=makeSession(s,'deadlift');hist.status='complete';hist.workoutDate='2026-12-08';
+ for(const [id,w,r] of [['iso',270,8],['lat',160,8],['rear',22.5,10],['curl',35,8]] as const){hist.sets.filter(x=>x.exercise===id).forEach(x=>{x.done=true;x.actualWeight=w;x.actualReps=r;});}
+ s.sessions.push(hist);
+ // today's deadlift is finished and its logged sets must not change
+ const dec9=at(s,'2026-12-09');dec9.status='complete';dec9.sets[0].done=true;dec9.sets[0].actualWeight=325;dec9.sets[0].actualReps=8;
+ dec9.sets.splice(1,0,{id:'extra',exercise:'deadlift',kind:'main',weight:365,reps:4,plus:false,done:true,actualWeight:365,actualReps:4,added:true});
+ const logged=structuredClone(dec9.sets);const before=structuredClone(s.sessions.filter(w=>w.programId!==EOY_PROGRAM_ID));
+ const preview=previewBridgeAccessories(s);assert.equal(preview.sessions.length,7,'every bridge day except Dec 8 and Dec 21');
+ const report=applyBridgeAccessories(s);assert.equal(report.sessions.length,7);validate(s);
+ const w9=at(s,'2026-12-09');
+ assert.deepEqual(w9.sets.slice(0,logged.length).map(x=>x.id),logged.map(x=>x.id),'logged sets untouched and in place');
+ assert.deepEqual(w9.sets.filter(x=>x.kind!=='accessory'),logged.filter(x=>x.kind!=='accessory'));
+ const row=(id:string)=>w9.sets.filter(x=>x.exercise===id);
+ assert.deepEqual([row('iso')[0].weight,row('lat')[0].weight,row('rear')[0].weight,row('curl')[0].weight],[270,160,22.5,35],'weights follow history');
+ assert(row('iso').every(x=>!x.done&&x.optional),'finished workout: new sets are optional and unlogged');assert.equal(w9.status,'complete');
+ assert(s.audit.some(a=>a.reason.includes('Accessory work added')&&a.session?.id===w9.id));
+ assert.deepEqual(s.sessions.filter(w=>w.programId!==EOY_PROGRAM_ID),before,'nothing outside the bridge changes');
+ const planned=at(s,'2026-12-10');assert(planned.sets.filter(x=>x.kind==='accessory').every(x=>!x.optional||planned.exercises.find(e=>e.id===x.exercise)?.optional));
+ const once=structuredClone(s);applyBridgeAccessories(s);assert.deepEqual(s,once,'second run is a no-op');
 });
