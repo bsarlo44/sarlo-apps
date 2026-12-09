@@ -1,4 +1,4 @@
-import{uid,round,validate,type State,type Session,type SetRecord,type Exercise,type Lift,type Program}from'./engine';
+import{uid,round,validate,accessorySuggestion,type State,type Session,type SetRecord,type Exercise,type Lift,type Program}from'./engine';
 import{isLocalDate,sessionDate}from'./dates';
 
 export const EOY_PROGRAM_ID='eoy-bridge-2026';
@@ -44,14 +44,27 @@ export const bridgePlan:Day[]=[
  {date:'2026-12-21',week:3,lift:'squat',top:{weight:310,min:4,max:6},back:{weight:backoffLoad(310),sets:3,reps:5},accessories:lowerBodyAccessories}
 ];
 
-function buildSession(d:Day,cycleId:number):Session{
+/** The user's own assistance list for a lift (their settings), at the weights their history suggests. */
+function standardAccessories(s:State,lift:Lift):{exercises:Exercise[];weights:Record<string,number>}{
+ const exercises=structuredClone(s.settings.exercises[lift]);const weights:Record<string,number>={};
+ for(const e of exercises)weights[e.id]=accessorySuggestion(s,e).weight;
+ return {exercises,weights};
+}
+function accessorySets(exercises:Exercise[],weights:Record<string,number>,optionalAll=false):SetRecord[]{
+ const sets:SetRecord[]=[];for(const e of exercises)for(let i=0;i<e.sets;i++)sets.push({id:uid(),exercise:e.id,kind:'accessory',weight:weights[e.id]??e.weight,reps:e.min,plus:false,optional:optionalAll||!!e.optional,done:false});
+ return sets;
+}
+function buildSession(s:State,d:Day,cycleId:number):Session{
  const sets:SetRecord[]=[];
  const add=(exercise:string,kind:SetRecord['kind'],weight:number,reps:number,plus=false,optional=false)=>sets.push({id:uid(),exercise,kind,weight,reps,plus,optional,done:false});
  // One top set: `plus` marks the set whose actual reps/effort must be logged and feeds PR/e1RM trends.
  add(d.lift,'main',d.top.weight,d.top.max,true);
  if(d.back)for(let i=0;i<d.back.sets;i++)add(d.lift,'fsl',d.back.weight,d.back.reps);
- const exercises:Exercise[]=(d.accessories??[]).map(a=>({id:a.id,name:a.name,sets:a.sets,min:a.min,max:a.max,weight:a.weight,step:5,unit:a.unit,optional:a.optional}));
- for(const a of d.accessories??[])for(let i=0;i<a.sets;i++)add(a.id,'accessory',a.weight,a.min,false,!!a.optional);
+ let exercises:Exercise[];
+ if(d.accessories){
+  exercises=d.accessories.map(a=>({id:a.id,name:a.name,sets:a.sets,min:a.min,max:a.max,weight:a.weight,step:5,unit:a.unit,optional:a.optional}));
+  for(const a of d.accessories)for(let i=0;i<a.sets;i++)add(a.id,'accessory',a.weight,a.min,false,!!a.optional);
+ }else{const std=standardAccessories(s,d.lift);exercises=std.exercises;sets.push(...accessorySets(exercises,std.weights));}
  return {id:uid(),cycle:cycleId,week:d.week,lift:d.lift,tm:d.top.weight,exercises,sets,status:'planned',created:new Date().toISOString(),scheduled:d.date,programId:EOY_PROGRAM_ID};
 }
 
@@ -88,7 +101,7 @@ export function applyEOYBridge(s:State):BridgePlanReport{
  programs.push({id:EOY_PROGRAM_ID,name:'EOY Bridge 2026',kind:'bridge',start:EOY_START,end:EOY_END,cycleIds:[cycleId],note:'Temporary bridge: finish the year with productive strength sessions before the January program.'});
  s.programs=programs;
  s.cycles.push({id:cycleId,tm:{...s.settings.tm},weeks:3,started:EOY_START,programId:EOY_PROGRAM_ID,fixed:true});
- for(const d of bridgePlan)s.sessions.push(buildSession(d,cycleId));
+ for(const d of bridgePlan)s.sessions.push(buildSession(s,d,cycleId));
  s.current=cycleId;s.week=1;s.day=0;
  s.audit.push({id:uid(),date:new Date().toISOString(),reason:`EOY Bridge 2026 added (${bridgePlan.length} planned workouts, Dec 8–21). Additive only: existing cycles, workouts, sets, runs and weigh-ins were not modified.`});
  validate(s);
@@ -143,4 +156,32 @@ export function nextFixedLift(s:State):Lift|undefined{
 export const programForCycle=(s:State,cycleId:number):Program|undefined=>s.programs?.find(p=>p.cycleIds.includes(cycleId)&&p.kind!=='legacy');
 export function programStatus(p:Program,date:string):'upcoming'|'active'|'completed'|'archived'{
  if(p.archived)return 'archived';if(date<p.start)return 'upcoming';if(date>p.end)return 'completed';return 'active';
+}
+
+export type AccessoryTopUp={sessions:{id:string;date:string;lift:Lift;status:string;exercises:{name:string;sets:number;weight:number}[]}[]};
+/** Bridge workouts that were created without accessory work (planned, started or finished; never skipped). */
+export function previewBridgeAccessories(s:State):AccessoryTopUp{
+ const out:AccessoryTopUp['sessions']=[];
+ for(const w of s.sessions){
+  if(w.programId!==EOY_PROGRAM_ID||w.exercises.length||w.status==='skipped')continue;
+  const std=standardAccessories(s,w.lift);
+  out.push({id:w.id,date:w.scheduled??'',lift:w.lift,status:w.status,exercises:std.exercises.map(e=>({name:e.name,sets:e.sets,weight:std.weights[e.id]}))});
+ }
+ return {sessions:out.sort((a,b)=>a.date.localeCompare(b.date))};
+}
+/**
+ * Additive and idempotent: gives bridge workouts that have no accessories the user's own assistance list at their
+ * historical weights. Logged sets are never touched. A finished workout gets the new sets as optional, with its
+ * previous version kept in the audit log.
+ */
+export function applyBridgeAccessories(s:State):AccessoryTopUp{
+ const report=previewBridgeAccessories(s);
+ for(const row of report.sessions){
+  const w=s.sessions.find(x=>x.id===row.id)!;const std=standardAccessories(s,w.lift);
+  const finished=w.status==='complete';
+  if(finished)s.audit.push({id:uid(),date:new Date().toISOString(),reason:'Accessory work added to a finished bridge workout; previous version preserved',session:structuredClone(w)});
+  w.exercises=std.exercises;w.sets.push(...accessorySets(std.exercises,std.weights,finished));
+ }
+ if(report.sessions.length)validate(s);
+ return report;
 }
